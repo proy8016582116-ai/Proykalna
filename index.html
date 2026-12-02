@@ -8037,7 +8037,8 @@ const HANDWRITTEN_NOTES = [{"u":1,"title":"পৃষ্ঠা ১: পিঁয়�
         const primSyl = getScopedSyllabusItems();
         const sylDone = primSyl.filter(s => state.syllabusChecks[s.id]).length;
         sylPct = primSyl.length > 0 ? Math.round((sylDone / primSyl.length) * 100) : 0;
-        const pTestBonus = Math.min(20, ((state.ptetCount || 0) * 5) + ((state.dailyStreak || 0) * 2));
+        const pSubCnt = Object.values(state.ptet15Saved || {}).filter(s => s && s.submitted).length;
+        const pTestBonus = (totAns > 0 || sylDone > 0) ? Math.min(20, (pSubCnt * 5) + ((state.dailyStreak || 0) * 2)) : 0;
         readiness = Math.min(100, Math.round(sylPct * 0.4 + accPct * 0.4 + pTestBonus));
       } else {
         if (lblRead) lblRead.textContent = 'আপার প্রস্তুতি';
@@ -8079,7 +8080,9 @@ const HANDWRITTEN_NOTES = [{"u":1,"title":"পৃষ্ঠা ১: পিঁয়�
         const upSyl = getScopedSyllabusItems();
         const sylDone = upSyl.filter(s => state.syllabusChecks[s.id]).length;
         sylPct = upSyl.length > 0 ? Math.round((sylDone / upSyl.length) * 100) : 0;
-        readiness = Math.min(100, Math.round(sylPct * 0.4 + accPct * 0.4 + Math.min(20, (state.mockCount || 0) * 5 + (state.dailyStreak || 0) * 2)));
+        const uSubCnt = Object.values(state.upper10Saved || {}).filter(s => s && s.submitted).length;
+        const uTestBonus = (upAns > 0 || sylDone > 0) ? Math.min(20, (uSubCnt * 5) + ((state.dailyStreak || 0) * 2)) : 0;
+        readiness = Math.min(100, Math.round(sylPct * 0.4 + accPct * 0.4 + uTestBonus));
       }
 
       if (poolEl) poolEl.textContent = `${poolCount.toLocaleString('en-US')}+`;
