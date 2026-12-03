@@ -3877,7 +3877,8 @@ const PMATH_QUESTIONS = [{"id":1,"cat":"সংখ্যা পদ্ধতি","
         if (resBanner) resBanner.classList.add('hidden');
       }
 
-      const idx = state.ptet.idx || 0;
+      let idx = state.ptet.idx || 0;
+      if (idx < 0 || idx >= qIds.length) { idx = 0; state.ptet.idx = 0; }
       const uid = qIds[idx];
       const item = pMap.get(uid);
       if (!item) return;
@@ -11288,7 +11289,7 @@ var PTET_SUPER_3_SETS_DATA = {"title":"WB Primary TET - Special Suggestion 3 Ful
         answers: saved ? { ...(saved.answers || {}) } : {},
         review: saved ? { ...(saved.review || {}) } : {},
         visited: saved ? { ...(saved.visited || {}) } : {},
-        idx: saved ? (saved.idx || 0) : 0,
+        idx: (saved && typeof saved.idx === 'number' && saved.idx >= 0 && saved.idx < qIds.length) ? saved.idx : 0,
         secondsLeft: saved ? (saved.secondsLeft ?? 9000) : 9000,
         resTab: 'wrong'
       };
@@ -11447,7 +11448,7 @@ function toggleDashUpper10Panel() {
         practiceSetNum: setNum,
         qIds,
         answers: prev && prev.answers ? { ...prev.answers } : {},
-        idx: prev && typeof prev.idx === 'number' ? prev.idx : 0,
+        idx: (prev && typeof prev.idx === 'number' && prev.idx >= 0 && prev.idx < qIds.length) ? prev.idx : 0,
         secondsLeft: prev && typeof prev.secondsLeft === 'number' ? prev.secondsLeft : 9000
       };
       state.mode = 'mock';
