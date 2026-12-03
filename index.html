@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="PR TET Studio" />
+<meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
@@ -2218,14 +2219,7 @@ CTET/মডেল PYQ (২৫টি)
 <a href="https://testbook.com/wb-tet/syllabus-exam-pattern" target="_blank" rel="noopener" class="text-indigo-600 font-semibold hover:underline">১৫০ MCQ ও ১৫০ মিনিট কাঠামো</a>
 </p>
 </footer>
-<!-- Mobile Bottom Navigation Bar -->
-<nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t-2 border-indigo-100 px-2 py-1.5 flex items-center justify-around shadow-2xl no-print">
-<button onclick="switchMode('home')" id="mnav-home" class="flex flex-col items-center text-[10px] font-extrabold text-indigo-700 cursor-pointer"><span class="text-base">🏠</span>হোম</button>
-<button onclick="switchMode('studyroom')" id="mnav-studyroom" class="flex flex-col items-center text-[10px] font-bold text-slate-600 cursor-pointer"><span class="text-base">📖</span>স্টাডি</button>
-<button onclick="startNewMockAndOpen()" id="mnav-mock" class="flex flex-col items-center text-[10px] font-bold text-rose-600 cursor-pointer"><span class="text-base">🎯</span>মক</button>
-<button onclick="switchMode('aiassist')" id="mnav-aiassist" class="flex flex-col items-center text-[10px] font-bold text-purple-600 cursor-pointer"><span class="text-base">🤖</span>AI</button>
-<button onclick="switchMode('settings')" id="mnav-settings" class="flex flex-col items-center text-[10px] font-bold text-slate-600 cursor-pointer"><span class="text-base">⚙️</span>সেটিংস</button>
-</nav>
+
 <!-- Live Internet / Google Web Search Modal -->
 <div id="web-search-modal" onclick="if(event.target===this) closeWebSearchModal()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
 <div class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl border-2 border-sky-200 space-y-3 mt-6">
@@ -5649,7 +5643,7 @@ const PASSAGES_DATA = {"bn":[{"id":"bn1","type":"গদ্য (Prose)","title":"
           const saved = raw ? JSON.parse(raw) : {bn: [], en: []};
           if (!saved[l]) saved[l] = [];
           if (!saved[l].some(x => x.id === item.id)) saved[l].push(item);
-          localStorage.setItem('tet_synced_passages_v1', JSON.stringify(saved));
+          try { localStorage.setItem('tet_synced_passages_v1', JSON.stringify(saved)); } catch (e) {}
         } catch (e) {}
       };
 
@@ -9576,7 +9570,7 @@ const MINDMAP_DATA = {"1":{"title":"ইউনিট ১: চাইল্ড স�
     }
 
     function exportFullBackup() {
-      const raw = localStorage.getItem(STORAGE_KEY) || JSON.stringify(state);
+      let raw = ''; try { raw = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) {} if (!raw) raw = JSON.stringify(state);
       const blob = new Blob([raw], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -9609,7 +9603,7 @@ const MINDMAP_DATA = {"1":{"title":"ইউনিট ১: চাইল্ড স�
           if (!allowedKeys.some(k => Object.prototype.hasOwnProperty.call(data, k))) throw new Error('unrecognized backup');
           if (data.customQuestions !== undefined && !Array.isArray(data.customQuestions)) throw new Error('invalid custom questions');
           if (data.bookmarks !== undefined && !Array.isArray(data.bookmarks)) throw new Error('invalid bookmarks');
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
           loadState();
           applyDarkMode();
           applyAppFontSize();
@@ -12308,7 +12302,7 @@ function renderUltraProStudio() {
 }
 </script>
 
-<nav id="pr-mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন" class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-2 py-1.5 grid grid-cols-5 gap-1 no-print">
+<nav id="pr-mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-2 py-1.5 grid grid-cols-5 gap-1 no-print">
 <button type="button" data-mbnav="home" onclick="switchMode('home')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">🏠</span><span class="mt-0.5">হোম</span></button>
 <button type="button" data-mbnav="sets" onclick="uxOpenSetsQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📚</span><span id="mbnav-sets-lbl" class="mt-0.5">২৫ সেট</span></button>
 <button type="button" data-mbnav="center" onclick="uxOpenCenterQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span id="mbnav-center-ico" class="text-base leading-none">🧠</span><span id="mbnav-center-lbl" class="mt-0.5">ল্যাব</span></button>
