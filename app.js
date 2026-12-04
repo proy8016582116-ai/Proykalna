@@ -267,8 +267,7 @@ const UPPER_EXTRA_10_DATA = {"cdp":[{"q":"বয়ঃসন্ধিকাল�
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      const payload = {
           practiceAnswers: state.practiceAnswers,
           bookmarks: state.bookmarks,
           unit: state.unit,
@@ -297,8 +296,23 @@ const UPPER_EXTRA_10_DATA = {"cdp":[{"q":"বয়ঃসন্ধিকাল�
           dismissedMistakeUids: state.dismissedMistakeUids,
           syllabusChecks: state.syllabusChecks,
           fontSize: state.fontSize,
-        }));
-      } catch (e) {}
+        };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // QuotaExceededError recovery on mobile: trim large transient arrays & retry
+        try {
+          if (Array.isArray(state.usedPtetIds) && state.usedPtetIds.length > 300) {
+            state.usedPtetIds = state.usedPtetIds.slice(-300);
+            payload.usedPtetIds = state.usedPtetIds;
+          }
+          if (Array.isArray(state.usedMockIds) && state.usedMockIds.length > 300) {
+            state.usedMockIds = state.usedMockIds.slice(-300);
+            payload.usedMockIds = state.usedMockIds;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e2) {}
+      }
     }
 
     function isPrimaryMode() {
@@ -1337,8 +1351,12 @@ const PMATH_QUESTIONS = [{"id":1,"cat":"সংখ্যা পদ্ধতি","
         applyTetLevelVisibility();
       }
       state.mode = 'ptet';
-      if (!state.ptet.active && !state.ptet.submitted) {
-        startNewPtet();
+      if (!state.ptet || (!state.ptet.active && !state.ptet.submitted) || !Array.isArray(state.ptet.qIds) || state.ptet.qIds.length < 30) {
+        if (state.ptet && state.ptet.practiceSetNum && typeof selectPtet15Set === 'function') {
+          selectPtet15Set(state.ptet.practiceSetNum);
+        } else {
+          startNewPtet();
+        }
       } else {
         renderAll();
       }
@@ -1628,8 +1646,30 @@ const PMATH_QUESTIONS = [{"id":1,"cat":"সংখ্যা পদ্ধতি","
 
       let idx = state.ptet.idx || 0;
       if (idx < 0 || idx >= qIds.length) { idx = 0; state.ptet.idx = 0; }
-      const uid = qIds[idx];
-      const item = pMap.get(uid);
+      let uid = qIds[idx];
+      let item = pMap.get(uid);
+      if (!item) {
+        // Self-heal stale/corrupted qIds from old localStorage state
+        const validIds = qIds.filter(id => pMap.has(id));
+        if (validIds.length >= 30) {
+          state.ptet.qIds = validIds;
+          state.ptet.idx = 0;
+          idx = 0;
+          uid = validIds[0];
+          item = pMap.get(uid);
+          saveState();
+        } else if (state.ptet.practiceSetNum && typeof selectPtet15Set === 'function' && !window.__ptetSelfHealing) {
+          window.__ptetSelfHealing = true;
+          const sn = state.ptet.practiceSetNum;
+          if (state.ptet15Saved && state.ptet15Saved[sn]) delete state.ptet15Saved[sn];
+          selectPtet15Set(sn);
+          window.__ptetSelfHealing = false;
+          return;
+        } else {
+          startNewPtet();
+          return;
+        }
+      }
       if (!item) return;
       if (!state.ptet.visited) state.ptet.visited = {};
       if (!state.ptet.review) state.ptet.review = {};
