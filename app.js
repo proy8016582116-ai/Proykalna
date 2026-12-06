@@ -236,8 +236,19 @@ const UPPER_EXTRA_10_DATA = {"cdp":[{"q":"বয়ঃসন্ধিকাল�
           if (Array.isArray(saved.dismissedMistakeUids)) state.dismissedMistakeUids = saved.dismissedMistakeUids;
           if (saved.syllabusChecks) state.syllabusChecks = saved.syllabusChecks;
           if (['sm', 'md', 'lg'].includes(saved.fontSize)) state.fontSize = saved.fontSize;
+          // Sanitize non-plain objects & strip legacy bloated qIds from saved sets
+          if (!state.practiceAnswers || typeof state.practiceAnswers !== 'object' || Array.isArray(state.practiceAnswers)) state.practiceAnswers = {};
+          if (!state.bookmarks || typeof state.bookmarks !== 'object' || Array.isArray(state.bookmarks)) state.bookmarks = {};
+          if (state.ptet15Saved && typeof state.ptet15Saved === 'object') {
+            Object.values(state.ptet15Saved).forEach(sp => { if (sp && typeof sp === 'object') delete sp.qIds; });
+          }
+          if (state.upper10Saved && typeof state.upper10Saved === 'object') {
+            Object.values(state.upper10Saved).forEach(sp => { if (sp && typeof sp === 'object') delete sp.qIds; });
+          }
         }
-      } catch (e) {}
+      } catch (e) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e2) {}
+      }
       rebuildCustomPool();
     }
 
@@ -921,7 +932,16 @@ const PCDP_NOTES = [{"id":"CN1","category":"শিশু বিকাশ ও ত
       startNewMock();
     }
     applyTetLevelVisibility();
-      renderAll();
+      try {
+        renderAll();
+      } catch (renderErr) {
+        // Auto-recover if stale state caused a startup render error
+        state.mode = 'home';
+        state.dash15Open = false;
+        state.dashUpper10Open = false;
+        try { saveState(); } catch (e2) {}
+        renderAll();
+      }
       requestAnimationFrame(() => {
         setTimeout(() => {
           buildPracticeList();
@@ -9100,7 +9120,6 @@ function toggleDashUpper10Panel() {
       if (!state.mock || !state.mock.practiceSetNum) return;
       if (!state.upper10Saved) state.upper10Saved = {};
       state.upper10Saved[state.mock.practiceSetNum] = {
-        qIds: [...(state.mock.qIds || [])],
         answers: { ...(state.mock.answers || {}) },
         idx: state.mock.idx || 0,
         secondsLeft: state.mock.secondsLeft ?? 9000,
@@ -9184,7 +9203,7 @@ function toggleDashUpper10Panel() {
       saveCurrentUpper10Progress();
       if (!state.upper10Saved) state.upper10Saved = {};
       const prev = state.upper10Saved[setNum];
-      const qIds = (prev && Array.isArray(prev.qIds) && prev.qIds.length === 150) ? prev.qIds : getUpper10SetQIds(setNum);
+      const qIds = getUpper10SetQIds(setNum);
       state.mock = {
         active: !(prev && prev.submitted),
         submitted: !!(prev && prev.submitted),
