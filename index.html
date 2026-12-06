@@ -2,7 +2,11 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta property="og:title" content="PR TET Studio — WB TET প্রো প্রস্তুতি" />
+<meta property="og:description" content="WB Primary & Upper Primary TET Master Prep App — অফলাইন মক টেস্ট, OMR, নোটস ও প্র্যাকটিস সেট" />
+<meta property="og:image" content="./icon-512.png" />
+<meta property="og:type" content="website" />
 <title>PR TET Studio — WB TET প্রো প্রস্তুতি</title>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -23,6 +27,7 @@
     // Keep the app scripts error-free when the Tailwind CDN is temporarily unreachable.
     window.tailwind = window.tailwind || { config: {} };
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -48,8 +53,21 @@ user-select: text !important;
 }
 img {
 -webkit-user-drag: none;
-pointer-events: none;
+user-select: none;
 }
+@media (max-width: 768px) {
+  body { background-attachment: scroll !important; }
+}
+/* Safe-area inset for modern Android/iOS gesture bar */
+#pr-mobile-bottom-nav {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+/* Critical offline fallback utilities if Tailwind CDN is temporarily unavailable */
+.hidden { display: none !important; }
+.flex { display: flex; }
+.grid { display: grid; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
 body {
 font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
 background:
@@ -364,13 +382,24 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 }
 </style>
 </head>
-<body class="min-h-screen flex flex-col" oncontextmenu="return false;">
+<body class="min-h-screen flex flex-col">
+<!-- Lightweight Boot Loader while 8.8MB app.js loads -->
+<div id="pr-boot-loader" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 55%,#0f172a 100%);color:#fff;font-family:'Hind Siliguri',system-ui,sans-serif;transition:opacity .25s ease;">
+  <div style="width:68px;height:68px;border-radius:18px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;letter-spacing:1px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);">PR</div>
+  <div style="font-size:18px;font-weight:800;letter-spacing:.2px;">PR TET Studio লোড হচ্ছে...</div>
+  <div id="pr-boot-sub" style="font-size:12px;color:#c7d2fe;margin-top:6px;">প্রথমবার লোডে কয়েক সেকেন্ড সময় লাগতে পারে</div>
+  <div style="width:180px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:16px;">
+    <div id="pr-boot-bar" style="width:45%;height:100%;background:linear-gradient(90deg,#fbbf24,#38bdf8);border-radius:999px;animation:prBootSlide 1.2s ease-in-out infinite;"></div>
+  </div>
+  <button id="pr-boot-retry" type="button" onclick="location.reload()" style="display:none;margin-top:16px;padding:8px 18px;border-radius:12px;background:#fbbf24;color:#0f172a;font-weight:800;font-size:13px;border:none;cursor:pointer;">🔄 আবার চেষ্টা করুন</button>
+</div>
+<style>@keyframes prBootSlide{0%{transform:translateX(-100%)}100%{transform:translateX(240%)}}</style>
 <!-- Sticky Colorful Header -->
 <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white shadow-md">
 <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
 <div class="flex items-center gap-2 min-w-0">
 <!-- Prominent Top-Left Hamburger Menu Button -->
-<button id="hamburger-menu-btn" onclick="toggleNavDrawer()" aria-label="নেভিগেশন ড্রয়ার খুলুন" aria-expanded="false" aria-controls="nav-drawer" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/30 text-white flex flex-col items-center justify-center gap-[4px] shrink-0 cursor-pointer transition shadow-xs" title="নেভিগেশন ড্রয়ার">
+<button id="hamburger-menu-btn" onclick="toggleNavDrawer()" aria-label="নেভিগেশন ড্রয়ার খুলুন" aria-expanded="false" aria-controls="nav-drawer" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/30 text-white flex flex-col items-center justify-center gap-[4px] shrink-0 cursor-pointer transition shadow-sm" title="নেভিগেশন ড্রয়ার">
 <span class="hb-line hb-line-1"></span>
 <span class="hb-line hb-line-2"></span>
 <span class="hb-line hb-line-3"></span>
@@ -410,13 +439,13 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </div>
 </header>
 <!-- Off-Canvas Slide-Out Navigation Drawer Backdrop -->
-<div id="nav-drawer-backdrop" onclick="closeNavDrawer()" class="no-print fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
+<div id="nav-drawer-backdrop" onclick="closeNavDrawer()" class="no-print fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
 <!-- Off-Canvas Slide-Out Navigation Drawer -->
 <aside id="nav-drawer" role="dialog" aria-modal="true" aria-label="নেভিগেশন মেনু" class="no-print fixed top-0 left-0 bottom-0 z-50 w-[86vw] max-w-[350px] flex flex-col bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 text-white shadow-2xl border-r border-white/15 transform -translate-x-full transition-transform duration-300 ease-out">
 <!-- Drawer Header -->
 <div class="px-4 py-3.5 bg-gradient-to-r from-indigo-700/90 via-purple-700/90 to-fuchsia-600/90 border-b border-white/15 flex items-center justify-between gap-2 shrink-0">
 <div class="flex items-center gap-2.5 min-w-0">
-<div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-lg shadow-xs shrink-0">🎓</div>
+<div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-lg shadow-sm shrink-0">🎓</div>
 <div class="min-w-0">
 <div class="text-sm font-extrabold text-white truncate">PR TET Studio মেনু</div>
 <div class="text-[11px] font-semibold text-amber-200 truncate">প্রসেনজিৎ রায়</div>
@@ -429,7 +458,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="flex items-center justify-between gap-2">
 <button id="tet-level-switch" onclick="toggleTetLevel()" class="h-8 flex-1 inline-flex items-center justify-center gap-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-extrabold text-white cursor-pointer transition" title="প্রাইমারি ও আপার প্রাইমারি সুইচ করুন">
 <span id="tet-switch-track" class="relative inline-flex items-center w-6 h-3.5 rounded-full bg-amber-300/90 p-0.5 transition-colors">
-<span id="tet-switch-knob" class="w-2.5 h-2.5 rounded-full bg-indigo-900 shadow-xs transition-transform translate-x-0"></span>
+<span id="tet-switch-knob" class="w-2.5 h-2.5 rounded-full bg-indigo-900 shadow-sm transition-transform translate-x-0"></span>
 </span>
 <span id="tet-switch-label" class="whitespace-nowrap">প্রাইমারি</span>
 </button>
@@ -571,7 +600,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <span id="universal-timer-label" class="text-xs sm:text-sm font-extrabold">প্র্যাকটিস টেস্ট</span>
 </div>
 <div class="flex items-center gap-2">
-<div class="px-2.5 py-1 rounded-xl bg-amber-300 text-slate-950 font-mono font-black text-xs sm:text-sm flex items-center gap-1 shadow-xs">
+<div class="px-2.5 py-1 rounded-xl bg-amber-300 text-slate-950 font-mono font-black text-xs sm:text-sm flex items-center gap-1 shadow-sm">
 <span>⏱️</span>
 <span id="universal-timer-display">00:00</span>
 </div>
@@ -579,7 +608,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <button type="button" onclick="resetUniversalTimer()" class="btn-3d px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white text-[11px] font-extrabold cursor-pointer">🔄 রিসেট</button>
 </div>
 </div>
-<div id="page-nav-bar" class="hidden mb-4 bg-white/95 rounded-2xl border-2 border-indigo-100 px-3 py-2 shadow-xs flex flex-wrap items-center justify-between gap-2 no-print">
+<div id="page-nav-bar" class="hidden mb-4 bg-white/95 rounded-2xl border-2 border-indigo-100 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
 <div class="flex items-center gap-2">
 <button onclick="goBackMode()" class="btn-3d btn-3d-slate px-3 py-1 rounded-xl bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800 cursor-pointer">
 ⬅️ পেছনে (Back)
@@ -593,7 +622,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <!-- ==================== CLEAN PROFESSIONAL EDTECH DASHBOARD ==================== -->
 <section id="home-view" class="space-y-4">
 <!-- Compact Executive Profile & Quick Action Banner -->
-<div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div class="flex items-center gap-3.5 min-w-0">
 <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-indigo-200 ring-2 ring-indigo-50 shrink-0 shadow-sm">
 <img decoding="async" src="data:image/webp;base64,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" alt="প্রসেনজিৎ রায়" class="w-full h-full object-cover object-top bg-slate-100" />
@@ -614,7 +643,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </div>
 <span id="dash-readiness-pct" class="text-xs text-indigo-700 font-mono font-extrabold">0%</span>
 </div>
-<button type="button" onclick="switchMode('daily')" class="btn-3d btn-3d-indigo px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer shadow-xs flex items-center gap-1.5">
+<button type="button" onclick="switchMode('daily')" class="btn-3d btn-3d-indigo px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer shadow-sm flex items-center gap-1.5">
 <span>▶</span><span>ডেইলি কুইজ</span>
 </button>
 </div>
@@ -654,7 +683,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <!-- Pro Student Analytics KPIs (Clickable) -->
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
 <!-- Ring 1: Overall Readiness -->
-<div id="dash-card-kpi-1" onclick="document.getElementById('dash-subject-mastery-box')?.scrollIntoView({behavior:'smooth', block:'center'})" title="বিষয়ভিত্তিক দক্ষতা দেখুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-indigo-300 rounded-xl border border-slate-200/90 p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-1.5">
+<div id="dash-card-kpi-1" onclick="document.getElementById('dash-subject-mastery-box')?.scrollIntoView({behavior:'smooth', block:'center'})" title="বিষয়ভিত্তিক দক্ষতা দেখুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-indigo-300 rounded-xl border border-slate-200/90 p-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-1.5">
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-readiness" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">সামগ্রিক প্রস্তুতি</div>
 <div id="dash-kpi-readiness" class="text-base sm:text-lg font-extrabold font-mono text-indigo-700 leading-tight">0%</div>
@@ -666,7 +695,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </svg>
 </div>
 <!-- Ring 2: Accuracy -->
-<div id="dash-card-kpi-2" onclick="document.getElementById('dash-subject-mastery-box')?.scrollIntoView({behavior:'smooth', block:'center'})" title="বিষয়ভিত্তিক সঠিকতা দেখুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-emerald-300 rounded-xl border border-slate-200/90 p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-1.5">
+<div id="dash-card-kpi-2" onclick="document.getElementById('dash-subject-mastery-box')?.scrollIntoView({behavior:'smooth', block:'center'})" title="বিষয়ভিত্তিক সঠিকতা দেখুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-emerald-300 rounded-xl border border-slate-200/90 p-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-1.5">
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-acc" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">সঠিকতার হার</div>
 <div id="dash-kpi-acc" class="text-base sm:text-lg font-extrabold font-mono text-emerald-600 leading-tight">0%</div>
@@ -678,7 +707,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </svg>
 </div>
 <!-- Ring 3: Syllabus & Streak -->
-<div id="dash-card-kpi-3" onclick="switchMode('refhub'); setRefHubTab('syllabus');" title="সিলেবাস ট্র্যাকার খুলুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-amber-300 rounded-xl border border-slate-200/90 p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-1.5">
+<div id="dash-card-kpi-3" onclick="switchMode('refhub'); setRefHubTab('syllabus');" title="সিলেবাস ট্র্যাকার খুলুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-amber-300 rounded-xl border border-slate-200/90 p-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-1.5">
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-syl" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">সিলেবাস সম্পন্ন</div>
 <div id="dash-kpi-syl" class="text-base sm:text-lg font-extrabold font-mono text-amber-600 leading-tight">0%</div>
@@ -690,7 +719,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </svg>
 </div>
 <!-- Card 4: Question Bank, Mistakes & Real Trend -->
-<div id="dash-card-kpi-4" onclick="setRevisionTab('mistakes'); switchMode('revision')" title="ভুল প্রশ্নের ব্যাংক খুলুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-rose-300 rounded-xl border border-slate-200/90 p-3 shadow-xs hover:shadow-md transition-all flex items-center justify-between gap-1.5">
+<div id="dash-card-kpi-4" onclick="setRevisionTab('mistakes'); switchMode('revision')" title="ভুল প্রশ্নের ব্যাংক খুলুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-rose-300 rounded-xl border border-slate-200/90 p-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-1.5">
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-pool" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">প্রশ্ন ব্যাংক</div>
 <div id="dash-kpi-pool" class="text-base sm:text-lg font-extrabold font-mono text-slate-900 leading-tight">1,825+</div>
@@ -707,7 +736,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <!-- Subject-wise Mastery & Focus Areas -->
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-3">
 <!-- Subject-wise Mastery -->
-<div id="dash-subject-mastery-box" class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-2.5">
+<div id="dash-subject-mastery-box" class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
 <div class="flex items-center justify-between gap-2">
 <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>📊</span><span>বিষয়ভিত্তিক দক্ষতা</span></h3>
 <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">Live Stats</span>
@@ -715,7 +744,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div id="dash-subject-mastery" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
 </div>
 <!-- Focus Areas & Recommended Practice -->
-<div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3 flex flex-col justify-between">
+<div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 flex flex-col justify-between">
 <div class="space-y-2.5">
 <div class="flex items-center justify-between">
 <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>⚠️</span><span>ফোকাস এরিয়া</span></h3>
@@ -736,7 +765,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <!-- ==================== NEXT PAGE: ALL MODULES (3D TABS) ==================== -->
 <section id="modules-view" class="hidden max-w-6xl mx-auto space-y-4">
 <!-- Compact 3D Tabbed Dashboard -->
-<div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+<div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-2">
 <button id="dash-tab-exam" onclick="setDashTab('exam')" class="btn-3d btn-3d-indigo px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-extrabold cursor-pointer flex items-center gap-1.5">
@@ -756,7 +785,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </div>
 <!-- TAB 1: MAIN EXAM -->
 <div id="dash-panel-exam" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-<button onclick="startNewMockAndOpen()" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs space-y-1 cursor-pointer">
+<button onclick="startNewMockAndOpen()" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm shrink-0">🎯</span>
 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold truncate">150 MCQ • 150m</span>
@@ -772,7 +801,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">মাইন্ড-ম্যাপ ও গণিত ট্রিকস</div>
 <p class="text-[11px] text-slate-500 truncate">৮ ভিজ্যুয়াল চার্ট • ১০ স্টেপ-ট্রিক</p>
 </button>
-<button onclick="switchMode('practice')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs space-y-1 cursor-pointer">
+<button onclick="switchMode('practice')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">📚</span>
 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">2,100 MCQ</span>
@@ -780,7 +809,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">ইউনিটভিত্তিক অনুশীলন</div>
 <p class="text-[11px] text-slate-500 truncate">৬ বিষয় মোট ২,১০০টি প্রশ্ন</p>
 </button>
-<button onclick="switchMode('slst3')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs space-y-1 cursor-pointer">
+<button onclick="switchMode('slst3')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm shrink-0">🔥</span>
 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">500 স্পেশাল</span>
@@ -788,7 +817,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">স্পেশাল TET ব্যাংক</div>
 <p class="text-[11px] text-slate-500 truncate">বাছাইকৃত ৬০০ হাই-ইল্ড প্রশ্ন (১০০×৬)</p>
 </button>
-<button onclick="switchMode('pyq')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs space-y-1 cursor-pointer">
+<button onclick="switchMode('pyq')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0">📜</span>
 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">2016 &amp; 2025</span>
@@ -796,7 +825,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">বিগত বছরের PYQ</div>
 <p class="text-[11px] text-slate-500 truncate">৫৫ + ৬০ সমাধান</p>
 </button>
-<button id="dash-card-ptet" onclick="switchMode('ptet')" class="hidden group min-w-0 text-left bg-emerald-50/80 hover:bg-white hover:border-emerald-500 rounded-xl border border-emerald-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button id="dash-card-ptet" onclick="switchMode('ptet')" class="hidden group min-w-0 text-left bg-emerald-50/80 hover:bg-white hover:border-emerald-500 rounded-xl border border-emerald-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shrink-0">📝</span>
 <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">120 MCQ • 120m</span>
@@ -804,7 +833,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-emerald-950 group-hover:text-emerald-700 truncate">PTET টেস্ট (১৫০ নম্বর)</div>
 <p class="text-[11px] text-emerald-700 truncate">CDP + বাংলা + Eng + EVS</p>
 </button>
-<button id="dash-card-pmath" onclick="switchMode('pmath')" class="hidden group min-w-0 text-left bg-gradient-to-br from-amber-50 to-orange-50/70 hover:from-white hover:to-amber-50 hover:border-amber-400 rounded-xl border border-amber-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button id="dash-card-pmath" onclick="switchMode('pmath')" class="hidden group min-w-0 text-left bg-gradient-to-br from-amber-50 to-orange-50/70 hover:from-white hover:to-amber-50 hover:border-amber-400 rounded-xl border border-amber-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm shrink-0">📐</span>
 <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">300 MCQ</span>
@@ -812,7 +841,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-amber-700 truncate">গণিত ও পেডাগজি</div>
 <p class="text-[11px] text-slate-500 truncate">৩০০টি গণিত প্রশ্ন (৫ অধ্যায়)</p>
 </button>
-<button id="dash-card-evs" onclick="switchMode('evs')" class="hidden group min-w-0 text-left bg-teal-50/70 hover:bg-white hover:border-teal-400 rounded-xl border border-teal-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button id="dash-card-evs" onclick="switchMode('evs')" class="hidden group min-w-0 text-left bg-teal-50/70 hover:bg-white hover:border-teal-400 rounded-xl border border-teal-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-sm shrink-0">🌿</span>
 <span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[9px] font-bold">1,020+ MCQ</span>
@@ -820,7 +849,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-teal-700 truncate">প্রাইমারি EVS হাব</div>
 <p class="text-[11px] text-slate-500 truncate">নোটস ও ১,০২০+ পরিবেশ প্রশ্ন</p>
 </button>
-<button id="dash-card-pcdp" onclick="switchMode('pcdp')" class="hidden group min-w-0 text-left bg-purple-50/70 hover:bg-white hover:border-purple-400 rounded-xl border border-purple-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button id="dash-card-pcdp" onclick="switchMode('pcdp')" class="hidden group min-w-0 text-left bg-purple-50/70 hover:bg-white hover:border-purple-400 rounded-xl border border-purple-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shrink-0">🧠</span>
 <span class="text-[10px] font-extrabold text-purple-600 bg-purple-100 px-1.5 py-0.5 rounded-md">500 Q + নোটস</span>
@@ -828,7 +857,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <p class="text-xs font-extrabold text-slate-900 truncate">প্রাইমারি CDP মাস্টার</p>
 <p class="text-[11px] text-purple-700 truncate">৫০০ MCQ + ২২টি কোচিং নোটস</p>
 </button>
-<button id="dash-card-hssem" onclick="switchMode('hssem')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs space-y-1 cursor-pointer">
+<button id="dash-card-hssem" onclick="switchMode('hssem')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-sm shrink-0">📘</span>
 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">450+ প্রশ্ন</span>
@@ -836,7 +865,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">ক্লাস VI–VIII মডিউল</div>
 <p class="text-[11px] text-slate-500 truncate">৬টি অধ্যায়ভিত্তিক মডিউল</p>
 </button>
-<button onclick="switchMode('revision')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs space-y-1 cursor-pointer">
+<button onclick="switchMode('revision')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm shrink-0">⚡</span>
 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">A&amp;R + Quiz</span>
@@ -847,37 +876,37 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </div>
 <!-- TAB 2: LAB -->
 <div id="dash-panel-lab" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-<button onclick="switchMode('aiassist')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button onclick="switchMode('aiassist')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center text-sm">🤖</span><span class="text-[10px] font-bold text-slate-400 group-hover:text-emerald-600">খুলুন →</span></div>
 <div class="text-xs font-extrabold text-slate-900 truncate">AI Education Assistant</div>
 <p class="text-[11px] text-slate-500 truncate">স্মার্ট চ্যাট টিউটর ও MCQ</p>
 </button>
-<button onclick="switchMode('aisuite')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button onclick="switchMode('aisuite')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm">🎙️</span><span class="text-[10px] font-bold text-slate-400 group-hover:text-emerald-600">খুলুন →</span></div>
 <div class="text-xs font-extrabold text-slate-900 truncate">AI Special Suite (১০টি)</div>
 <p class="text-[11px] text-slate-500 truncate">Voice, Debate ও Flashcard</p>
 </button>
-<button onclick="switchMode('theorylab')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button onclick="switchMode('theorylab')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center text-sm">🔬</span><span class="text-[10px] font-bold text-slate-400 group-hover:text-emerald-600">খুলুন →</span></div>
 <div class="text-xs font-extrabold text-slate-900 truncate">Education Theory Lab</div>
 <p class="text-[11px] text-slate-500 truncate">Piaget, Pavlov, Skinner, ZPD</p>
 </button>
-<button onclick="switchMode('knowledgelab')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button onclick="switchMode('knowledgelab')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">🏛️</span><span class="text-[10px] font-bold text-slate-400 group-hover:text-emerald-600">খুলুন →</span></div>
 <div class="text-xs font-extrabold text-slate-900 truncate">Knowledge Lab</div>
 <p class="text-[11px] text-slate-500 truncate">জীবনী, বই, উক্তি ও কমিশন</p>
 </button>
-<button id="dash-card-statprac" onclick="switchMode('statprac')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button id="dash-card-statprac" onclick="switchMode('statprac')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center text-sm">📐</span><span class="text-[10px] font-bold text-slate-400 group-hover:text-emerald-600">খুলুন →</span></div>
 <div class="text-xs font-extrabold text-slate-900 truncate">স্কোর ও সোশ্যাল ল্যাব</div>
 <p class="text-[11px] text-slate-500 truncate">গ্রাফ, NPC ও ক্যালকুলেটর</p>
 </button>
-<button onclick="switchMode('studyroom')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button onclick="switchMode('studyroom')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm">📖</span><span class="text-[10px] font-bold text-slate-400 group-hover:text-emerald-600">খুলুন →</span></div>
 <div class="text-xs font-extrabold text-slate-900 truncate">Smart Study Room</div>
 <p class="text-[11px] text-slate-500 truncate">Chapter পড়া ও One-liner</p>
 </button>
-<button onclick="switchMode('notes')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-1 cursor-pointer">
+<button onclick="switchMode('notes')" class="group min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-emerald-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">📖</span><span class="text-[10px] font-bold text-slate-400 group-hover:text-emerald-600">খুলুন →</span></div>
 <div class="text-xs font-extrabold text-slate-900 truncate">৬ বিষয়ের মাস্টার নোটস</div>
 <p class="text-[11px] text-slate-500 truncate">ডেসক্রিপটিভ নোটস ও PDF</p>
@@ -885,43 +914,43 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </div>
 <!-- TAB 3: TOOLS -->
 <div id="dash-panel-tools" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-<button onclick="switchMode('handwritten')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('handwritten')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">✍️ Handwritten Notes</div>
 <p class="text-[11px] text-slate-500 truncate">হাতে লেখা শর্ট নোটস</p>
 </button>
-<button onclick="switchMode('tricks')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('tricks')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">🧠 শর্ট ট্রিকস (৪১+)</div>
 <p class="text-[11px] text-slate-500 truncate">ছন্দ ও নেমোনিক্স</p>
 </button>
-<button onclick="switchMode('refhub')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('refhub')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">🏛️ থিঙ্কার্স ও সিলেবাস</div>
 <p class="text-[11px] text-slate-500 truncate">টাইমলাইন ও সিলেবাস</p>
 </button>
-<button onclick="switchMode('coaching')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('coaching')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">🏫 কোচিং নোটস ও ভিডিও</div>
 <p class="text-[11px] text-slate-500 truncate">BSSEI, Adda247 ও নোট</p>
 </button>
-<button onclick="switchMode('interview')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('interview')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">🎤 ইন্টারভিউ ও ডেমো</div>
 <p class="text-[11px] text-slate-500 truncate">৩৫টি প্রশ্ন ও ১০ ডেমো</p>
 </button>
-<button onclick="switchMode('daily')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('daily')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">📅 ডেইলি ও Sync</div>
 <p class="text-[11px] text-slate-500 truncate">ডেইলি ২০ প্রশ্ন ও সিঙ্ক</p>
 </button>
-<button onclick="switchMode('stats')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('stats')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">📊 অগ্রগতি অ্যানালিটিক্স</div>
 <p class="text-[11px] text-slate-500 truncate">ইউনিটভিত্তিক সঠিকতা</p>
 </button>
-<button onclick="switchMode('settings')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('settings')" class="min-w-0 text-left bg-slate-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-slate-900 truncate">⚙️ সেটিংস ও ব্যাকআপ</div>
 <p class="text-[11px] text-slate-500 truncate">ডার্ক মোড ও ব্যাকআপ</p>
 </button>
-<button onclick="switchMode('mindmap')" class="min-w-0 text-left bg-amber-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-amber-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="switchMode('mindmap')" class="min-w-0 text-left bg-amber-50/70 hover:bg-white hover:border-amber-400 rounded-xl border border-amber-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-amber-950 truncate">🧠 মাইন্ড ম্যাপ (Mind Map)</div>
 <p class="text-[11px] text-amber-800 truncate">৬ বিষয়ের ভিজ্যুয়াল ম্যাপ</p>
 </button>
-<button onclick="openGlobalSearch()" class="min-w-0 text-left bg-indigo-50/70 hover:border-indigo-400 rounded-xl border border-indigo-200 p-2.5 sm:p-3 shadow-xs transition space-y-0.5 cursor-pointer">
+<button onclick="openGlobalSearch()" class="min-w-0 text-left bg-indigo-50/70 hover:border-indigo-400 rounded-xl border border-indigo-200 p-2.5 sm:p-3 shadow-sm transition space-y-0.5 cursor-pointer">
 <div class="text-xs font-extrabold text-indigo-900 truncate">🔍 গ্লোবাল সার্চ</div>
 <p class="text-[11px] text-indigo-700 truncate">সব প্রশ্ন ও নোটস খুঁজুন</p>
 </button>
@@ -1017,12 +1046,12 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </div>
 <div id="mock-upper10-secbar" class="hidden flex flex-wrap items-center gap-1.5 pt-0.5">
 <span class="text-[10px] font-extrabold text-amber-200 mr-0.5">বিভাগ:</span>
-<button type="button" data-sec="0" onclick="jumpMockSection(0)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-purple-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs transition">CDP (১-৩০)</button>
-<button type="button" data-sec="30" onclick="jumpMockSection(30)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs transition">বাংলা (৩১-৬০)</button>
-<button type="button" data-sec="60" onclick="jumpMockSection(60)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs transition">English (৬১-৯০)</button>
-<button type="button" data-sec="90" onclick="jumpMockSection(90)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs transition">ইতিহাস (৯১-১১০)</button>
-<button type="button" data-sec="110" onclick="jumpMockSection(110)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs transition">ভূগোল (১১১-১৩০)</button>
-<button type="button" data-sec="130" onclick="jumpMockSection(130)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-indigo-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs transition">পলিটি ও অর্থনীতি (১৩১-১৫০)</button>
+<button type="button" data-sec="0" onclick="jumpMockSection(0)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-purple-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm transition">CDP (১-৩০)</button>
+<button type="button" data-sec="30" onclick="jumpMockSection(30)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm transition">বাংলা (৩১-৬০)</button>
+<button type="button" data-sec="60" onclick="jumpMockSection(60)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm transition">English (৬১-৯০)</button>
+<button type="button" data-sec="90" onclick="jumpMockSection(90)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm transition">ইতিহাস (৯১-১১০)</button>
+<button type="button" data-sec="110" onclick="jumpMockSection(110)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm transition">ভূগোল (১১১-১৩০)</button>
+<button type="button" data-sec="130" onclick="jumpMockSection(130)" class="mock-sec-btn px-2.5 py-0.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-indigo-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm transition">পলিটি ও অর্থনীতি (১৩১-১৫০)</button>
 </div>
 <div class="mt-2.5 w-full h-2 bg-white/25 rounded-full overflow-hidden">
 <div id="mock-progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -1452,7 +1481,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <div id="evs-notes-box" class="hidden space-y-3"></div>
 <div id="evs-mcq-box" class="space-y-3"></div>
-<div id="evs-pager" class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-emerald-100 p-3 shadow-xs"></div>
+<div id="evs-pager" class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-emerald-100 p-3 shadow-sm"></div>
 </section>
 <section id="pcdp-view" class="hidden max-w-5xl mx-auto space-y-4">
 <div class="bg-gradient-to-r from-purple-700 via-indigo-700 to-violet-700 text-white rounded-3xl p-4 sm:p-5 shadow-lg flex flex-wrap items-center justify-between gap-3">
@@ -1466,12 +1495,12 @@ CTET/মডেল PYQ (২৫টি)
 <button onclick="resetPcdpQuiz()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-rose-500/80 border border-white/25 text-xs font-bold cursor-pointer">↺ রিসেট</button>
 </div>
 </div>
-<div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+<div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
 <div class="flex flex-wrap items-center gap-2">
 <button id="pcdp-sub-mcq" onclick="setPcdpSubTab('mcq')" class="btn-3d px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">📝 ৫০০টি MCQ ও মক টেস্ট</button>
 <button id="pcdp-sub-notes" onclick="setPcdpSubTab('notes')" class="btn-3d px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">🏫 ২২টি কোচিং নোটস ও ট্রিকস</button>
 </div>
-<button id="pcdp-mock30-btn" onclick="startPcdp30Mock()" class="px-3.5 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-900 text-xs font-extrabold cursor-pointer shadow-xs">🎯 ৩০ নম্বরের মক সেট</button>
+<button id="pcdp-mock30-btn" onclick="startPcdp30Mock()" class="px-3.5 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-900 text-xs font-extrabold cursor-pointer shadow-sm">🎯 ৩০ নম্বরের মক সেট</button>
 </div>
 <div id="pcdp-mcq-panel" class="space-y-3">
 <div id="pcdp-unit-pills" class="flex flex-wrap items-center gap-1.5"></div>
@@ -1598,11 +1627,11 @@ CTET/মডেল PYQ (২৫টি)
 <button type="button" onclick="openRoughPad()" class="px-2.5 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-extrabold cursor-pointer transition">✏️ রাফ খাতা</button>
 </div>
 <div class="flex flex-wrap gap-1.5">
-<button onclick="jumpPtetSection(0)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-purple-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs">CDP (১-৩০)</button>
-<button onclick="jumpPtetSection(30)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs">বাংলা (৩১-৬০)</button>
-<button onclick="jumpPtetSection(60)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs">Eng (৬১-৯০)</button>
-<button onclick="jumpPtetSection(90)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs">গণিত (৯১-১২০)</button>
-<button onclick="jumpPtetSection(120)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-xs">EVS (১২১-১৫০)</button>
+<button onclick="jumpPtetSection(0)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-purple-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm">CDP (১-৩০)</button>
+<button onclick="jumpPtetSection(30)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm">বাংলা (৩১-৬০)</button>
+<button onclick="jumpPtetSection(60)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm">Eng (৬১-৯০)</button>
+<button onclick="jumpPtetSection(90)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm">গণিত (৯১-১২০)</button>
+<button onclick="jumpPtetSection(120)" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-white text-[10px] font-extrabold cursor-pointer shadow-sm">EVS (১২১-১৫০)</button>
 </div>
 </div>
 <div id="ptet-split-layout" class="space-y-4">
@@ -1632,14 +1661,14 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 <!-- PTET 4-Color CBT OMR Palette -->
-<div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-2.5 no-print">
+<div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5 no-print">
 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold text-slate-700">
 <span>🔢 CBT OMR নেভিগেটর (১–১৫০)</span>
 <div id="ptet-cbt-legend" class="flex flex-wrap items-center gap-2 text-[10px] font-bold">
-<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></span> উত্তরিত (<span id="ptet-cnt-ans">0</span>)</span>
-<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-violet-600 inline-block"></span> রিভিউ (<span id="ptet-cnt-rev">0</span>)</span>
-<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></span> বাদ পড়া (<span id="ptet-cnt-skip">0</span>)</span>
-<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-slate-200 border border-slate-300 inline-block"></span> অদেখা (<span id="ptet-cnt-unseen">150</span>)</span>
+<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> উত্তরিত (<span id="ptet-cnt-ans">0</span>)</span>
+<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-violet-600 inline-block"></span> রিভিউ (<span id="ptet-cnt-rev">0</span>)</span>
+<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> বাদ পড়া (<span id="ptet-cnt-skip">0</span>)</span>
+<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 border border-slate-300 inline-block"></span> অদেখা (<span id="ptet-cnt-unseen">150</span>)</span>
 </div>
 </div>
 <div id="ptet-palette" class="grid gap-1" style="grid-template-columns: repeat(auto-fill, minmax(28px, 1fr))"></div>
@@ -1656,7 +1685,7 @@ CTET/মডেল PYQ (২৫টি)
 <p class="text-xs text-slate-500">ক্লিকযোগ্য ভিজ্যুয়াল চার্ট, ধাপে ধাপে শর্ট-ট্রিক সমাধান এবং লাইভ গণিত সলভার</p>
 </div>
 <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-<button id="up-tab-mindmap" type="button" onclick="setUltraProTab('mindmap')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition bg-slate-900 text-white shadow-xs">🧠 মাইন্ড-ম্যাপ ও চার্ট</button>
+<button id="up-tab-mindmap" type="button" onclick="setUltraProTab('mindmap')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition bg-slate-900 text-white shadow-sm">🧠 মাইন্ড-ম্যাপ ও চার্ট</button>
 <button id="up-tab-mathlab" type="button" onclick="setUltraProTab('mathlab')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition text-slate-700 hover:bg-white">⚡ গণিত শর্ট-ট্রিকস ল্যাব</button>
 </div>
 </div>
@@ -1728,14 +1757,14 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <button id="trap-speak-btn" type="button" onclick="readTetTraps()" class="btn-3d px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 border border-white/30 text-white text-xs font-extrabold cursor-pointer">🔊 শুনুন</button>
 </div>
-<div class="bg-white rounded-2xl border border-rose-200 p-3 flex flex-wrap items-center gap-2 shadow-xs">
+<div class="bg-white rounded-2xl border border-rose-200 p-3 flex flex-wrap items-center gap-2 shadow-sm">
 <span class="text-xs font-extrabold text-slate-700">বিষয় ফিল্টার:</span>
 <div id="tettrap-filters" class="flex flex-wrap gap-1.5"></div>
 </div>
 <div id="tettrap-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 </section>
 <!-- ==================== ON-SCREEN MATH ROUGH PAD MODAL ==================== -->
-<div id="rough-pad-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+<div id="rough-pad-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
 <div class="bg-white rounded-2xl border-2 border-amber-300 w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col">
 <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
 <div class="flex items-center gap-2">
@@ -1746,9 +1775,9 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <div class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-1.5">
-<button type="button" onclick="setRoughPadTool('pen', '#0f172a')" class="w-6 h-6 rounded-full bg-slate-900 border-2 border-white shadow-xs cursor-pointer" title="কালো কালি"></button>
-<button type="button" onclick="setRoughPadTool('pen', '#2563eb')" class="w-6 h-6 rounded-full bg-blue-600 border-2 border-white shadow-xs cursor-pointer" title="নীল কালি"></button>
-<button type="button" onclick="setRoughPadTool('pen', '#dc2626')" class="w-6 h-6 rounded-full bg-red-600 border-2 border-white shadow-xs cursor-pointer" title="লাল কালি"></button>
+<button type="button" onclick="setRoughPadTool('pen', '#0f172a')" class="w-6 h-6 rounded-full bg-slate-900 border-2 border-white shadow-sm cursor-pointer" title="কালো কালি"></button>
+<button type="button" onclick="setRoughPadTool('pen', '#2563eb')" class="w-6 h-6 rounded-full bg-blue-600 border-2 border-white shadow-sm cursor-pointer" title="নীল কালি"></button>
+<button type="button" onclick="setRoughPadTool('pen', '#dc2626')" class="w-6 h-6 rounded-full bg-red-600 border-2 border-white shadow-sm cursor-pointer" title="লাল কালি"></button>
 <button type="button" onclick="setRoughPadTool('eraser', '#ffffff')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-extrabold cursor-pointer">🧽 ইরেজার</button>
 <select id="rough-pad-size" onchange="setRoughPadSize(this.value)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-700 cursor-pointer">
 <option value="2">সরু পেন</option>
@@ -2036,7 +2065,7 @@ CTET/মডেল PYQ (২৫টি)
 <p id="daily-pool-subtitle" class="text-xs text-sky-100 mt-0.5">প্রতিদিন নতুন ২০টি প্রশ্ন • কাস্টম ও ইন্টারনেট সিঙ্ক প্রশ্ন সরাসরি মক টেস্টে যুক্ত হয়</p>
 </div>
 <div class="flex items-center gap-2">
-<span id="daily-streak-badge" class="px-3 py-1 rounded-xl bg-amber-300 text-slate-900 text-xs font-extrabold shadow-xs">🔥 স্ট্রিক: 0 দিন</span>
+<span id="daily-streak-badge" class="px-3 py-1 rounded-xl bg-amber-300 text-slate-900 text-xs font-extrabold shadow-sm">🔥 স্ট্রিক: 0 দিন</span>
 </div>
 </div>
 <!-- Sub-tabs inside Daily & Sync -->
@@ -2226,7 +2255,7 @@ CTET/মডেল PYQ (২৫টি)
 </footer>
 
 <!-- Live Internet / Google Web Search Modal -->
-<div id="web-search-modal" onclick="if(event.target===this) closeWebSearchModal()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
+<div id="web-search-modal" onclick="if(event.target===this) closeWebSearchModal()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
 <div class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl border-2 border-sky-200 space-y-3 mt-6">
 <div class="flex items-center justify-between gap-2">
 <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5"><span>🌐</span><span>ইন্টারনেট ও গুগল সার্চ (Live Answer)</span></h3>
@@ -2244,8 +2273,8 @@ CTET/মডেল PYQ (২৫টি)
 <button type="button" onclick="quickWebSearch('ভাইগটস্কি ZPD')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-sky-50 text-slate-700 font-bold cursor-pointer">ভাইগটস্কি ZPD</button>
 </div>
 <div id="web-search-actions" class="hidden flex flex-wrap items-center gap-2 pt-1">
-<button type="button" onclick="openInGoogleSearch()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-xs"><span>🔍</span><span>Google-এ পুরো উত্তর দেখুন ↗</span></button>
-<button type="button" onclick="openInYoutubeSearch()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-xs"><span>▶️</span><span>YouTube ক্লাস খুঁজুন ↗</span></button>
+<button type="button" onclick="openInGoogleSearch()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-sm"><span>🔍</span><span>Google-এ পুরো উত্তর দেখুন ↗</span></button>
+<button type="button" onclick="openInYoutubeSearch()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shadow-sm"><span>▶️</span><span>YouTube ক্লাস খুঁজুন ↗</span></button>
 </div>
 <div id="web-search-results" class="max-h-[55vh] overflow-y-auto space-y-2.5 text-xs">
 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 font-semibold">উপরের বক্সে যেকোনো প্রশ্ন বা টপিক লিখে <strong>সার্চ</strong> চাপুন—ইন্টারনেট (Wikipedia ও DuckDuckGo) থেকে সরাসরি উত্তর এখানে দেখাবে, পাশাপাশি ১ ক্লিকে Google-এও খুলতে পারবেন।</div>
@@ -2253,7 +2282,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 <!-- Global Search Modal -->
-<div id="global-search-modal" onclick="if(event.target===this) closeGlobalSearch()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
+<div id="global-search-modal" onclick="if(event.target===this) closeGlobalSearch()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
 <div class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-5 shadow-2xl border-2 border-indigo-200 space-y-3 mt-6">
 <div class="flex items-center justify-between gap-2">
 <h3 class="text-sm sm:text-base font-extrabold text-indigo-950">🔍 গ্লোবাল সার্চ (সব প্রশ্ন, নোটস, ট্রিকস, ইন্টারভিউ ও থিঙ্কার্স)</h3>
@@ -2265,7 +2294,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 <!-- In-Page Confirmation Modal -->
-<div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/150 backdrop-blur-xs flex items-center justify-center p-4">
+<div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/150 backdrop-blur-sm flex items-center justify-center p-4">
 <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-indigo-100 space-y-3.5">
 <h3 id="modal-title" class="text-base font-extrabold text-slate-900"></h3>
 <p id="modal-body" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
@@ -2275,8 +2304,9 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 </div>
-  <script src="./app.js?v=6"></script>
-<div id="pdf-export-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+  <script src="./app.js?v=8" onload="window.__prAppLoaded=true;var b=document.getElementById('pr-boot-loader');if(b){b.style.opacity='0';setTimeout(function(){b.remove();},260);}" onerror="var s=document.getElementById('pr-boot-sub'),r=document.getElementById('pr-boot-retry');if(s)s.textContent='অ্যাপ স্ক্রিপ্ট লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';if(r)r.style.display='inline-block';"></script>
+<script>setTimeout(function(){var b=document.getElementById('pr-boot-loader');if(b&&(window.__prAppLoaded||typeof renderAll==='function')){b.remove();}},1500);</script>
+<div id="pdf-export-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
 <div class="bg-white rounded-2xl border-2 border-indigo-200 max-w-md w-full p-5 shadow-2xl space-y-3">
 <div class="flex items-center justify-between">
 <h3 class="text-base font-extrabold text-slate-900">📄 PDF / প্রিন্ট ও ডাউনলোড</h3>
@@ -2337,7 +2367,8 @@ function prOpenModal({title,msg,fields,okLabel,okClass,onConfirm}){
   m.classList.remove('hidden');
 }
 function setPremiumTab(t){prTab=t;renderPremiumCentre()}
-function prToday(){return new Date().toISOString().slice(0,10)}
+function prDateStr(d){const dt=d||new Date();return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
+function prToday(){return prDateStr(new Date())}
 function prAnswered(){try{return Object.keys(state.practiceAnswers||{}).length}catch(e){return 0}}
 function prCorrect(){try{return Object.entries(state.practiceAnswers||{}).filter(([id,r])=>{const q=Q_MAP.get(Number(id));return q&&r.sel===q.a}).length}catch(e){return 0}}
 function renderPremiumCentre(){
@@ -2353,9 +2384,13 @@ function renderPremiumCentre(){
  else if(prTab==='analytics') p.innerHTML=`<div class="${card}"><h3 class="text-lg font-extrabold">📈 পারফরম্যান্স অ্যানালিটিক্স</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4"><div class="bg-slate-50 rounded-xl p-3"><div class="text-xs text-slate-500">মোট উত্তর</div><b class="text-2xl">${ans}</b></div><div class="bg-slate-50 rounded-xl p-3"><div class="text-xs text-slate-500">সঠিক</div><b class="text-2xl">${cor}</b></div><div class="bg-slate-50 rounded-xl p-3"><div class="text-xs text-slate-500">ভুল</div><b class="text-2xl">${ans-cor}</b></div><div class="bg-slate-50 rounded-xl p-3"><div class="text-xs text-slate-500">Accuracy</div><b class="text-2xl">${ans?Math.round(cor/ans*100):0}%</b></div></div><div class="mt-4 text-sm text-slate-600">বিষয়ভিত্তিক নির্ভুলতা ও প্রশ্ন-ব্যাংকের অগ্রগতি দেখতে মূল <b>অগ্রগতি</b> মডিউলও ব্যবহার করো।</div><button onclick="switchMode('stats')" class="mt-3 rounded-xl bg-indigo-600 text-white px-4 py-2 font-bold">সম্পূর্ণ রিপোর্ট খুলুন</button></div><div class="${card}"><h3 class="font-extrabold">🧭 Weak-area review</h3><p class="text-sm text-slate-500 mt-1">ভুল প্রশ্নের তালিকা থেকে দুর্বল ধারণাগুলো পুনরায় অনুশীলন করো।</p><button onclick="switchMode('revision')" class="mt-3 rounded-xl bg-rose-50 text-rose-700 px-4 py-2 font-bold">ভুল প্রশ্ন রিভিশন</button></div>`;
  else if(prTab==='library') p.innerHTML=`<div class="${card}"><h3 class="text-lg font-extrabold">📚 ব্যক্তিগত ডিজিটাল লাইব্রেরি</h3><p class="text-sm text-slate-500 mt-1">নিজের নোট, PDF ও রিভিশন রিসোর্স এই ডিভাইসে সংরক্ষণ করো।</p><textarea id="pr-note" rows="5" class="mt-3 w-full rounded-xl border p-3" placeholder="নিজের নোট লিখুন...">${(prData.note||'').replace(/</g,'&lt;')}</textarea><div class="flex flex-wrap gap-2 mt-2"><button onclick="prSaveNote()" class="rounded-xl bg-indigo-600 text-white px-4 py-2 font-bold">নোট সেভ</button><button onclick="switchMode('handwritten')" class="rounded-xl bg-slate-100 px-4 py-2 font-bold">হ্যান্ডরিটেন নোটস</button><button onclick="switchMode('notes')" class="rounded-xl bg-slate-100 px-4 py-2 font-bold">মাস্টার নোটস</button></div><div class="text-xs text-slate-500 mt-3">PDF আপলোড ও হ্যান্ডরিটেন নোটের জন্য বিদ্যমান মডিউল ব্যবহার করা যাবে।</div></div>`;
  else if(prTab==='ai') p.innerHTML=`<div class="${card}"><div class="flex items-center gap-2"><span class="text-2xl">🤖</span><h3 class="text-lg font-extrabold">AI Learning Centre</h3></div><p class="text-sm text-slate-500 mt-1">বাংলায় ব্যাখ্যা, কঠিন MCQ তৈরি, অধ্যায়ভিত্তিক কুইজ ও PDF থেকে প্রশ্ন তৈরির জন্য AI workflow-এর জায়গা।</p><div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"><b>সংযোগ প্রয়োজন:</b> প্রকৃত AI উত্তর তৈরির জন্য নিরাপদ backend/API key, PDF parser এবং অনুমতি-ভিত্তিক AI provider সংযোগ লাগবে। API key HTML ফাইলে রাখা নিরাপদ নয়।</div><textarea id="pr-ai-prompt" rows="4" class="mt-3 w-full rounded-xl border p-3" placeholder="যেমন: Piaget-এর Concrete Operational Stage থেকে ৫টি কঠিন application-based MCQ তৈরি করো..."></textarea><div class="flex flex-wrap gap-2 mt-2"><button onclick="prCopyPrompt()" class="rounded-xl bg-indigo-600 text-white px-4 py-2 font-bold">প্রম্পট কপি</button><button onclick="prSetPrompt('এই বিষয়টি সহজ বাংলায় উদাহরণসহ বুঝিয়ে দাও: ')" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">সহজ ব্যাখ্যা</button><button onclick="prSetPrompt('CTET/TET মানের ১০টি কঠিন application-based MCQ তৈরি করো: ')" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">MCQ তৈরি</button><button onclick="prSetPrompt('এই অধ্যায়ের দুর্বল অংশ চিহ্নিত করে revision plan তৈরি করো: ')" class="rounded-xl bg-slate-100 px-3 py-2 font-bold">Revision plan</button></div></div><div class="${card}"><h3 class="font-extrabold">বিদ্যমান AI মডিউল</h3><div class="flex flex-wrap gap-2 mt-3"><button onclick="switchMode('aiassist')" class="rounded-xl bg-violet-50 px-3 py-2 font-bold">AI Education Assistant</button><button onclick="switchMode('aisuite')" class="rounded-xl bg-violet-50 px-3 py-2 font-bold">AI Special Suite</button><button onclick="switchMode('theorylab')" class="rounded-xl bg-violet-50 px-3 py-2 font-bold">Theory Lab</button></div></div>`;
- else p.innerHTML=`<div class="${card}"><h3 class="text-lg font-extrabold">⚙️ Personalization & Backup</h3><div class="grid sm:grid-cols-2 gap-3 mt-4"><label class="text-sm font-bold">ইন্টারফেস থিম<select id="pr-theme" class="mt-1 w-full rounded-xl border p-3"><option value="light">Light / Clean</option><option value="dark">Dark (বিদ্যমান ডার্ক মোড)</option></select></label><label class="text-sm font-bold">পছন্দের ফন্ট সাইজ<select id="pr-font" class="mt-1 w-full rounded-xl border p-3"><option value="sm">ছোট</option><option value="md">মাঝারি</option><option value="lg">বড়</option></select></label></div><div class="flex flex-wrap gap-2 mt-4"><button onclick="toggleDarkMode();" class="rounded-xl bg-slate-900 text-white px-4 py-2 font-bold">ডার্ক মোড টগল</button><button onclick="prExportBackup()" class="rounded-xl bg-emerald-600 text-white px-4 py-2 font-bold">⬇ Backup Export</button><label class="rounded-xl bg-indigo-50 px-4 py-2 font-bold cursor-pointer">⬆ Backup Import<input type="file" accept="application/json" class="hidden" onchange="prImportBackup(event)"></label></div><p class="text-xs text-slate-500 mt-3">এই ব্যাকআপে অ্যাপের বর্তমান LocalStorage ডেটা অন্তর্ভুক্ত হবে। Cloud sync ও multi-device sync-এর জন্য আলাদা সার্ভার/অ্যাকাউন্ট সেটআপ প্রয়োজন।</p></div>`;
+ else {
+  const curDark = (typeof state!=='undefined' && state.darkMode) ? 'dark' : 'light';
+  const curFont = (typeof state!=='undefined' && ['sm','md','lg'].includes(state.fontSize)) ? state.fontSize : 'md';
+  p.innerHTML=`<div class="${card}"><h3 class="text-lg font-extrabold">⚙️ Personalization & Backup</h3><div class="grid sm:grid-cols-2 gap-3 mt-4"><label class="text-sm font-bold">ইন্টারফেস থিম<select id="pr-theme" onchange="if((this.value==='dark')!==Boolean(state&&state.darkMode)&&typeof toggleDarkMode==='function'){toggleDarkMode();renderPremiumCentre();}" class="mt-1 w-full rounded-xl border p-3"><option value="light" ${curDark==='light'?'selected':''}>Light / Clean</option><option value="dark" ${curDark==='dark'?'selected':''}>Dark (ডার্ক মোড)</option></select></label><label class="text-sm font-bold">পছন্দের ফন্ট সাইজ<select id="pr-font" onchange="if(typeof setAppFontSize==='function'){setAppFontSize(this.value);prToast('ফন্ট সাইজ আপডেট হয়েছে');}" class="mt-1 w-full rounded-xl border p-3"><option value="sm" ${curFont==='sm'?'selected':''}>ছোট</option><option value="md" ${curFont==='md'?'selected':''}>মাঝারি</option><option value="lg" ${curFont==='lg'?'selected':''}>বড়</option></select></label></div><div class="flex flex-wrap gap-2 mt-4"><button type="button" onclick="toggleDarkMode();renderPremiumCentre();" class="rounded-xl bg-slate-900 text-white px-4 py-2 font-bold">ডার্ক মোড টগল</button><button type="button" onclick="prExportBackup()" class="rounded-xl bg-emerald-600 text-white px-4 py-2 font-bold">⬇ Backup Export</button><label class="rounded-xl bg-indigo-50 px-4 py-2 font-bold cursor-pointer">⬆ Backup Import<input type="file" accept="application/json" class="hidden" onchange="prImportBackup(event)"></label></div><p class="text-xs text-slate-500 mt-3">এই ব্যাকআপে অ্যাপের বর্তমান LocalStorage ডেটা অন্তর্ভুক্ত হবে। Cloud sync ও multi-device sync-এর জন্য আলাদা সার্ভার/অ্যাকাউন্ট সেটআপ প্রয়োজন।</p></div>`;
+ }
 }
-function prAddDone(n){prData.todayDone=Number(prData.todayDone||0)+n;const d=prToday();if(prData.lastDone!==d){prData.streak=prData.lastDone===new Date(Date.now()-86400000).toISOString().slice(0,10)?Number(prData.streak||0)+1:1;prData.lastDone=d;prData.completedDays=Number(prData.completedDays||0)+1}prSave();renderPremiumCentre()}
+function prAddDone(n){prData.todayDone=Number(prData.todayDone||0)+n;const d=prToday();const yest=prDateStr(new Date(Date.now()-86400000));if(prData.lastDone!==d){prData.streak=prData.lastDone===yest?Number(prData.streak||0)+1:1;prData.lastDone=d;prData.completedDays=Number(prData.completedDays||0)+1}prSave();renderPremiumCentre()}
 function prSetTarget(){
   prOpenModal({
     title:'🎯 দৈনিক প্রশ্নের লক্ষ্য নির্ধারণ',
@@ -2373,9 +2408,9 @@ function prSavePlanner(){prData.target=Math.max(1,Number(document.getElementById
 function prSaveNote(){prData.note=document.getElementById('pr-note').value;prSave();prToast('ব্যক্তিগত নোট সেভ হয়েছে')}
 function prSetPrompt(t){const e=document.getElementById('pr-ai-prompt');e.value=t+(e.value||'')}
 function prCopyPrompt(){const t=document.getElementById('pr-ai-prompt').value;if(!t.trim())return prToast('আগে একটি প্রম্পট লিখুন');navigator.clipboard?.writeText(t).then(()=>prToast('প্রম্পট কপি হয়েছে')).catch(()=>prToast('কপি করা যায়নি'))}
-let prFocusInt=null;function prStartFocus(min){clearInterval(prFocusInt);let sec=min*60;const e=document.getElementById('pr-focus-timer');const tick=()=>{if(!e)return; e.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(sec<=0){clearInterval(prFocusInt);prToast('Focus session সম্পূর্ণ!')}else sec--};tick();prFocusInt=setInterval(tick,1000)}
-function prExportBackup(){const data={premium:prData,app:localStorage.getItem(STORAGE_KEY),createdAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PR-TET-Master-Backup-'+prToday()+'.json';a.click();URL.revokeObjectURL(a.href)}
-function prImportBackup(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.premium){prData=d.premium;prSave()}if(d.app)localStorage.setItem(STORAGE_KEY,d.app);prToast('Backup import হয়েছে। অ্যাপ reload করুন।');}catch(e){prToast('Backup ফাইলটি সঠিক JSON নয়')}};r.readAsText(f)}
+let prFocusInt=null;function prStartFocus(min){clearInterval(prFocusInt);let sec=min*60;const tick=()=>{const e=document.getElementById('pr-focus-timer');if(!e){clearInterval(prFocusInt);prFocusInt=null;return;}e.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(sec<=0){clearInterval(prFocusInt);prFocusInt=null;prToast('Focus session সম্পূর্ণ!')}else sec--};tick();prFocusInt=setInterval(tick,1000)}
+function prExportBackup(){const data={premium:prData,app:localStorage.getItem(STORAGE_KEY),createdAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='PR-TET-Master-Backup-'+prToday()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function prImportBackup(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.premium&&typeof d.premium==='object'){prData=d.premium;prSave()}if(d.app){try{localStorage.setItem(STORAGE_KEY,typeof d.app==='string'?d.app:JSON.stringify(d.app))}catch(e){}}prOpenModal({title:'✅ ব্যাকআপ ইমপোর্ট সফল',msg:'আপনার সংরক্ষিত ডেটা সফলভাবে রিস্টোর হয়েছে। পরিবর্তন দেখতে অ্যাপটি রিলোড করুন।',okLabel:'এখনই রিলোড করুন',okClass:'bg-emerald-600 hover:bg-emerald-700',onConfirm:()=>location.reload()});}catch(e){prToast('Backup ফাইলটি সঠিক JSON নয়')}};r.readAsText(f)}
 function prStartExamCountdown(){if(prData.examDate){const d=Math.ceil((new Date(prData.examDate+'T00:00:00')-new Date())/86400000);const e=document.getElementById('pr-countdown');if(e)e.textContent=d>=0?`পরীক্ষার বাকি ${d} দিন`:`পরীক্ষার তারিখ ${Math.abs(d)} দিন আগে পেরিয়েছে`}}
 </script>
 <script>
@@ -2462,9 +2497,16 @@ function prCalcRank(){const score=Math.max(0,Math.min(150,Number(document.getEle
 <script>
 // Additional working planner and subject analytics screens.
 const prRenderBase = renderPremiumCentre;
-renderPremiumCentre = function(){ if(prTab==='planner'){prRenderPlanner();return;} if(prTab==='analytics'){prRenderAnalytics();return;} prRenderBase(); };
+function prSyncHeaderAndTabs(){
+  if(prData.progressDate!==prToday()){prData.progressDate=prToday();prData.todayDone=0;prSave()}
+  const ans=prAnswered(), cor=prCorrect(), xp=cor*10+ans*2+(Number(prData.completedDays||0)*25), level=Math.max(1,Math.floor(xp/250)+1), target=Number(prData.target||30), done=Number(prData.todayDone||0);
+  const els={'pr-level':`Level ${level}`,'pr-xp':`${xp} XP • পরের লেভেল ${level*250-xp} XP`,'pr-today-progress':`${done} / ${target}`,'pr-answered':ans,'pr-correct':cor,'pr-streak':`${Number(prData.streak||0)} দিন`};
+  Object.entries(els).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=v});
+  document.querySelectorAll('[data-prtab]').forEach(b=>{const active=b.dataset.prtab===prTab;b.className='px-4 py-2 rounded-xl text-sm font-bold '+(active?'bg-indigo-600 text-white':'bg-white border text-slate-700')});
+}
+renderPremiumCentre = function(){ prSyncHeaderAndTabs(); if(prTab==='planner'){prRenderPlanner();return;} if(prTab==='analytics'){prRenderAnalytics();return;} prRenderBase(); };
 function prRenderPlanner(){const p=document.getElementById('pr-panel');if(!p)return;const today=prToday();const tasks=prData.studyTasks.filter(t=>t.date===today);const done=tasks.filter(t=>t.done).length;const card='rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5';p.innerHTML=`<div class="${card}"><h3 class="text-xl font-black">🗓️ Smart Study Planner</h3><p class="text-sm text-slate-600 mt-1">আজকের কাজ, দৈনিক লক্ষ্য, পরীক্ষার তারিখ এবং Pomodoro সেশন এক জায়গায়।</p><div class="grid sm:grid-cols-3 gap-3 mt-4"><label class="text-sm font-bold">দৈনিক প্রশ্নের লক্ষ্য<input id="pr-target-input" type="number" min="1" max="500" value="${Number(prData.target||30)}" class="mt-1 w-full rounded-xl border p-3"></label><label class="text-sm font-bold">পরীক্ষার তারিখ<input id="pr-exam-date" type="date" value="${prEsc(prData.examDate||'')}" class="mt-1 w-full rounded-xl border p-3"></label><label class="text-sm font-bold">আজকের বিষয়<select id="pr-subject" class="mt-1 w-full rounded-xl border p-3"><option ${prData.subject==='CDP'?'selected':''}>CDP</option><option ${prData.subject==='বাংলা'?'selected':''}>বাংলা</option><option ${prData.subject==='English'?'selected':''}>English</option><option ${prData.subject==='গণিত'?'selected':''}>গণিত</option><option ${prData.subject==='EVS'?'selected':''}>EVS</option><option ${prData.subject==='Social Studies'?'selected':''}>Social Studies</option><option ${prData.subject==='Education'?'selected':''}>Education</option></select></label></div><button onclick="prSavePlanner()" class="mt-3 rounded-xl bg-indigo-600 text-white px-4 py-2 font-bold">সেটিংস সেভ</button><div id="pr-countdown" class="mt-3 rounded-xl bg-indigo-50 p-3 text-sm">${prData.examDate?prCountdownText():'পরীক্ষার তারিখ সেট করা হয়নি'}</div></div><div class="${card}"><div class="flex justify-between items-center"><h4 class="font-extrabold">আজকের Study Tasks</h4><b>${done}/${tasks.length} সম্পন্ন</b></div><div class="flex gap-2 mt-3"><input id="pr-task-input" class="flex-1 min-w-0 border rounded-xl p-3" placeholder="যেমন: CDP – Piaget ৩০ মিনিট"><button onclick="prAddTask()" class="rounded-xl bg-emerald-600 text-white px-4 font-bold">যোগ</button></div><div class="mt-3 space-y-2">${tasks.length?tasks.map(t=>`<label class="flex gap-3 items-center border rounded-xl p-3"><input type="checkbox" ${t.done?'checked':''} onchange="prToggleTask(${t.id},this.checked)"><span class="text-sm ${t.done?'line-through text-slate-400':'font-semibold'}">${prEsc(t.title)}</span><button type="button" onclick="prDeleteTask(${t.id})" class="ml-auto text-rose-600 text-xs">মুছুন</button></label>`).join(''):'<p class="text-sm text-slate-500">আজকের জন্য কোনো কাজ যোগ করা হয়নি।</p>'}</div></div><div class="${card}"><h4 class="font-extrabold">⏱️ Focus Timer</h4><div class="flex flex-wrap gap-2 mt-3"><button onclick="prStartFocus(25)" class="rounded-xl bg-emerald-600 text-white px-4 py-2 font-bold">২৫ মিনিট পড়া</button><button onclick="prStartFocus(5)" class="rounded-xl bg-slate-100 px-4 py-2 font-bold">৫ মিনিট বিরতি</button><button onclick="prStopFocus()" class="rounded-xl bg-rose-50 text-rose-700 px-4 py-2 font-bold">Stop</button><span id="pr-focus-timer" class="font-mono text-2xl font-black">25:00</span></div><p class="text-xs text-slate-500 mt-2">টাইমার এই পেজ খোলা থাকা অবস্থায় চলে; ব্রাউজার বন্ধ থাকলে ব্যাকগ্রাউন্ডে চলার নিশ্চয়তা নেই।</p></div>`;}
-function prCountdownText(){const d=Math.ceil((new Date(prData.examDate+'T00:00:00')-new Date())/86400000);return d>=0?`পরীক্ষার বাকি ${d} দিন`:`পরীক্ষার তারিখ ${Math.abs(d)} দিন আগে পেরিয়েছে`;}
+function prCountdownText(){if(!prData.examDate)return 'পরীক্ষার তারিখ সেট করা হয়নি';const d=Math.ceil((new Date(prData.examDate+'T00:00:00')-new Date())/86400000);if(isNaN(d))return 'পরীক্ষার তারিখ সেট করা হয়নি';return d>=0?`পরীক্ষার বাকি ${d} দিন`:`পরীক্ষার তারিখ ${Math.abs(d)} দিন আগে পেরিয়েছে`;}
 function prAddTask(){const e=document.getElementById('pr-task-input'),v=e?.value.trim();if(!v)return prToast('কাজের নাম লিখুন');prData.studyTasks.push({id:Date.now(),date:prToday(),title:v,done:false});prSave();renderPremiumCentre()}
 function prToggleTask(id,done){const t=prData.studyTasks.find(x=>x.id===id);if(t)t.done=done;prSave();renderPremiumCentre()}
 function prDeleteTask(id){prData.studyTasks=prData.studyTasks.filter(x=>x.id!==id);prSave();renderPremiumCentre()}
@@ -2472,7 +2514,7 @@ function prStopFocus(){if(prFocusInt)clearInterval(prFocusInt);prFocusInt=null;c
 function prRenderAnalytics(){const p=document.getElementById('pr-panel');if(!p)return;const groups={};for(const [id,a] of Object.entries(state.practiceAnswers||{})){const q=Q_MAP.get(Number(id));if(!q)continue;const name=(UNITS.find(u=>u.id===q.u)||{}).short||'অন্যান্য';groups[name]??={n:0,c:0};groups[name].n++;if(a&&a.sel===q.a)groups[name].c++;}const rows=Object.entries(groups).sort((a,b)=>(a[1].c/Math.max(1,a[1].n))-(b[1].c/Math.max(1,b[1].n)));const card='rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5';const total=Object.values(groups).reduce((n,x)=>n+x.n,0),correct=Object.values(groups).reduce((n,x)=>n+x.c,0);p.innerHTML=`<div class="${card}"><h3 class="text-xl font-black">📈 Subject Performance Analytics</h3><div class="grid grid-cols-3 gap-2 mt-4"><div class="bg-slate-50 rounded-xl p-3"><b class="text-2xl">${total}</b><div class="text-xs text-slate-500">উত্তর</div></div><div class="bg-emerald-50 rounded-xl p-3"><b class="text-2xl">${correct}</b><div class="text-xs text-slate-500">সঠিক</div></div><div class="bg-amber-50 rounded-xl p-3"><b class="text-2xl">${total?Math.round(correct/total*100):0}%</b><div class="text-xs text-slate-500">Accuracy</div></div></div><h4 class="font-extrabold mt-5">বিষয়ভিত্তিক নির্ভুলতা</h4><div class="mt-3 space-y-3">${rows.length?rows.map(([name,v])=>`<div><div class="flex justify-between text-sm"><b>${prEsc(name)}</b><span>${v.c}/${v.n} • ${Math.round(v.c/v.n*100)}%</span></div><div class="h-2 bg-slate-100 rounded-full mt-1 overflow-hidden"><div class="h-full bg-indigo-600" style="width:${v.c/v.n*100}%"></div></div></div>`).join(''):'<p class="text-sm text-slate-500">বিশ্লেষণের জন্য আগে অনুশীলনের উত্তর দাও।</p>'}</div><p class="text-xs text-slate-500 mt-4">এই রিপোর্ট বর্তমান Practice Answers থেকে গণনা করা; Mock/PTET-এর ফল এতে অন্তর্ভুক্ত নয়।</p></div><div class="${card}"><h4 class="font-extrabold">দুর্বল বিষয়</h4>${rows.length?`<p class="text-sm mt-2">${prEsc(rows[0][0])} বিষয়ে নির্ভুলতা তুলনামূলক কম (${Math.round(rows[0][1].c/rows[0][1].n*100)}%)। এই বিষয়ে Smart Revision করো।</p><button onclick="setPremiumTab('revision')" class="mt-3 rounded-xl bg-indigo-600 text-white px-4 py-2 font-bold">Smart Revision খুলুন</button>`:'<p class="text-sm text-slate-500 mt-2">এখনও পর্যাপ্ত তথ্য নেই।</p>'}</div>`;}
 </script>
 <!-- Pro In-Page Modal & Toast (replaces native alert/prompt/confirm) -->
-<div id="pr-pro-modal" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+<div id="pr-pro-modal" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
 <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-2xl space-y-4">
 <div class="flex items-center justify-between gap-2">
 <h3 id="pr-pro-modal-title" class="text-base font-black text-slate-900">নিশ্চিত করুন</h3>
@@ -2720,8 +2762,8 @@ function setUltraProTab(tab) {
   const pMm = document.getElementById('up-panel-mindmap');
   const pMl = document.getElementById('up-panel-mathlab');
   if (bMm && bMl) {
-    bMm.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition ' + (_upTab === 'mindmap' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white');
-    bMl.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition ' + (_upTab === 'mathlab' ? 'bg-slate-900 text-white shadow-xs' : 'text-slate-700 hover:bg-white');
+    bMm.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition ' + (_upTab === 'mindmap' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:bg-white');
+    bMl.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition ' + (_upTab === 'mathlab' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:bg-white');
   }
   if (pMm) pMm.classList.toggle('hidden', _upTab !== 'mindmap');
   if (pMl) pMl.classList.toggle('hidden', _upTab !== 'mathlab');
@@ -2745,7 +2787,7 @@ function renderUpMindMap() {
   const mm = UP_MINDMAPS.find(x => x.id === _upMmId) || UP_MINDMAPS[0];
   if (pillsEl) {
     pillsEl.innerHTML = UP_MINDMAPS.map(m => `
-      <button type="button" onclick="selectUpMindMap('${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer border transition ${m.id === mm.id ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50'}">${m.short}</button>
+      <button type="button" onclick="selectUpMindMap('${m.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer border transition ${m.id === mm.id ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50'}">${m.short}</button>
     `).join('');
   }
   const titleEl = document.getElementById('up-mm-title');
@@ -2907,7 +2949,7 @@ function renderUltraProStudio() {
 }
 </script>
 
-<nav id="pr-mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-2 py-1.5 grid grid-cols-5 gap-1 no-print">
+<nav id="pr-mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-700 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-2 py-1.5 grid grid-cols-5 gap-1 no-print">
 <button type="button" data-mbnav="home" onclick="switchMode('home')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">🏠</span><span class="mt-0.5">হোম</span></button>
 <button type="button" data-mbnav="sets" onclick="uxOpenSetsQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📚</span><span id="mbnav-sets-lbl" class="mt-0.5">২৫ সেট</span></button>
 <button type="button" data-mbnav="center" onclick="uxOpenCenterQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span id="mbnav-center-ico" class="text-base leading-none">🧠</span><span id="mbnav-center-lbl" class="mt-0.5">ল্যাব</span></button>
@@ -2942,18 +2984,29 @@ function syncUxPolish(){
   document.querySelectorAll('#pr-mobile-bottom-nav [data-mbnav]').forEach(b=>{
     const k=b.dataset.mbnav;
     const active=(k==='home'&&mode==='home')||(k==='center'&&((prim&&mode==='ultrapro')||(!prim&&mode==='mock')))||(k==='notes'&&mode==='notes');
-    b.className='flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold cursor-pointer transition '+(active?'bg-slate-900 text-white shadow-xs':'text-slate-600 hover:bg-slate-100');
+    b.className='flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold cursor-pointer transition '+(active?'bg-indigo-600 text-white shadow-sm':'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
   });
 }
-const _origRenderAllUx=renderAll;
-renderAll=function(){_origRenderAllUx();syncUxPolish();};
+if(typeof renderAll==='function'){
+  const _origRenderAllUx=renderAll;
+  renderAll=function(){_origRenderAllUx();syncUxPolish();};
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncUxPolish);else syncUxPolish();
 </script>
 
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js?v=6', { scope: './' }).then((reg) => {
+  navigator.serviceWorker.register('./sw.js?v=8', { scope: './' }).then((reg) => {
     try { reg.update(); } catch (e) {}
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+          if (typeof prToast === 'function') prToast('নতুন আপডেট প্রস্তুত! রিফ্রেশ করুন।');
+        }
+      });
+    });
   }).catch(() => {});
 }
 function toggleAppFullscreen() {
@@ -3011,6 +3064,8 @@ function confirmAppExit() {
     if (typeof universalTimerInterval !== 'undefined' && universalTimerInterval) clearInterval(universalTimerInterval);
     if (typeof rapidTimerInterval !== 'undefined' && rapidTimerInterval) clearInterval(rapidTimerInterval);
     if (typeof voiceReadTimer !== 'undefined' && voiceReadTimer) clearInterval(voiceReadTimer);
+    if (typeof prFocusInt !== 'undefined' && prFocusInt) { clearInterval(prFocusInt); prFocusInt = null; }
+    if (typeof pomoInterval !== 'undefined' && pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
   } catch (e) {}
   try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
   try { window.close(); } catch (e) {}

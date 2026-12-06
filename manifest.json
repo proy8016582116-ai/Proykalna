@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "PR TET Studio — WB TET প্রো প্রস্তুতি",
   "short_name": "PR TET Studio",
   "description": "WB Primary & Upper Primary TET Master Prep App — PR TET Studio",
@@ -9,18 +10,78 @@
   "theme_color": "#4f46e5",
   "background_color": "#0f172a",
   "lang": "bn",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "প্রাইমারি ১৫০ মার্কস টেস্ট",
+      "short_name": "PTET টেস্ট",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "মাস্টার নোটস ও রিভিশন",
+      "short_name": "নোটস",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "PR TET Studio Desktop Dashboard"
+    },
+    {
+      "src": "./screenshot-narrow.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "PR TET Studio Mobile View"
     }
   ]
 }
