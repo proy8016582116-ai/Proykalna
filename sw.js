@@ -1,8 +1,7 @@
-const CACHE_NAME = 'pr-tet-studio-v9';
-const RUNTIME_CACHE = 'pr-tet-runtime-v9';
+const CACHE_NAME = 'pr-tet-studio-v10';
+const RUNTIME_CACHE = 'pr-tet-runtime-v10';
 const MAX_RUNTIME_ITEMS = 60;
 
-// Keep install fast: only tiny shell assets (never double-fetch 8.8MB app.js during install!)
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -22,6 +21,14 @@ async function trimCache(cacheName, maxItems) {
       i++;
       excess--;
     }
+  } catch (e) {}
+}
+
+function safeCachePut(cacheName, req, res) {
+  try {
+    if (!res || (!res.ok && res.type !== 'opaque')) return;
+    const clone = res.clone();
+    caches.open(cacheName).then((cache) => cache.put(req, clone)).catch(() => {});
   } catch (e) {}
 }
 
@@ -95,16 +102,12 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         return fetch(event.request)
           .then((res) => {
-            if (res && res.status === 200) {
-              const clone = res.clone();
-              event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)));
-            }
+            if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
             return res;
           })
           .catch(() =>
             caches.match(event.request, { ignoreSearch: true }).then((older) => {
-              if (older) return older;
-              return new Response('/* App script offline */', {
+              return older || new Response('/* App script offline */', {
                 status: 503,
                 headers: { 'Content-Type': 'application/javascript; charset=utf-8' }
               });
@@ -120,10 +123,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetchWithTimeout(event.request, 4000)
         .then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)));
-          }
+          if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
           return res;
         })
         .catch(() =>
@@ -146,10 +146,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetchWithTimeout(event.request, 4000)
         .then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)));
-          }
+          if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
           return res;
         })
         .catch(() =>
@@ -167,21 +164,14 @@ self.addEventListener('fetch', (event) => {
       const bgFetch = fetchWithTimeout(event.request, 8000)
         .then((res) => {
           if (res && (res.status === 200 || res.type === 'opaque')) {
-            const clone = res.clone();
-            caches.open(RUNTIME_CACHE).then(async (cache) => {
-              await cache.put(event.request, clone);
-              await trimCache(RUNTIME_CACHE, MAX_RUNTIME_ITEMS);
-            });
+            safeCachePut(RUNTIME_CACHE, event.request, res);
+            trimCache(RUNTIME_CACHE, MAX_RUNTIME_ITEMS);
           }
           return res;
         })
         .catch(() => cached || new Response('', { status: 408 }));
 
-      if (cached) {
-        event.waitUntil(bgFetch);
-        return cached;
-      }
-      return bgFetch;
+      return cached || bgFetch;
     })
   );
 });
