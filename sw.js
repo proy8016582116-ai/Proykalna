@@ -1,5 +1,5 @@
-const CACHE_NAME = 'pr-tet-studio-v10';
-const RUNTIME_CACHE = 'pr-tet-runtime-v10';
+const CACHE_NAME = 'pr-tet-studio-v11';
+const RUNTIME_CACHE = 'pr-tet-runtime-v11';
 const MAX_RUNTIME_ITEMS = 60;
 
 const SHELL_ASSETS = [

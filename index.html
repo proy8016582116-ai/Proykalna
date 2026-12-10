@@ -15,6 +15,7 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
+<link rel="preload" href="./app.js?v=11" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
@@ -2296,7 +2297,24 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 </div>
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js?v=11" onerror="window.__prAppLoadErr=true;"></script>
+<script>
+(function(){
+  if (typeof renderAll === 'function' && !window.__prAppLoadErr) return;
+  var bar = document.createElement('div');
+  bar.id = 'pr-app-err-bar';
+  bar.style.cssText = 'position:fixed;top:64px;left:12px;right:12px;z-index:9990;background:#991b1b;color:#fff;padding:10px 14px;border-radius:14px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,.3);';
+  bar.innerHTML = '<span>⚠️ app.js (প্রশ্নব্যাংক) লোড হয়নি। পুরোনো ক্যাশ বা স্লো নেটের কারণে হতে পারে।</span><button type="button" onclick="prHardResetCache()" style="background:#fbbf24;color:#0f172a;border:none;padding:6px 12px;border-radius:10px;font-weight:900;font-size:11px;cursor:pointer;white-space:nowrap;">🔄 রিসেট ও রিলোড</button>';
+  document.body.appendChild(bar);
+  window.prHardResetCache = function(){
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })
+      .then(function(){ if (window.caches) return caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }); })
+      .finally(function(){ location.reload(); });
+    } else { location.reload(); }
+  };
+})();
+</script>
 <div id="pdf-export-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
 <div class="bg-white rounded-2xl border-2 border-indigo-200 max-w-md w-full p-5 shadow-2xl space-y-3">
 <div class="flex items-center justify-between">
@@ -2994,7 +3012,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       location.replace(location.pathname);
     });
   }
-  navigator.serviceWorker.register('./sw.js?v=10', { scope: './' }).then((reg) => {
+  navigator.serviceWorker.register('./sw.js?v=11', { scope: './' }).then((reg) => {
     try { reg.update(); } catch (e) {}
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
