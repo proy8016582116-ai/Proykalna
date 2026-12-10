@@ -1,19 +1,16 @@
-const CACHE_NAME = 'pr-tet-studio-v8';
-const RUNTIME_CACHE = 'pr-tet-runtime-v8';
+const CACHE_NAME = 'pr-tet-studio-v9';
+const RUNTIME_CACHE = 'pr-tet-runtime-v9';
 const MAX_RUNTIME_ITEMS = 60;
 
+// Keep install fast: only tiny shell assets (never double-fetch 8.8MB app.js during install!)
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png',
-  'https://cdn.tailwindcss.com/3.4.17'
+  './icon-512.png'
 ];
 
-const APP_BUNDLE_URL = './app.js?v=8';
-
-// Safe iterative cache trimming (no recursion race)
 async function trimCache(cacheName, maxItems) {
   try {
     const cache = await caches.open(cacheName);
@@ -28,22 +25,14 @@ async function trimCache(cacheName, maxItems) {
   } catch (e) {}
 }
 
-// Install: pre-cache lightweight shell first, then cache large app.js safely
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(async (cache) => {
-        await Promise.allSettled(SHELL_ASSETS.map((url) => cache.add(url)));
-        try {
-          const res = await fetchWithTimeout(APP_BUNDLE_URL, 30000);
-          if (res && res.ok) await cache.put(APP_BUNDLE_URL, res.clone());
-        } catch (e) {}
-      })
+      .then((cache) => Promise.allSettled(SHELL_ASSETS.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
 
-// Activate: clean old cache versions & take control immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -58,14 +47,12 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Support manual skipWaiting message from client
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
 });
 
-// Fetch with timeout using AbortController when available
 function fetchWithTimeout(req, ms) {
   return new Promise((resolve, reject) => {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -75,35 +62,22 @@ function fetchWithTimeout(req, ms) {
     }, ms);
     const opts = ctrl ? { signal: ctrl.signal } : undefined;
     fetch(req, opts).then(
-      (res) => {
-        clearTimeout(timer);
-        resolve(res);
-      },
-      (err) => {
-        clearTimeout(timer);
-        reject(err);
-      }
+      (res) => { clearTimeout(timer); resolve(res); },
+      (err) => { clearTimeout(timer); reject(err); }
     );
   });
 }
 
-// Fetch: route-aware caching with offline resilience
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   let url;
-  try {
-    url = new URL(event.request.url);
-  } catch (e) {
-    return;
-  }
-
-  // Ignore non-HTTP(S) schemes (chrome-extension://, data:, blob:, etc.)
+  try { url = new URL(event.request.url); } catch (e) { return; }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   const isSameOrigin = url.origin === self.location.origin;
 
-  // 1. Bypass dynamic APIs & live data endpoints
+  // 1. Bypass dynamic APIs
   if (
     url.pathname.includes('/api/') ||
     url.hostname.includes('firebase') ||
@@ -114,12 +88,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Large app.js (8.8MB): Cache-First + ignoreSearch offline fallback
+  // 2. Large app.js (8.8MB): Cache-First, native fetch with NO artificial abort timeout
   if (isSameOrigin && url.pathname.endsWith('app.js')) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
-        return fetchWithTimeout(event.request, 30000)
+        return fetch(event.request)
           .then((res) => {
             if (res && res.status === 200) {
               const clone = res.clone();
@@ -141,10 +115,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. manifest.json: Network-First, JSON-only cache fallback (never return HTML!)
+  // 3. manifest.json: Network-First, JSON-only fallback
   if (isSameOrigin && url.pathname.endsWith('manifest.json')) {
     event.respondWith(
-      fetchWithTimeout(event.request, 3000)
+      fetchWithTimeout(event.request, 4000)
         .then((res) => {
           if (res && res.status === 200) {
             const clone = res.clone();
@@ -164,13 +138,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. HTML & Page Navigation: Network-First (3s) + index.html offline fallback
+  // 4. HTML & Page Navigation: Network-First (4s) + index.html offline fallback
   if (
     event.request.mode === 'navigate' ||
     (isSameOrigin && (url.pathname.endsWith('/') || url.pathname.endsWith('.html')))
   ) {
     event.respondWith(
-      fetchWithTimeout(event.request, 3000)
+      fetchWithTimeout(event.request, 4000)
         .then((res) => {
           if (res && res.status === 200) {
             const clone = res.clone();
@@ -187,10 +161,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 5. Icons, Fonts, Tailwind CDN & Static Assets: Stale-While-Revalidate
+  // 5. Icons, Fonts, Tailwind CDN: Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      const bgFetch = fetchWithTimeout(event.request, 6000)
+      const bgFetch = fetchWithTimeout(event.request, 8000)
         .then((res) => {
           if (res && (res.status === 200 || res.type === 'opaque')) {
             const clone = res.clone();

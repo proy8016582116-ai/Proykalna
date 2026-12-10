@@ -368,6 +368,9 @@ main .text-slate-500,main .text-gray-500{color:var(--pr-muted)!important}
 @media(max-width:640px){body.min-h-screen{background-attachment:scroll!important}main{padding-top:1rem}main .rounded-2xl,main .rounded-3xl{border-radius:1.05rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{body.min-h-screen{background:#fff!important}header,#nav-drawer{display:none!important}main .bg-white,main .bg-slate-50{background:#fff!important;box-shadow:none!important;backdrop-filter:none!important}}
+html.dark-mode body.min-h-screen{background:#0f172a!important;color:#e2e8f0!important}
+html.dark-mode main .bg-white,html.dark-mode main .bg-white\/90,html.dark-mode main .bg-slate-50,html.dark-mode main .bg-gray-50,html.dark-mode main .bg-indigo-50,html.dark-mode main .bg-violet-50,html.dark-mode main .bg-purple-50,html.dark-mode main .bg-blue-50,html.dark-mode main .bg-emerald-50,html.dark-mode main .bg-amber-50{background:rgba(30,41,59,.9)!important;border-color:rgba(71,85,105,.55)!important;color:#e2e8f0!important}
+html.dark-mode main input:not([type=checkbox]):not([type=radio]),html.dark-mode main select,html.dark-mode main textarea{background:rgba(15,23,42,.9)!important;color:#f8fafc!important;border-color:#475569!important}
 </style>
 <style id="pr-functional-settings-fixes">
 /* Critical utility fallback: hidden panels must stay hidden if the Tailwind CDN is offline. */
@@ -383,17 +386,6 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
-<!-- Lightweight Boot Loader while 8.8MB app.js loads -->
-<div id="pr-boot-loader" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 55%,#0f172a 100%);color:#fff;font-family:'Hind Siliguri',system-ui,sans-serif;transition:opacity .25s ease;">
-  <div style="width:68px;height:68px;border-radius:18px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;letter-spacing:1px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);">PR</div>
-  <div style="font-size:18px;font-weight:800;letter-spacing:.2px;">PR TET Studio লোড হচ্ছে...</div>
-  <div id="pr-boot-sub" style="font-size:12px;color:#c7d2fe;margin-top:6px;">প্রথমবার লোডে কয়েক সেকেন্ড সময় লাগতে পারে</div>
-  <div style="width:180px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:16px;">
-    <div id="pr-boot-bar" style="width:45%;height:100%;background:linear-gradient(90deg,#fbbf24,#38bdf8);border-radius:999px;animation:prBootSlide 1.2s ease-in-out infinite;"></div>
-  </div>
-  <button id="pr-boot-retry" type="button" onclick="location.reload()" style="display:none;margin-top:16px;padding:8px 18px;border-radius:12px;background:#fbbf24;color:#0f172a;font-weight:800;font-size:13px;border:none;cursor:pointer;">🔄 আবার চেষ্টা করুন</button>
-</div>
-<style>@keyframes prBootSlide{0%{transform:translateX(-100%)}100%{transform:translateX(240%)}}</style>
 <!-- Sticky Colorful Header -->
 <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-700 via-purple-700 to-fuchsia-600 text-white shadow-md">
 <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -2304,8 +2296,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 </div>
-  <script src="./app.js?v=8" onload="window.__prAppLoaded=true;var b=document.getElementById('pr-boot-loader');if(b){b.style.opacity='0';setTimeout(function(){b.remove();},260);}" onerror="var s=document.getElementById('pr-boot-sub'),r=document.getElementById('pr-boot-retry');if(s)s.textContent='অ্যাপ স্ক্রিপ্ট লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';if(r)r.style.display='inline-block';"></script>
-<script>setTimeout(function(){var b=document.getElementById('pr-boot-loader');if(b&&(window.__prAppLoaded||typeof renderAll==='function')){b.remove();}},1500);</script>
+  <script src="./app.js?v=9"></script>
 <div id="pdf-export-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
 <div class="bg-white rounded-2xl border-2 border-indigo-200 max-w-md w-full p-5 shadow-2xl space-y-3">
 <div class="flex items-center justify-between">
@@ -2996,7 +2987,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js?v=8', { scope: './' }).then((reg) => {
+  navigator.serviceWorker.register('./sw.js?v=9', { scope: './' }).then((reg) => {
     try { reg.update(); } catch (e) {}
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
