@@ -18,7 +18,7 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=16" as="script" />
+<link rel="preload" href="./app.js?v=18" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
@@ -393,7 +393,7 @@ html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;}
 button,a,select,input,label,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 button:active:not(:disabled){transform:scale(0.985);}
 header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;contain:layout style;}
-#ptet-palette,#mock-palette,#dash-prim-15sets-grid,#dash-upper-10sets-grid,#notes-list,#syllabus-list{contain:layout style;}
+#ptet-palette,#mock-palette,#mock-omr-grid,#dash-prim-15sets-grid,#dash-upper-10sets-grid,#notes-list,#syllabus-list{contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 280px;}
 .glass-card,.pr-card{contain:layout style;}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 </style>
@@ -494,8 +494,8 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black leading-none">4,500</span>
 </button>
 <button id="home-upper10-btn" onclick="closeNavDrawer(); switchMode('home'); toggleDashUpper10Panel();" class="hidden w-full h-8 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition">
-<span>🏆 ২০টি বেস্ট সেট</span>
-<span class="px-1.5 py-0.5 rounded-full bg-white text-rose-700 text-[10px] font-black leading-none">1,500</span>
+<span>🏆 ৩০টি বেস্ট সেট</span>
+<span class="px-1.5 py-0.5 rounded-full bg-white text-rose-700 text-[10px] font-black leading-none">3,000</span>
 </button>
 <button id="tab-ultrapro" onclick="closeNavDrawer(); switchMode('ultrapro');" class="w-full h-8 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-indigo-400/40 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-between gap-2 shadow-sm transition">
 <span class="truncate">🧠 মাইন্ড-ম্যাপ ও গণিত ল্যাব</span>
@@ -675,12 +675,12 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div id="dash-upper-10sets-box" class="hidden rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
 <div class="bg-gradient-to-r from-slate-800 to-indigo-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-2">
-<span class="text-sm sm:text-base font-extrabold tracking-tight">🏆 আপার প্রাইমারি ২০টি বেস্ট প্রাকটিস সেট</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">১,৫০০ প্রশ্ন</span>
+<span class="text-sm sm:text-base font-extrabold tracking-tight">🏆 আপার প্রাইমারি ৩০টি বেস্ট প্রাকটিস সেট</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৩,০০০ প্রশ্ন</span>
 <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-slate-100 font-bold">১৫০ প্রশ্ন / সেট • ১৫০ মিনিট</span>
 </div>
 <div class="flex items-center gap-2">
-<span id="dash-upper-10sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/20 border border-white/40 text-white font-extrabold">শুরু হয়েছে: ০ / ১০</span>
+<span id="dash-upper-10sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/20 border border-white/40 text-white font-extrabold">শুরু হয়েছে: ০ / ৩০</span>
 <button type="button" onclick="toggleDashUpper10Panel()" class="w-6 h-6 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold cursor-pointer flex items-center justify-center" title="বন্ধ করুন">✕</button>
 </div>
 </div>
@@ -2322,7 +2322,7 @@ CTET/মডেল PYQ (২৫টি)
   <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৪,৫০০+ প্রশ্ন)...</span>
 </div>
 <style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
-  <script src="./app.js?v=16" onerror="window.__prAppLoadErr=true;"></script>
+  <script src="./app.js?v=18" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
   var lb = document.getElementById('pr-loading-banner');
@@ -3013,7 +3013,7 @@ function syncUxPolish(){
   const sLbl=document.getElementById('mbnav-sets-lbl');
   const cIco=document.getElementById('mbnav-center-ico');
   const cLbl=document.getElementById('mbnav-center-lbl');
-  if(sLbl)sLbl.textContent=prim?'৩০ সেট':'২০ সেট';
+  if(sLbl)sLbl.textContent='৩০ সেট';
   if(cIco)cIco.textContent=prim?'🧠':'🎯';
   if(cLbl)cLbl.textContent=prim?'ল্যাব':'মক';
   const mode=state&&state.mode?state.mode:'home';
@@ -3032,7 +3032,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 (function () {
-  const APP_BUILD = 'v16';
+  const APP_BUILD = 'v18';
   const RELOAD_KEY = 'pr_tet_auto_reloaded_' + APP_BUILD;
   const BUILD_KEY = 'pr_tet_app_build';
 
@@ -3088,7 +3088,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       }
     });
 
-    navigator.serviceWorker.register('./sw.js?v=16', { scope: './', updateViaCache: 'none' }).then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=18', { scope: './', updateViaCache: 'none' }).then((reg) => {
       const promptSkipWaiting = (worker) => {
         if (worker) {
           try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
@@ -3123,7 +3123,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         const sw = reg.active || navigator.serviceWorker.controller;
         if (!sw) return;
         const urls = [
-          './app.js?v=16',
+          './app.js?v=18',
           'https://cdn.tailwindcss.com/3.4.17',
           'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap'
         ];
