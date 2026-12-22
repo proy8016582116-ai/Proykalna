@@ -2,6 +2,9 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta property="og:title" content="PR TET Studio — WB TET প্রো প্রস্তুতি" />
 <meta property="og:description" content="WB Primary & Upper Primary TET Master Prep App — অফলাইন মক টেস্ট, OMR, নোটস ও প্র্যাকটিস সেট" />
@@ -15,7 +18,7 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=11" as="script" />
+<link rel="preload" href="./app.js?v=16" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
@@ -385,6 +388,15 @@ html[data-app-font-size="lg"] main { font-size: 1.08em; }
 html[data-app-font-size="lg"] body { font-size: 17px; }
 }
 </style>
+<style id="pr-perf-css">
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;}
+button,a,select,input,label,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+button:active:not(:disabled){transform:scale(0.985);}
+header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;contain:layout style;}
+#ptet-palette,#mock-palette,#dash-prim-15sets-grid,#dash-upper-10sets-grid,#notes-list,#syllabus-list{contain:layout style;}
+.glass-card,.pr-card{contain:layout style;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <!-- Sticky Colorful Header -->
@@ -478,8 +490,8 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <span>📝</span><span>PTET ১৫০ নম্বরের টেস্ট</span>
 </button>
 <button id="home-15sets-btn" onclick="closeNavDrawer(); switchMode('home'); toggleDash15SetsPanel();" class="hidden w-full h-8 px-3 rounded-xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-cyan-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition">
-<span>📚 ২৫টি সেট</span>
-<span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black leading-none">3,750</span>
+<span>📚 ৩০টি সেট</span>
+<span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black leading-none">4,500</span>
 </button>
 <button id="home-upper10-btn" onclick="closeNavDrawer(); switchMode('home'); toggleDashUpper10Panel();" class="hidden w-full h-8 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition">
 <span>🏆 ২০টি বেস্ট সেট</span>
@@ -614,6 +626,7 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 </div>
 <!-- ==================== CLEAN PROFESSIONAL EDTECH DASHBOARD ==================== -->
 <section id="home-view" class="space-y-4">
+<div id="pr-resume-banner" class="hidden"></div>
 <!-- Compact Executive Profile & Quick Action Banner -->
 <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div class="flex items-center gap-3.5 min-w-0">
@@ -647,12 +660,12 @@ html[data-app-font-size="lg"] body { font-size: 17px; }
 <div id="dash-prim-15sets-box" class="hidden rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
 <div class="bg-gradient-to-r from-indigo-700 to-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-2">
-<span class="text-sm sm:text-base font-extrabold tracking-tight">📚 প্রাইমারি ২৫টি পূর্ণাঙ্গ সেট</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৩,৭৫০ প্রশ্ন</span>
+<span class="text-sm sm:text-base font-extrabold tracking-tight">📚 প্রাইমারি ৩০টি পূর্ণাঙ্গ সেট</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৪,৫০০ প্রশ্ন</span>
 <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-indigo-100 font-bold">১৫০ প্রশ্ন / সেট • ১৫০ মিনিট</span>
 </div>
 <div class="flex items-center gap-2">
-<span id="dash-prim-22sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 font-extrabold">শুরু হয়েছে: ০ / ২৫</span>
+<span id="dash-prim-22sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 font-extrabold">শুরু হয়েছে: ০ / ৩০</span>
 <button type="button" onclick="toggleDash15SetsPanel()" class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold cursor-pointer flex items-center justify-center" title="বন্ধ করুন">✕</button>
 </div>
 </div>
@@ -1556,6 +1569,13 @@ CTET/মডেল PYQ (২৫টি)
 <option value="24">সেট #২৪ — স্পেশাল সাজেশন ২ (১৫০ MCQ)</option>
 <option value="25">সেট #২৫ — স্পেশাল সাজেশন ৩ (১৫০ MCQ)</option>
 </optgroup>
+<optgroup label="🔥 নতুন মক টেস্ট সেট (২৬–৩০ • প্যাসেজ সহ)">
+<option value="26">সেট #২৬ — মক টেস্ট ১ (প্যাসেজ + ১৫০ MCQ)</option>
+<option value="27">সেট #২৭ — মক টেস্ট ২ (প্যাসেজ + ১৫০ MCQ)</option>
+<option value="28">সেট #২৮ — মক টেস্ট ৩ (প্যাসেজ + ১৫০ MCQ)</option>
+<option value="29">সেট #২৯ — মক টেস্ট ৪ (প্যাসেজ + ১৫০ MCQ)</option>
+<option value="30">সেট #৩০ — মক টেস্ট ৫ (প্যাসেজ + ১৫০ MCQ)</option>
+</optgroup>
 </select>
 <div id="ptet-timer-box" class="px-2.5 py-1 rounded-xl bg-amber-300 text-slate-900 font-mono font-extrabold text-xs sm:text-sm flex items-center gap-1 shadow-sm">
 <span>⏱️</span>
@@ -2297,9 +2317,16 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 </div>
-  <script src="./app.js?v=11" onerror="window.__prAppLoadErr=true;"></script>
+<div id="pr-loading-banner" class="no-print" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:9980;background:rgba(15,23,42,.92);color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(15,23,42,.28);max-width:92vw;pointer-events:none;">
+  <span style="display:inline-block;width:12px;height:12px;border:2px solid #818cf8;border-top-color:#fff;border-radius:50%;animation:prSpin .7s linear infinite;"></span>
+  <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৪,৫০০+ প্রশ্ন)...</span>
+</div>
+<style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
+  <script src="./app.js?v=16" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
+  var lb = document.getElementById('pr-loading-banner');
+  if (lb) lb.remove();
   if (typeof renderAll === 'function' && !window.__prAppLoadErr) return;
   var bar = document.createElement('div');
   bar.id = 'pr-app-err-bar';
@@ -2960,7 +2987,7 @@ function renderUltraProStudio() {
 
 <nav id="pr-mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-700 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-2 py-1.5 grid grid-cols-5 gap-1 no-print">
 <button type="button" data-mbnav="home" onclick="switchMode('home')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">🏠</span><span class="mt-0.5">হোম</span></button>
-<button type="button" data-mbnav="sets" onclick="uxOpenSetsQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📚</span><span id="mbnav-sets-lbl" class="mt-0.5">২৫ সেট</span></button>
+<button type="button" data-mbnav="sets" onclick="uxOpenSetsQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📚</span><span id="mbnav-sets-lbl" class="mt-0.5">৩০ সেট</span></button>
 <button type="button" data-mbnav="center" onclick="uxOpenCenterQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span id="mbnav-center-ico" class="text-base leading-none">🧠</span><span id="mbnav-center-lbl" class="mt-0.5">ল্যাব</span></button>
 <button type="button" data-mbnav="notes" onclick="switchMode('notes')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📖</span><span class="mt-0.5">নোটস</span></button>
 <button type="button" data-mbnav="menu" onclick="toggleNavDrawer()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">☰</span><span class="mt-0.5">মেনু</span></button>
@@ -2986,7 +3013,7 @@ function syncUxPolish(){
   const sLbl=document.getElementById('mbnav-sets-lbl');
   const cIco=document.getElementById('mbnav-center-ico');
   const cLbl=document.getElementById('mbnav-center-lbl');
-  if(sLbl)sLbl.textContent=prim?'২৫ সেট':'২০ সেট';
+  if(sLbl)sLbl.textContent=prim?'৩০ সেট':'২০ সেট';
   if(cIco)cIco.textContent=prim?'🧠':'🎯';
   if(cLbl)cLbl.textContent=prim?'ল্যাব':'মক';
   const mode=state&&state.mode?state.mode:'home';
@@ -3004,27 +3031,109 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  if (location.search.includes('sw=reset')) {
-    navigator.serviceWorker.getRegistrations().then((regs) => Promise.all(regs.map((r) => r.unregister()))).then(() => {
-      if (window.caches) return caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k))));
-    }).finally(() => {
-      location.replace(location.pathname);
-    });
+(function () {
+  const APP_BUILD = 'v16';
+  const RELOAD_KEY = 'pr_tet_auto_reloaded_' + APP_BUILD;
+  const BUILD_KEY = 'pr_tet_app_build';
+
+  function doOneTimeReload(reason) {
+    try {
+      if (sessionStorage.getItem(RELOAD_KEY)) return;
+      sessionStorage.setItem(RELOAD_KEY, reason || '1');
+    } catch (e) {
+      return;
+    }
+    window.location.reload();
   }
-  navigator.serviceWorker.register('./sw.js?v=11', { scope: './' }).then((reg) => {
-    try { reg.update(); } catch (e) {}
-    reg.addEventListener('updatefound', () => {
-      const nw = reg.installing;
-      if (!nw) return;
-      nw.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          if (typeof prToast === 'function') prToast('নতুন আপডেট প্রস্তুত! রিফ্রেশ করুন।');
-        }
+
+  // Automatically remove stale old caches when a new build loads (preserves all user progress in localStorage)
+  try {
+    const prevBuild = localStorage.getItem(BUILD_KEY);
+    if (prevBuild !== APP_BUILD) {
+      localStorage.setItem(BUILD_KEY, APP_BUILD);
+      if (window.caches) {
+        caches.keys().then((ks) =>
+          Promise.all(
+            ks
+              .filter((k) => k.startsWith('pr-tet-') && !k.endsWith('-' + APP_BUILD))
+              .map((k) => caches.delete(k))
+          )
+        ).catch(() => {});
+      }
+    }
+  } catch (e) {}
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    if (location.search.includes('sw=reset')) {
+      navigator.serviceWorker.getRegistrations().then((regs) => Promise.all(regs.map((r) => r.unregister()))).then(() => {
+        if (window.caches) return caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k))));
+      }).finally(() => {
+        location.replace(location.pathname);
       });
+      return;
+    }
+
+    let swReloadPending = false;
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'PR_SW_UPDATED' && event.data.version && event.data.version !== APP_BUILD) {
+        doOneTimeReload('msg-' + event.data.version);
+      }
     });
-  }).catch(() => {});
-}
+
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !swReloadPending) {
+        swReloadPending = true;
+        doOneTimeReload('controllerchange');
+      }
+    });
+
+    navigator.serviceWorker.register('./sw.js?v=16', { scope: './', updateViaCache: 'none' }).then((reg) => {
+      const promptSkipWaiting = (worker) => {
+        if (worker) {
+          try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+        }
+      };
+
+      if (reg.waiting) promptSkipWaiting(reg.waiting);
+
+      const triggerUpdate = () => {
+        try { reg.update(); } catch (e) {}
+      };
+      triggerUpdate();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') triggerUpdate();
+      });
+      window.addEventListener('online', triggerUpdate);
+
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            promptSkipWaiting(nw);
+          }
+        });
+      });
+    }).catch(() => {});
+
+    // Warm offline cache right after first load (zero double-download: reads from HTTP cache)
+    const warmOffline = () => {
+      navigator.serviceWorker.ready.then((reg) => {
+        const sw = reg.active || navigator.serviceWorker.controller;
+        if (!sw) return;
+        const urls = [
+          './app.js?v=16',
+          'https://cdn.tailwindcss.com/3.4.17',
+          'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap'
+        ];
+        try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls }); } catch (e) {}
+      }).catch(() => {});
+    };
+    if (document.readyState === 'complete') warmOffline();
+    else window.addEventListener('load', warmOffline, { once: true });
+  }
+})();
 function toggleAppFullscreen() {
   const doc = document.documentElement;
   if (!document.fullscreenElement) {

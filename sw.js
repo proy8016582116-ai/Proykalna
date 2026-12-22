@@ -1,6 +1,7 @@
-const CACHE_NAME = 'pr-tet-studio-v11';
-const RUNTIME_CACHE = 'pr-tet-runtime-v11';
-const MAX_RUNTIME_ITEMS = 60;
+const APP_VERSION = 'v16';
+const CACHE_NAME = 'pr-tet-studio-' + APP_VERSION;
+const RUNTIME_CACHE = 'pr-tet-runtime-' + APP_VERSION;
+const MAX_RUNTIME_ITEMS = 80;
 
 const SHELL_ASSETS = [
   './',
@@ -32,10 +33,39 @@ function safeCachePut(cacheName, req, res) {
   } catch (e) {}
 }
 
+// Cache app.js and CDN/font assets right after first page load using browser HTTP cache (zero double download)
+async function warmOfflineAssets(urls) {
+  if (!Array.isArray(urls) || !urls.length) return;
+  for (const rawUrl of urls) {
+    try {
+      const u = new URL(rawUrl, self.location.href);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') continue;
+      const isAppJs = u.origin === self.location.origin && u.pathname.endsWith('app.js');
+      const targetCache = isAppJs ? CACHE_NAME : RUNTIME_CACHE;
+      const cache = await caches.open(targetCache);
+      const existing = await cache.match(u.href);
+      if (existing) continue;
+      const isSameOrigin = u.origin === self.location.origin;
+      const res = await fetch(u.href, isSameOrigin ? { cache: 'force-cache' } : { mode: 'no-cors', cache: 'force-cache' });
+      if (res && (res.ok || res.type === 'opaque')) {
+        await cache.put(u.href, res.clone());
+      }
+    } catch (e) {}
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(SHELL_ASSETS.map((url) => cache.add(url))))
+      .then((cache) =>
+        Promise.allSettled(
+          SHELL_ASSETS.map((url) =>
+            fetch(url, { cache: 'reload' }).then((res) => {
+              if (res && res.ok) return cache.put(url, res);
+            })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -51,23 +81,35 @@ self.addEventListener('activate', (event) => {
         )
       )
       .then(() => self.clients.claim())
+      .then(() =>
+        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+          clients.forEach((client) => {
+            try {
+              client.postMessage({ type: 'PR_SW_UPDATED', version: APP_VERSION });
+            } catch (e) {}
+          });
+        })
+      )
   );
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+  } else if (event.data.type === 'CACHE_APP_ASSETS' && Array.isArray(event.data.urls)) {
+    event.waitUntil(warmOfflineAssets(event.data.urls));
   }
 });
 
-function fetchWithTimeout(req, ms) {
+function fetchWithTimeout(req, ms, init) {
   return new Promise((resolve, reject) => {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = setTimeout(() => {
       if (ctrl) try { ctrl.abort(); } catch (e) {}
       reject(new Error('timeout'));
     }, ms);
-    const opts = ctrl ? { signal: ctrl.signal } : undefined;
+    const opts = Object.assign({}, init || {}, ctrl ? { signal: ctrl.signal } : {});
     fetch(req, opts).then(
       (res) => { clearTimeout(timer); resolve(res); },
       (err) => { clearTimeout(timer); reject(err); }
@@ -95,12 +137,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Large app.js (8.8MB): Cache-First, native fetch with NO artificial abort timeout
+  // 2. Always fetch sw.js fresh from network
+  if (isSameOrigin && url.pathname.endsWith('sw.js')) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // 3. Versioned app.js: Cache-First for exact URL (?v=14), native fetch with NO artificial abort timeout
   if (isSameOrigin && url.pathname.endsWith('app.js')) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
-        return fetch(event.request)
+        return fetch(event.request, { cache: 'no-cache' })
           .then((res) => {
             if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
             return res;
@@ -118,10 +168,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. manifest.json: Network-First, JSON-only fallback
+  // 4. manifest.json: Network-First (no-store) with JSON fallback
   if (isSameOrigin && url.pathname.endsWith('manifest.json')) {
     event.respondWith(
-      fetchWithTimeout(event.request, 4000)
+      fetchWithTimeout(event.request, 4000, { cache: 'no-store' })
         .then((res) => {
           if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
           return res;
@@ -138,13 +188,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 4. HTML & Page Navigation: Network-First (4s) + index.html offline fallback
+  // 5. HTML & Page Navigation: Network-First (no-store) so GitHub uploads refresh immediately
   if (
     event.request.mode === 'navigate' ||
     (isSameOrigin && (url.pathname.endsWith('/') || url.pathname.endsWith('.html')))
   ) {
     event.respondWith(
-      fetchWithTimeout(event.request, 4000)
+      fetchWithTimeout(event.request, 4500, { cache: 'no-store' })
         .then((res) => {
           if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
           return res;
@@ -158,7 +208,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 5. Icons, Fonts, Tailwind CDN: Stale-While-Revalidate
+  // 6. Icons, Fonts, Tailwind CDN: Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const bgFetch = fetchWithTimeout(event.request, 8000)
