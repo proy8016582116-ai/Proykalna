@@ -31,18 +31,18 @@ const QUESTIONS = JSON.parse("[{\"id\":1,\"u\":1,\"ch\":1,\"q\":\"শিশু�
     });
 var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg.json
     // ==================== v20 LAZY DATA CHUNK LOADER & REGISTRARS ====================
-    const __PR_DATA_VER = 'v20';
+    const __PR_DATA_VER = 'v21';
     const __prChunkLoaded = Object.create(null);
     const __prChunkPromises = Object.create(null);
     const __PR_CHUNK_FILES = {
-      ptet_1_15: './data/ptet_1_15.json?v=' + __PR_DATA_VER,
-      ctet_16_22: './data/ctet_16_22.json?v=' + __PR_DATA_VER,
-      ptet_23_25: './data/ptet_23_25.json?v=' + __PR_DATA_VER,
-      ptet_26_30: './data/ptet_26_30.json?v=' + __PR_DATA_VER,
-      ptet_31_35: './data/ptet_31_35.json?v=' + __PR_DATA_VER,
-      upper_1_10_psg: './data/upper_1_10_psg.json?v=' + __PR_DATA_VER,
-      upper_11_20: './data/upper_11_20.json?v=' + __PR_DATA_VER,
-      upper_21_30: './data/upper_21_30.json?v=' + __PR_DATA_VER
+      ptet_1_15: 'ptet_1_15.json',
+      ctet_16_22: 'ctet_16_22.json',
+      ptet_23_25: 'ptet_23_25.json',
+      ptet_26_30: 'ptet_26_30.json',
+      ptet_31_35: 'ptet_31_35.json',
+      upper_1_10_psg: 'upper_1_10_psg.json',
+      upper_11_20: 'upper_11_20.json',
+      upper_21_30: 'upper_21_30.json'
     };
 
     function __showChunkLoadingToast(msg) {
@@ -139,14 +139,27 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
       });
     }
 
+    function __showChunkErrorToast(msg) {
+      let el = document.getElementById('pr-chunk-toast');
+      if (!el) { __showChunkLoadingToast(msg); el = document.getElementById('pr-chunk-toast'); }
+      if (!el) return;
+      el.style.background = 'rgba(185,28,28,.95)';
+      el.innerHTML = '<span>⚠️ ' + msg + '</span>';
+      el.style.opacity = '1';
+      el.style.display = 'flex';
+      setTimeout(() => { el.style.background = 'rgba(15,23,42,.92)'; __hideChunkLoadingToast(); }, 4000);
+    }
+
     function ensureDataChunk(key, toastMsg) {
       if (__prChunkLoaded[key]) return Promise.resolve(true);
       if (__prChunkPromises[key]) return __prChunkPromises[key];
-      const url = __PR_CHUNK_FILES[key];
-      if (!url) return Promise.resolve(false);
+      const file = __PR_CHUNK_FILES[key];
+      if (!file) return Promise.resolve(false);
       if (toastMsg) __showChunkLoadingToast(toastMsg);
-      __prChunkPromises[key] = fetch(url)
-        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      const primaryUrl = './' + file + '?v=' + __PR_DATA_VER;
+      const fallbackUrl = './data/' + file + '?v=' + __PR_DATA_VER;
+      __prChunkPromises[key] = fetch(primaryUrl)
+        .then(r => r.ok ? r.json() : fetch(fallbackUrl).then(r2 => { if (!r2.ok) throw new Error('HTTP ' + r.status); return r2.json(); }))
         .then(data => {
           if (key === 'ptet_1_15') { PTET_15_SETS_DATA = data; _ptetMap = null; }
           else if (key === 'ctet_16_22') { CTET_7_PAPERS_DATA = data; _ptetMap = null; }
@@ -163,8 +176,8 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
         })
         .catch(err => {
           delete __prChunkPromises[key];
-          if (toastMsg) __hideChunkLoadingToast();
           console.error('Chunk load failed:', key, err);
+          __showChunkErrorToast(file + ' লোড হয়নি — ইন্টারনেট বা GitHub আপলোড চেক করুন');
           return false;
         });
       return __prChunkPromises[key];
