@@ -1,4 +1,4 @@
-const APP_VERSION = 'v18';
+const APP_VERSION = 'v19';
 const CACHE_NAME = 'pr-tet-studio-' + APP_VERSION;
 const RUNTIME_CACHE = 'pr-tet-runtime-' + APP_VERSION;
 const MAX_RUNTIME_ITEMS = 80;

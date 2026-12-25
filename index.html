@@ -18,7 +18,7 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=18" as="script" />
+<link rel="preload" href="./app.js?v=19" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
@@ -285,6 +285,20 @@ transition: transform 0.25s ease, opacity 0.2s ease;
 #hamburger-menu-btn.is-open .hb-line-3 { transform: translateY(-6px) rotate(-45deg); }
 #nav-drawer::-webkit-scrollbar { width: 5px; }
 #nav-drawer::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 9999px; }
+
+/* v19: Rich HTML support for Sets 31-35 (statements, tables, assertion-reason, SVG figures) */
+.pr-extra-html .stmt-list{margin:.35rem 0;padding:.5rem .75rem;border-left:3px solid #0284c7;background:rgba(14,165,233,.08);border-radius:.5rem;font-size:.92em;line-height:1.55}
+.pr-extra-html .stmt-list>div{margin:.2rem 0}
+.pr-extra-html .ar-box{margin:.35rem 0;padding:.55rem .8rem;border:1px solid #cbd5e1;background:rgba(248,250,252,.9);border-radius:.5rem;font-size:.92em;line-height:1.55}
+.pr-extra-html .match-table{width:100%;border-collapse:collapse;margin:.4rem 0;font-size:.86em;display:block;overflow-x:auto}
+.pr-extra-html .match-table th,.pr-extra-html .match-table td{border:1px solid #cbd5e1;padding:.35rem .55rem;text-align:left;vertical-align:top}
+.pr-extra-html .match-table th{background:rgba(79,70,229,.1);font-weight:800}
+.pr-extra-html .q-figure{margin:.45rem 0;text-align:center;overflow-x:auto}
+.pr-extra-html .q-figure svg{max-width:100%;height:auto;display:inline-block;background:#fff;border-radius:.5rem;padding:.25rem}
+.dark .pr-extra-html .stmt-list{background:rgba(14,165,233,.14);border-left-color:#38bdf8}
+.dark .pr-extra-html .ar-box{background:rgba(30,41,59,.8);border-color:#475569}
+.dark .pr-extra-html .match-table th,.dark .pr-extra-html .match-table td{border-color:#475569}
+.dark .pr-extra-html .match-table th{background:rgba(99,102,241,.22)}
 </style>
 <style id="pr-ultra-pro-ui">
 /* Ultra-Pro Clean Minimal Card Polish & Smooth Micro-Animations */
@@ -490,8 +504,8 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <span>📝</span><span>PTET ১৫০ নম্বরের টেস্ট</span>
 </button>
 <button id="home-15sets-btn" onclick="closeNavDrawer(); switchMode('home'); toggleDash15SetsPanel();" class="hidden w-full h-8 px-3 rounded-xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-cyan-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition">
-<span>📚 ৩০টি সেট</span>
-<span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black leading-none">4,500</span>
+<span>📚 ৩৫টি সেট</span>
+<span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black leading-none">5,250</span>
 </button>
 <button id="home-upper10-btn" onclick="closeNavDrawer(); switchMode('home'); toggleDashUpper10Panel();" class="hidden w-full h-8 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition">
 <span>🏆 ৩০টি বেস্ট সেট</span>
@@ -660,12 +674,12 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div id="dash-prim-15sets-box" class="hidden rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
 <div class="bg-gradient-to-r from-indigo-700 to-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-2">
-<span class="text-sm sm:text-base font-extrabold tracking-tight">📚 প্রাইমারি ৩০টি পূর্ণাঙ্গ সেট</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৪,৫০০ প্রশ্ন</span>
+<span class="text-sm sm:text-base font-extrabold tracking-tight">📚 প্রাইমারি ৩৫টি পূর্ণাঙ্গ সেট</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৫,২৫০ প্রশ্ন</span>
 <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-indigo-100 font-bold">১৫০ প্রশ্ন / সেট • ১৫০ মিনিট</span>
 </div>
 <div class="flex items-center gap-2">
-<span id="dash-prim-22sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 font-extrabold">শুরু হয়েছে: ০ / ৩০</span>
+<span id="dash-prim-22sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 font-extrabold">শুরু হয়েছে: ০ / ৩৫</span>
 <button type="button" onclick="toggleDash15SetsPanel()" class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold cursor-pointer flex items-center justify-center" title="বন্ধ করুন">✕</button>
 </div>
 </div>
@@ -1564,17 +1578,20 @@ CTET/মডেল PYQ (২৫টি)
 <option value="21">সেট #২১ — CTET PYQ ৬</option>
 <option value="22">সেট #২২ — CTET PYQ ৭</option>
 </optgroup>
-<optgroup label="⭐ স্পেশাল সাজেশন সেট (২৩–২৫ • প্যাসেজ ও ব্যাখ্যা সহ)">
-<option value="23">সেট #২৩ — স্পেশাল সাজেশন ১ (১৫০ MCQ)</option>
-<option value="24">সেট #২৪ — স্পেশাল সাজেশন ২ (১৫০ MCQ)</option>
-<option value="25">সেট #২৫ — স্পেশাল সাজেশন ৩ (১৫০ MCQ)</option>
-</optgroup>
-<optgroup label="🔥 নতুন মক টেস্ট সেট (২৬–৩০ • প্যাসেজ সহ)">
-<option value="26">সেট #২৬ — মক টেস্ট ১ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="27">সেট #২৭ — মক টেস্ট ২ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="28">সেট #২৮ — মক টেস্ট ৩ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="29">সেট #২৯ — মক টেস্ট ৪ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="30">সেট #৩০ — মক টেস্ট ৫ (প্যাসেজ + ১৫০ MCQ)</option>
+<optgroup label="📚 মক টেস্ট সেট (২৩–৩৫ • প্যাসেজ সহ)">
+<option value="23">Set 23 (সেট #২৩)</option>
+<option value="24">Set 24 (সেট #২৪)</option>
+<option value="25">Set 25 (সেট #২৫)</option>
+<option value="26">Set 26 (সেট #২৬)</option>
+<option value="27">Set 27 (সেট #২৭)</option>
+<option value="28">Set 28 (সেট #২৮)</option>
+<option value="29">Set 29 (সেট #২৯)</option>
+<option value="30">Set 30 (সেট #৩০)</option>
+<option value="31">Set 31 (সেট #৩১)</option>
+<option value="32">Set 32 (সেট #৩২)</option>
+<option value="33">Set 33 (সেট #৩৩)</option>
+<option value="34">Set 34 (সেট #৩৪)</option>
+<option value="35">Set 35 (সেট #৩৫)</option>
 </optgroup>
 </select>
 <div id="ptet-timer-box" class="px-2.5 py-1 rounded-xl bg-amber-300 text-slate-900 font-mono font-extrabold text-xs sm:text-sm flex items-center gap-1 shadow-sm">
@@ -2319,10 +2336,10 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <div id="pr-loading-banner" class="no-print" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:9980;background:rgba(15,23,42,.92);color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(15,23,42,.28);max-width:92vw;pointer-events:none;">
   <span style="display:inline-block;width:12px;height:12px;border:2px solid #818cf8;border-top-color:#fff;border-radius:50%;animation:prSpin .7s linear infinite;"></span>
-  <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৪,৫০০+ প্রশ্ন)...</span>
+  <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৫,২৫০+ প্রশ্ন)...</span>
 </div>
 <style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
-  <script src="./app.js?v=18" onerror="window.__prAppLoadErr=true;"></script>
+  <script src="./app.js?v=19" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
   var lb = document.getElementById('pr-loading-banner');
@@ -3013,7 +3030,7 @@ function syncUxPolish(){
   const sLbl=document.getElementById('mbnav-sets-lbl');
   const cIco=document.getElementById('mbnav-center-ico');
   const cLbl=document.getElementById('mbnav-center-lbl');
-  if(sLbl)sLbl.textContent='৩০ সেট';
+  if(sLbl)sLbl.textContent=prim?'৩৫ সেট':'৩০ সেট';
   if(cIco)cIco.textContent=prim?'🧠':'🎯';
   if(cLbl)cLbl.textContent=prim?'ল্যাব':'মক';
   const mode=state&&state.mode?state.mode:'home';
@@ -3032,7 +3049,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 (function () {
-  const APP_BUILD = 'v18';
+  const APP_BUILD = 'v19';
   const RELOAD_KEY = 'pr_tet_auto_reloaded_' + APP_BUILD;
   const BUILD_KEY = 'pr_tet_app_build';
 
@@ -3088,7 +3105,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       }
     });
 
-    navigator.serviceWorker.register('./sw.js?v=18', { scope: './', updateViaCache: 'none' }).then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=19', { scope: './', updateViaCache: 'none' }).then((reg) => {
       const promptSkipWaiting = (worker) => {
         if (worker) {
           try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
@@ -3123,7 +3140,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         const sw = reg.active || navigator.serviceWorker.controller;
         if (!sw) return;
         const urls = [
-          './app.js?v=18',
+          './app.js?v=19',
           'https://cdn.tailwindcss.com/3.4.17',
           'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap'
         ];
