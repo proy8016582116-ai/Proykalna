@@ -1,4 +1,4 @@
-const APP_VERSION = 'v25';
+const APP_VERSION = 'v27';
 const CACHE_NAME = 'pr-tet-studio-' + APP_VERSION;
 const RUNTIME_CACHE = 'pr-tet-runtime-' + APP_VERSION;
 const MAX_RUNTIME_ITEMS = 80;
@@ -7,7 +7,7 @@ const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './tailwind.min.css?v=25',
+  './tailwind.min.css?v=27',
   './icon-192.png',
   './icon-512.png'
 ];

@@ -31,7 +31,7 @@ const QUESTIONS = JSON.parse("[{\"id\":1,\"u\":1,\"ch\":1,\"q\":\"শিশু�
     });
 var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg.json
     // ==================== v20 LAZY DATA CHUNK LOADER & REGISTRARS ====================
-    const __PR_DATA_VER = 'v25';
+    const __PR_DATA_VER = 'v27';
     const __prChunkLoaded = Object.create(null);
     const __prChunkPromises = Object.create(null);
     const __PR_CHUNK_FILES = {
@@ -40,9 +40,12 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
       ptet_23_25: 'ptet_23_25.json',
       ptet_26_30: 'ptet_26_30.json',
       ptet_31_35: 'ptet_31_35.json',
+      ptet_36_40: 'ptet_36_40.json',
       upper_1_10_psg: 'upper_1_10_psg.json',
       upper_11_20: 'upper_11_20.json',
-      upper_21_30: 'upper_21_30.json'
+      upper_21_30: 'upper_21_30.json',
+      master_book_notes: 'master_book_notes.json',
+      master_book_maha_qb: 'master_book_maha_qb.json'
     };
 
     function __showChunkLoadingToast(msg) {
@@ -166,7 +169,10 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
           else if (key === 'ptet_23_25') { PTET_SUPER_3_SETS_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
           else if (key === 'ptet_26_30') { PTET_EXTRA_5_SETS_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
           else if (key === 'ptet_31_35') { PTET_EXTRA_5_SETS_V19_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
+          else if (key === 'ptet_36_40') { PTET_EXTRA_5_SETS_V27_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
           else if (key === 'upper_1_10_psg') { __registerUpper10Passages(data); }
+          else if (key === 'master_book_notes') { window.__MASTER_BOOK_NOTES_DATA = data; }
+          else if (key === 'master_book_maha_qb') { window.__MAHA_QB_DATA = data; }
           else if (key === 'upper_11_20') { __registerUpperExtra10(data); }
           else if (key === 'upper_21_30') { __registerUpperNew10(data); }
           __prChunkLoaded[key] = true;
@@ -263,7 +269,7 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
         }
         if (okCnt === files.length) {
           if (lbl) lbl.textContent = '✅ সব সেট অফলাইনে সেভ আছে';
-          if (progTxt) progTxt.textContent = '🎉 সব ৩৫ প্রাইমারি + ৩০ আপার প্রাইমারি সেট অফলাইনে প্রস্তুত!';
+          if (progTxt) progTxt.textContent = '🎉 সব ৪০ প্রাইমারি + ৩০ আপার প্রাইমারি + মাস্টার বই নোটস ও ৬৬০+ মহা-প্রশ্নভাণ্ডার অফলাইনে প্রস্তুত!';
         } else {
           if (progTxt) progTxt.textContent = `⚠️ ${okCnt}/${files.length}টি প্যাক সেভ হয়েছে — আবার চেষ্টা করুন।`;
         }
@@ -277,7 +283,8 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
       if (setNum <= 22) return 'ctet_16_22';
       if (setNum <= 25) return 'ptet_23_25';
       if (setNum <= 30) return 'ptet_26_30';
-      return 'ptet_31_35';
+      if (setNum <= 35) return 'ptet_31_35';
+      return 'ptet_36_40';
     }
 
     function getUpperChunkKeyForSet(setNum) {
@@ -746,6 +753,10 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
       toggleEl('dash-card-evs', prim);
       toggleEl('tab-pcdp', prim);
       toggleEl('dash-card-pcdp', prim);
+      toggleEl('tab-masterbook', prim);
+      toggleEl('dash-card-masterbook', prim);
+      toggleEl('tab-mahaqb', prim);
+      toggleEl('dash-card-mahaqb', prim);
 
       // Hide Social Science modules in Primary mode
       toggleEl('pyq-upper-btns', !prim);
@@ -1259,7 +1270,7 @@ const PCDP_NOTES = [{"id":"CN1","category":"শিশু বিকাশ ও ত
     }
 
     const modeHistory = ['home'];
-    const PAGE_TITLES = { ultrapro: '🧠 মাইন্ড-ম্যাপ ও গণিত ল্যাব', 
+    const PAGE_TITLES = { ultrapro: '🧠 মাইন্ড-ম্যাপ ও গণিত ল্যাব', masterbook: '📘 মাস্টার বই নোটস (৩৭ অধ্যায়)', mahaqb: '🏆 মহা-প্রশ্নভাণ্ডার (৬৬০+ প্রশ্ন)', 
       modules: '📂 সব মডিউল (Main Exam • Lab • Tools)',
       mindmap: '🧠 ৬ বিষয়ের মাইন্ড ম্যাপ (Upper Primary TET)',
       home: '🏠 হোম ড্যাশবোর্ড', practice: '📚 অনুশীলন', mock: '🎯 ১৫০ নম্বরের মক টেস্ট', ptet: '📝 PTET ১৫০ নম্বরের টেস্ট',
@@ -1320,7 +1331,7 @@ const PCDP_NOTES = [{"id":"CN1","category":"শিশু বিকাশ ও ত
       if (typeof tetStopSpeech === 'function') tetStopSpeech();
       closeNavDrawer();
       if (isPrimaryMode() && (mode === 'hssem' || mode === 'statprac')) mode = 'home';
-      if (!isPrimaryMode() && (mode === 'evs' || mode === 'ptet' || mode === 'pcdp' || mode === 'pmath' || mode === 'ultrapro')) mode = 'home';
+      if (!isPrimaryMode() && (mode === 'evs' || mode === 'ptet' || mode === 'pcdp' || mode === 'pmath' || mode === 'ultrapro' || mode === 'masterbook' || mode === 'mahaqb')) mode = 'home';
       if (!skipHistory && state.mode && state.mode !== mode) {
         modeHistory.push(state.mode);
         if (modeHistory.length > 25) modeHistory.shift();
@@ -1611,7 +1622,8 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
           ...((typeof PTET_15_SETS_DATA !== 'undefined' && PTET_15_SETS_DATA && Array.isArray(PTET_15_SETS_DATA.sets)) ? PTET_15_SETS_DATA.sets : []),
           ...((typeof PTET_SUPER_3_SETS_DATA !== 'undefined' && PTET_SUPER_3_SETS_DATA && Array.isArray(PTET_SUPER_3_SETS_DATA.sets)) ? PTET_SUPER_3_SETS_DATA.sets : []),
           ...((typeof PTET_EXTRA_5_SETS_DATA !== 'undefined' && PTET_EXTRA_5_SETS_DATA && Array.isArray(PTET_EXTRA_5_SETS_DATA.sets)) ? PTET_EXTRA_5_SETS_DATA.sets : []),
-          ...((typeof PTET_EXTRA_5_SETS_V19_DATA !== 'undefined' && PTET_EXTRA_5_SETS_V19_DATA && Array.isArray(PTET_EXTRA_5_SETS_V19_DATA.sets)) ? PTET_EXTRA_5_SETS_V19_DATA.sets : [])
+          ...((typeof PTET_EXTRA_5_SETS_V19_DATA !== 'undefined' && PTET_EXTRA_5_SETS_V19_DATA && Array.isArray(PTET_EXTRA_5_SETS_V19_DATA.sets)) ? PTET_EXTRA_5_SETS_V19_DATA.sets : []),
+          ...((typeof PTET_EXTRA_5_SETS_V27_DATA !== 'undefined' && PTET_EXTRA_5_SETS_V27_DATA && Array.isArray(PTET_EXTRA_5_SETS_V27_DATA.sets)) ? PTET_EXTRA_5_SETS_V27_DATA.sets : [])
         ];
         if (_allPtetSets.length) {
           const secSubjMap = {
@@ -1760,7 +1772,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
         return;
       }
       const n = Number(val);
-      if (n >= 1 && n <= 35 && typeof selectPtet15Set === 'function') {
+      if (n >= 1 && n <= 40 && typeof selectPtet15Set === 'function') {
         selectPtet15Set(n);
       }
     }
@@ -2097,13 +2109,15 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       if (setBadge) {
         const sn = state.ptet.practiceSetNum;
         if (!sn) setBadge.textContent = `ডাইনামিক সেট #${state.ptetCount || 1} (প্যাসেজ সহ)`;
-        else if (sn <= 15) setBadge.textContent = `WB PTET সেট #${sn} / ৩৫`;
+        else if (sn <= 15) setBadge.textContent = `WB PTET সেট #${sn} / ৪০`;
         else if (sn <= 22) {
           const cp = (typeof CTET_7_PAPERS_DATA !== 'undefined' && CTET_7_PAPERS_DATA && Array.isArray(CTET_7_PAPERS_DATA.papers)) ? CTET_7_PAPERS_DATA.papers[sn - 16] : null;
           const dt = cp && cp.metadata && cp.metadata.exam_date ? ` (${cp.metadata.exam_date})` : '';
-          setBadge.textContent = `CTET সেট #${sn} / ৩৫${dt}`;
+          setBadge.textContent = `CTET সেট #${sn} / ৪০${dt}`;
+        } else if (sn <= 35) {
+          setBadge.textContent = `🔥 মক টেস্ট সেট #${sn} / ৪০`;
         } else {
-          setBadge.textContent = `🔥 মক টেস্ট সেট #${sn} / ৩৫`;
+          setBadge.textContent = `📘 মাস্টার বই সেট #${sn} / ৪০`;
         }
       }
       if (state.mode === 'home') {
@@ -2118,7 +2132,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
           window.__prPsgCacheKey = cacheKey;
           window.__prPsgCacheVal = qIds.filter(id => { const it = pMap.get(id); return it && it.passage && it.passage.text; }).length;
         }
-        poolRem.textContent = `৩৫টি রেডি সেট + ডাইনামিক সেট • এই সেটে প্যাসেজভিত্তিক প্রশ্ন: ${window.__prPsgCacheVal}টি`;
+        poolRem.textContent = `৪০টি রেডি সেট + ডাইনামিক সেট • এই সেটে প্যাসেজভিত্তিক প্রশ্ন: ${window.__prPsgCacheVal}টি`;
       }
       if (subBtn) subBtn.classList.toggle('hidden', !!state.ptet.submitted);
       updatePtetTimerDisplay();
@@ -2840,7 +2854,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
 
     function renderAll() {
       syncUniversalTestTimer();
-      ['home', 'practice', 'mock', 'ptet', 'notes', 'pyq', 'slst3', 'hssem', 'passage', 'evs', 'pmath', 'pcdp', 'coaching', 'interview', 'statprac', 'tricks', 'cheatsheet', 'tettrap', 'revision', 'refhub', 'studyroom', 'aiassist', 'theorylab', 'knowledgelab', 'aisuite', 'handwritten', 'settings', 'daily', 'stats', 'mindmap', 'premium', 'ultrapro'].forEach(m => {
+      ['home', 'practice', 'mock', 'ptet', 'notes', 'pyq', 'slst3', 'hssem', 'passage', 'evs', 'pmath', 'pcdp', 'coaching', 'interview', 'statprac', 'tricks', 'cheatsheet', 'tettrap', 'revision', 'refhub', 'studyroom', 'aiassist', 'theorylab', 'knowledgelab', 'aisuite', 'handwritten', 'settings', 'daily', 'stats', 'mindmap', 'premium', 'ultrapro', 'masterbook', 'mahaqb'].forEach(m => {
         const btn = document.getElementById(`tab-${m}`);
         if (!btn) return;
         const wasHidden = btn.classList.contains('hidden');
@@ -2885,6 +2899,8 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       const statsView = document.getElementById('stats-view');
       const premiumView = document.getElementById('premium-view');
       const ultraproView = document.getElementById('ultrapro-lab-view');
+      const masterbookView = document.getElementById('masterbook-view');
+      const mahaqbView = document.getElementById('mahaqb-view');
 
       homeView.classList.add('hidden');
       if (modulesView) modulesView.classList.add('hidden');
@@ -2922,10 +2938,22 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       statsView.classList.add('hidden');
       if (premiumView) premiumView.classList.add('hidden');
       if (ultraproView) ultraproView.classList.add('hidden');
+      if (masterbookView) masterbookView.classList.add('hidden');
+      if (mahaqbView) mahaqbView.classList.add('hidden');
 
       if (state.mode === 'ultrapro') {
         if (ultraproView) ultraproView.classList.remove('hidden');
         if (typeof renderUltraProStudio === 'function') renderUltraProStudio();
+        return;
+      }
+      if (state.mode === 'masterbook') {
+        if (masterbookView) masterbookView.classList.remove('hidden');
+        if (typeof renderMasterBookView === 'function') renderMasterBookView();
+        return;
+      }
+      if (state.mode === 'mahaqb') {
+        if (mahaqbView) mahaqbView.classList.remove('hidden');
+        if (typeof renderMahaQbView === 'function') renderMahaQbView();
         return;
       }
       if (state.mode === 'mindmap') {
@@ -6333,7 +6361,8 @@ const HANDWRITTEN_NOTES = [{"u":1,"title":"পৃষ্ঠা ১: পিঁয়�
         const s3Cnt = (PTET_SUPER_3_SETS_DATA && PTET_SUPER_3_SETS_DATA.total_questions) ? PTET_SUPER_3_SETS_DATA.total_questions : 450;
         const e5Cnt = (PTET_EXTRA_5_SETS_DATA && PTET_EXTRA_5_SETS_DATA.total_questions) ? PTET_EXTRA_5_SETS_DATA.total_questions : 750;
         const e5v19Cnt = (PTET_EXTRA_5_SETS_V19_DATA && PTET_EXTRA_5_SETS_V19_DATA.total_questions) ? PTET_EXTRA_5_SETS_V19_DATA.total_questions : 750;
-        poolCount = primPoolItems.length + p15Cnt + c7Cnt + s3Cnt + e5Cnt + e5v19Cnt;
+        const e5v27Cnt = (PTET_EXTRA_5_SETS_V27_DATA && PTET_EXTRA_5_SETS_V27_DATA.total_questions) ? PTET_EXTRA_5_SETS_V27_DATA.total_questions : 750;
+        poolCount = primPoolItems.length + p15Cnt + c7Cnt + s3Cnt + e5Cnt + e5v19Cnt + e5v27Cnt;
 
         // Count Primary accuracy from practiceAnswers (u<=3) + Primary 25 sets
         let totAns = 0, totCor = 0;
@@ -9567,8 +9596,9 @@ var PTET_DYNAMIC_PASSAGES = JSON.parse("{\"bn_poems\":[{\"id\":\"bn_poem_1\",\"t
 var PTET_SUPER_3_SETS_DATA = null; // Lazy-loaded in v20 from ./data/ptet_23_25.json
 var PTET_EXTRA_5_SETS_DATA = null; // Lazy-loaded in v20 from ./data/ptet_26_30.json
 var PTET_EXTRA_5_SETS_V19_DATA = null; // Lazy-loaded in v20 from ./data/ptet_31_35.json
+var PTET_EXTRA_5_SETS_V27_DATA = null; // Lazy-loaded in v27 from ./ptet_36_40.json
     function selectPtet15Set(setNum) {
-      if (setNum < 1 || setNum > 35) return;
+      if (setNum < 1 || setNum > 40) return;
       const _ck = getPtetChunkKeyForSet(setNum);
       if (!__prChunkLoaded[_ck]) {
         ensureDataChunk(_ck, `Set ${setNum} লোড হচ্ছে...`).then(ok => {
@@ -9619,9 +9649,18 @@ var PTET_EXTRA_5_SETS_V19_DATA = null; // Lazy-loaded in v20 from ./data/ptet_31
             qIds.push(`ptet15_s${setObj.set_number}_q${Number(q.q_no)}`);
           });
         });
-      } else {
+      } else if (setNum <= 35) {
         if (typeof PTET_EXTRA_5_SETS_V19_DATA === 'undefined' || !Array.isArray(PTET_EXTRA_5_SETS_V19_DATA.sets)) return;
         const setObj = PTET_EXTRA_5_SETS_V19_DATA.sets[setNum - 31];
+        if (!setObj) return;
+        (setObj.sections || []).forEach(sec => {
+          (sec.questions || []).forEach(q => {
+            qIds.push(`ptet15_s${setObj.set_number}_q${Number(q.q_no)}`);
+          });
+        });
+      } else {
+        if (typeof PTET_EXTRA_5_SETS_V27_DATA === 'undefined' || !Array.isArray(PTET_EXTRA_5_SETS_V27_DATA.sets)) return;
+        const setObj = PTET_EXTRA_5_SETS_V27_DATA.sets[setNum - 36];
         if (!setObj) return;
         (setObj.sections || []).forEach(sec => {
           (sec.questions || []).forEach(q => {
@@ -9991,9 +10030,33 @@ function toggleDashUpper10Panel() {
         sec23_35Html += `<button type="button" onclick="selectPtet15Set(${i})" class="btn-3d py-2 px-2 rounded-xl border text-xs cursor-pointer transition text-center ${cls}">Set ${i}${badge}</button>`;
       }
 
-      if (progEl) progEl.textContent = `শুরু হয়েছে: ${startedCount} / ৩৫`;
+      let sec36_40Html = '';
+      for (let i = 36; i <= 40; i++) {
+        const { isActive, ansCnt, isSub } = getSetStatus(i);
+        const cls = isActive
+          ? 'bg-gradient-to-r from-amber-300 to-yellow-300 text-slate-950 border-amber-500 ring-2 ring-fuchsia-500 shadow-md font-black'
+          : (isSub
+            ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-emerald-800 hover:brightness-105 font-extrabold'
+            : (ansCnt > 0
+              ? 'bg-gradient-to-r from-violet-100 to-fuchsia-100 text-violet-950 border-violet-400 font-extrabold'
+              : 'bg-gradient-to-br from-violet-50 to-fuchsia-100/80 text-violet-950 border-violet-300 hover:border-violet-500 font-extrabold'));
+        const badge = isSub ? ' ✓' : (ansCnt > 0 ? ` • ${ansCnt}` : '');
+        sec36_40Html += `<button type="button" onclick="selectPtet15Set(${i})" class="btn-3d py-2 px-2 rounded-xl border text-xs cursor-pointer transition text-center ${cls}">Set ${i}${badge}</button>`;
+      }
+
+      if (progEl) progEl.textContent = `শুরু হয়েছে: ${startedCount} / ৪০`;
 
       grid.innerHTML = `
+        <div class="rounded-xl bg-gradient-to-r from-violet-50/95 via-fuchsia-50/85 to-indigo-50/85 border border-violet-200 p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-black text-violet-900 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-fuchsia-600 inline-block animate-pulse"></span>
+              📘 মাস্টার বই মডেল সেট (Set 36–40 • NEW)
+            </span>
+            <span class="text-[10px] font-extrabold text-violet-700">৫টি পূর্ণাঙ্গ সেট • ৭৫০ প্রশ্ন</span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">${sec36_40Html}</div>
+        </div>
         <div class="rounded-xl bg-gradient-to-r from-sky-50/90 via-indigo-50/80 to-cyan-50/80 border border-sky-200 p-2.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-black text-sky-900 flex items-center gap-1.5">
@@ -10130,3 +10193,329 @@ function toggleDashUpper10Panel() {
       if (typeof renderUpper10Grid === 'function') renderUpper10Grid();
     }
 
+
+
+// ==================== v26 MASTER BOOK NOTES & MAHA-PRASHNABHANDAR ENGINE ====================
+(function () {
+  function __esc(s) {
+    if (typeof escapeHtml === 'function') return escapeHtml(String(s == null ? '' : s));
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function __bn(n) {
+    return String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[+d]);
+  }
+
+  // ---- A. MASTER BOOK NOTES STATE ----
+  const MB_BM_KEY = 'pr_tet_v26_mb_bookmarks';
+  let mbState = { subj: 'all', q: '', expanded: {}, expandAll: false, bm: {} };
+  try { mbState.bm = JSON.parse(localStorage.getItem(MB_BM_KEY) || '{}') || {}; } catch (e) { mbState.bm = {}; }
+  let _mbSearchTimer = null;
+
+  function saveMbBm() {
+    try { localStorage.setItem(MB_BM_KEY, JSON.stringify(mbState.bm)); } catch (e) {}
+  }
+
+  const MB_SUBJS = [
+    ['all', '📚 সব অধ্যায়'],
+    ['cdp', '🧠 CDP'],
+    ['evs', '🌿 EVS'],
+    ['bn', '📖 বাংলা'],
+    ['en', '🔤 ইংরেজি'],
+    ['math', '📐 গণিত'],
+    ['app', '📋 পরিশিষ্ট'],
+    ['bm', '⭐ বুকমার্ক']
+  ];
+
+  window.setMbSubj = function (s) { mbState.subj = s; renderMasterBookView(); };
+  window.onMbSearch = function (val) {
+    clearTimeout(_mbSearchTimer);
+    _mbSearchTimer = setTimeout(() => { mbState.q = (val || '').trim().toLowerCase(); renderMasterBookView(); }, 120);
+  };
+  window.mbToggleChapter = function (id) {
+    mbState.expanded[id] = !mbState.expanded[id];
+    renderMasterBookView();
+  };
+  window.mbToggleBookmark = function (id, ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    if (mbState.bm[id]) delete mbState.bm[id];
+    else mbState.bm[id] = 1;
+    saveMbBm();
+    renderMasterBookView();
+  };
+  window.mbToggleAllExpand = function () {
+    const data = window.__MASTER_BOOK_NOTES_DATA;
+    if (!data || !Array.isArray(data.chapters)) return;
+    mbState.expandAll = !mbState.expandAll;
+    data.chapters.forEach(c => { mbState.expanded[c.id] = mbState.expandAll; });
+    const btn = document.getElementById('mb-expand-all-btn');
+    if (btn) btn.textContent = mbState.expandAll ? '📁 সব বন্ধ করুন' : '📂 সব খুলুন';
+    renderMasterBookView();
+  };
+
+  window.renderMasterBookView = function () {
+    const box = document.getElementById('mb-notes-container');
+    if (!box) return;
+    if (!window.__MASTER_BOOK_NOTES_DATA) {
+      box.innerHTML = '<div class="mb-card bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm font-bold text-slate-500">⏳ মাস্টার বই নোটস (৩৭ অধ্যায়) লোড হচ্ছে...</div>';
+      ensureDataChunk('master_book_notes', 'মাস্টার বই নোটস লোড হচ্ছে...').then(ok => {
+        if (ok && window.__MASTER_BOOK_NOTES_DATA) {
+          if (Object.keys(mbState.expanded).length === 0 && window.__MASTER_BOOK_NOTES_DATA.chapters.length) {
+            mbState.expanded[window.__MASTER_BOOK_NOTES_DATA.chapters[0].id] = true;
+          }
+          renderMasterBookView();
+        } else {
+          box.innerHTML = '<div class="mb-card bg-white rounded-2xl border border-rose-200 p-6 text-center text-sm font-bold text-rose-600">⚠️ নোটস লোড করা যায়নি। ইন্টারনেট বা অফলাইন প্যাক যাচাই করে আবার চেষ্টা করুন।</div>';
+        }
+      });
+      return;
+    }
+
+    const chapters = window.__MASTER_BOOK_NOTES_DATA.chapters || [];
+    const pillsEl = document.getElementById('mb-subj-pills');
+    if (pillsEl) {
+      pillsEl.innerHTML = MB_SUBJS.map(([k, lbl]) => {
+        const cnt = k === 'all' ? chapters.length
+          : k === 'bm' ? Object.keys(mbState.bm).length
+          : chapters.filter(c => c.subj === k).length;
+        const active = mbState.subj === k;
+        return `<button onclick="setMbSubj('${k}')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ${active ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-sky-50 border border-slate-200'}">${lbl} (${__bn(cnt)})</button>`;
+      }).join('');
+    }
+
+    const q = mbState.q;
+    const list = chapters.filter(c => {
+      if (mbState.subj === 'bm' && !mbState.bm[c.id]) return false;
+      if (mbState.subj !== 'all' && mbState.subj !== 'bm' && c.subj !== mbState.subj) return false;
+      if (!q) return true;
+      const hay = (c.title + ' ' + c.subjLabel + ' ' + c.summary + ' ' + (c.trap || '') + ' ' +
+        (c.concepts || []).map(x => x.term + ' ' + x.detail).join(' ') + ' ' +
+        (c.highlights || []).join(' ')).toLowerCase();
+      return hay.includes(q);
+    });
+
+    const cntBadge = document.getElementById('mb-count-badge');
+    if (cntBadge) cntBadge.textContent = `${__bn(list.length)}টি অধ্যায়`;
+
+    if (!list.length) {
+      box.innerHTML = '<div class="mb-card bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm font-bold text-slate-500">কোনো অধ্যায় পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
+      return;
+    }
+
+    box.innerHTML = list.map(c => {
+      const open = !!mbState.expanded[c.id] || !!q;
+      const isBm = !!mbState.bm[c.id];
+      const conceptsHtml = (c.concepts || []).map(cp => `
+        <div class="mb-subbox bg-slate-50 rounded-xl border border-slate-200 p-2.5">
+          <div class="text-xs font-extrabold text-indigo-700">${__esc(cp.term)}</div>
+          <div class="text-xs text-slate-700 mt-0.5 leading-relaxed">${__esc(cp.detail)}</div>
+        </div>`).join('');
+      const hlHtml = (c.highlights || []).map(h => `<li class="text-xs leading-relaxed">${__esc(h)}</li>`).join('');
+      return `
+      <div class="mb-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div onclick="mbToggleChapter('${__esc(c.id)}')" class="p-3.5 sm:p-4 flex items-start justify-between gap-2 cursor-pointer hover:bg-slate-50/70 transition">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-extrabold">${__esc(c.subjLabel)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">${__esc(c.chNo)} • ${__esc(c.page)}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-black text-slate-900 leading-snug">${__esc(c.title)}</h3>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="mbToggleBookmark('${__esc(c.id)}', event)" title="বুকমার্ক" class="w-8 h-8 rounded-lg border text-sm flex items-center justify-center cursor-pointer ${isBm ? 'bg-amber-100 border-amber-300 text-amber-600' : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-500'}">${isBm ? '⭐' : '☆'}</button>
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-black flex items-center justify-center">${open ? '▲' : '▼'}</span>
+          </div>
+        </div>
+        ${open ? `
+        <div class="px-3.5 sm:px-4 pb-4 pt-1 border-t border-slate-100 space-y-3">
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">${__esc(c.summary)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${conceptsHtml}</div>
+          <div class="mb-subbox bg-emerald-50/60 rounded-xl border border-emerald-200 p-3 space-y-1">
+            <div class="text-xs font-extrabold text-emerald-800">✨ পরীক্ষার জন্য অবশ্যপাঠ্য হাইলাইটস</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-800">${hlHtml}</ul>
+          </div>
+          ${c.trap ? `<div class="mb-trap bg-amber-50 rounded-xl border border-amber-200 p-2.5 text-xs font-semibold text-amber-900"><span class="font-black">⚠️ TET Trap সতর্কতা:</span> ${__esc(c.trap)}</div>` : ''}
+        </div>` : ''}
+      </div>`;
+    }).join('');
+  };
+
+  // ---- B. MAHA-PRASHNABHANDAR (660+ MCQs) STATE ----
+  const MQ_STORE_KEY = 'pr_tet_v26_mahaqb_state';
+  const MQ_PER_PAGE = 20;
+  let mqState = { subj: 'all', mode: 'quiz', q: '', page: 0, ans: {}, bm: {} };
+  try {
+    const saved = JSON.parse(localStorage.getItem(MQ_STORE_KEY) || '{}') || {};
+    if (saved.ans && typeof saved.ans === 'object') mqState.ans = saved.ans;
+    if (saved.bm && typeof saved.bm === 'object') mqState.bm = saved.bm;
+  } catch (e) {}
+  let _mqSearchTimer = null;
+
+  function saveMqState() {
+    try { localStorage.setItem(MQ_STORE_KEY, JSON.stringify({ ans: mqState.ans, bm: mqState.bm })); } catch (e) {}
+  }
+
+  const MQ_SUBJS = [
+    ['all', '🏆 সব প্রশ্ন'],
+    ['cdp', '🧠 CDP'],
+    ['evs', '🌿 EVS'],
+    ['bn', '📖 বাংলা'],
+    ['en', '🔤 ইংরেজি'],
+    ['math', '📐 গণিত'],
+    ['bm', '⭐ বুকমার্ক'],
+    ['wrong', '❌ ভুল উত্তর']
+  ];
+
+  window.setMqSubj = function (s) { mqState.subj = s; mqState.page = 0; renderMahaQbView(); };
+  window.setMqMode = function (m) {
+    mqState.mode = m;
+    const bq = document.getElementById('mq-mode-quiz');
+    const bs = document.getElementById('mq-mode-study');
+    if (bq && bs) {
+      bq.className = m === 'quiz' ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-amber-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-slate-100 text-slate-700 border border-slate-200';
+      bs.className = m === 'study' ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-emerald-600 text-white shadow-sm' : 'px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-slate-100 text-slate-700 border border-slate-200';
+    }
+    renderMahaQbView();
+  };
+  window.onMqSearch = function (val) {
+    clearTimeout(_mqSearchTimer);
+    _mqSearchTimer = setTimeout(() => { mqState.q = (val || '').trim().toLowerCase(); mqState.page = 0; renderMahaQbView(); }, 120);
+  };
+  window.mqSelectOpt = function (qid, optIdx) {
+    if (mqState.mode !== 'quiz') return;
+    mqState.ans[qid] = optIdx;
+    saveMqState();
+    renderMahaQbView();
+  };
+  window.mqToggleBm = function (qid) {
+    if (mqState.bm[qid]) delete mqState.bm[qid];
+    else mqState.bm[qid] = 1;
+    saveMqState();
+    renderMahaQbView();
+  };
+  window.mqPage = function (delta) {
+    mqState.page = Math.max(0, mqState.page + delta);
+    renderMahaQbView();
+    const el = document.getElementById('mahaqb-view');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.mqResetProgress = function () {
+    mqState.ans = {};
+    saveMqState();
+    renderMahaQbView();
+  };
+
+  window.renderMahaQbView = function () {
+    const box = document.getElementById('mq-list-container');
+    if (!box) return;
+    if (!window.__MAHA_QB_DATA) {
+      box.innerHTML = '<div class="mb-card bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm font-bold text-slate-500">⏳ ৬৬০+ মহা-প্রশ্নভাণ্ডার লোড হচ্ছে...</div>';
+      ensureDataChunk('master_book_maha_qb', '৬৬০+ মহা-প্রশ্নভাণ্ডার লোড হচ্ছে...').then(ok => {
+        if (ok && window.__MAHA_QB_DATA) renderMahaQbView();
+        else box.innerHTML = '<div class="mb-card bg-white rounded-2xl border border-rose-200 p-6 text-center text-sm font-bold text-rose-600">⚠️ মহা-প্রশ্নভাণ্ডার লোড করা যায়নি। ইন্টারনেট বা অফলাইন প্যাক যাচাই করুন।</div>';
+      });
+      return;
+    }
+
+    const allQs = window.__MAHA_QB_DATA.questions || [];
+    let attempted = 0, correct = 0, wrong = 0;
+    allQs.forEach(item => {
+      const ch = mqState.ans[item.id];
+      if (ch !== undefined) {
+        attempted++;
+        if (ch === item.a) correct++;
+        else wrong++;
+      }
+    });
+    const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+    const statsEl = document.getElementById('mq-stats-bar');
+    if (statsEl) {
+      statsEl.innerHTML = `
+        <div class="bg-white/15 rounded-xl p-2"><div class="text-[10px] text-amber-100 font-bold">মোট সমাধান</div><div class="text-sm font-black">${__bn(attempted)} / ${__bn(allQs.length)}</div></div>
+        <div class="bg-white/15 rounded-xl p-2"><div class="text-[10px] text-emerald-100 font-bold">সঠিক উত্তর</div><div class="text-sm font-black">${__bn(correct)}</div></div>
+        <div class="bg-white/15 rounded-xl p-2"><div class="text-[10px] text-rose-100 font-bold">ভুল উত্তর</div><div class="text-sm font-black">${__bn(wrong)}</div></div>
+        <div class="bg-white/15 rounded-xl p-2"><div class="text-[10px] text-sky-100 font-bold">সঠিকতার হার</div><div class="text-sm font-black">${__bn(acc)}%</div></div>
+      `;
+    }
+
+    const pillsEl = document.getElementById('mq-subj-pills');
+    if (pillsEl) {
+      pillsEl.innerHTML = MQ_SUBJS.map(([k, lbl]) => {
+        const cnt = k === 'all' ? allQs.length
+          : k === 'bm' ? Object.keys(mqState.bm).length
+          : k === 'wrong' ? wrong
+          : allQs.filter(x => x.s === k).length;
+        const active = mqState.subj === k;
+        return `<button onclick="setMqSubj('${k}')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition ${active ? 'bg-amber-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-amber-50 border border-slate-200'}">${lbl} (${__bn(cnt)})</button>`;
+      }).join('');
+    }
+
+    const q = mqState.q;
+    const filtered = allQs.filter(item => {
+      if (mqState.subj === 'bm' && !mqState.bm[item.id]) return false;
+      if (mqState.subj === 'wrong' && !(mqState.ans[item.id] !== undefined && mqState.ans[item.id] !== item.a)) return false;
+      if (!['all', 'bm', 'wrong'].includes(mqState.subj) && item.s !== mqState.subj) return false;
+      if (!q) return true;
+      return (item.q + ' ' + item.ch + ' ' + item.e + ' ' + item.o.join(' ')).toLowerCase().includes(q);
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / MQ_PER_PAGE));
+    if (mqState.page >= totalPages) mqState.page = totalPages - 1;
+    const start = mqState.page * MQ_PER_PAGE;
+    const slice = filtered.slice(start, start + MQ_PER_PAGE);
+
+    if (!slice.length) {
+      box.innerHTML = '<div class="mb-card bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm font-bold text-slate-500">এই ফিল্টারে কোনো প্রশ্ন নেই।</div>';
+      const pgEl = document.getElementById('mq-pagination');
+      if (pgEl) pgEl.innerHTML = '';
+      return;
+    }
+
+    const labels = ['A', 'B', 'C', 'D'];
+    box.innerHTML = slice.map((item, idx) => {
+      const chosen = mqState.ans[item.id];
+      const reveal = mqState.mode === 'study' || chosen !== undefined;
+      const isBm = !!mqState.bm[item.id];
+      const optsHtml = item.o.map((optText, oi) => {
+        let cls = 'mb-opt w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-start gap-2 cursor-pointer border-slate-200 bg-white hover:border-indigo-400';
+        let badgeCls = 'w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-black flex items-center justify-center shrink-0';
+        if (reveal) {
+          if (oi === item.a) {
+            cls = 'mb-opt-ok w-full text-left px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-start gap-2 border-emerald-500 bg-emerald-50 text-emerald-950';
+            badgeCls = 'w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs font-black flex items-center justify-center shrink-0';
+          } else if (chosen === oi && oi !== item.a) {
+            cls = 'mb-opt-bad w-full text-left px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-start gap-2 border-rose-500 bg-rose-50 text-rose-950';
+            badgeCls = 'w-6 h-6 rounded-lg bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0';
+          }
+        }
+        return `<button onclick="mqSelectOpt(${item.id}, ${oi})" class="${cls}"><span class="${badgeCls}">${labels[oi]}</span><span class="leading-snug">${__esc(optText)}</span></button>`;
+      }).join('');
+
+      return `
+      <div class="mb-card bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-black">#${__bn(start + idx + 1)}</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${__esc(item.sl)}</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">${__esc(item.ch)}</span>
+          </div>
+          <button onclick="mqToggleBm(${item.id})" title="বুকমার্ক" class="w-7 h-7 rounded-lg border text-xs flex items-center justify-center cursor-pointer shrink-0 ${isBm ? 'bg-amber-100 border-amber-300 text-amber-600' : 'bg-slate-50 border-slate-200 text-slate-400'}">${isBm ? '⭐' : '☆'}</button>
+        </div>
+        <div class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${__esc(item.q)}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+        ${reveal ? `<div class="mb-exp bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-xs text-sky-950 leading-relaxed"><span class="font-black">💡 ব্যাখ্যা (সঠিক উত্তর ${labels[item.a]}):</span> ${__esc(item.e)}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    const pgEl = document.getElementById('mq-pagination');
+    if (pgEl) {
+      pgEl.innerHTML = `
+        <button onclick="mqPage(-1)" ${mqState.page <= 0 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${mqState.page <= 0 ? 'opacity-40 cursor-not-allowed bg-slate-100 text-slate-400 border-slate-200' : 'bg-white hover:bg-amber-50 text-slate-800 border-slate-300 shadow-sm'}">⬅️ আগের পাতা</button>
+        <span class="text-xs font-extrabold text-slate-600">পাতা ${__bn(mqState.page + 1)} / ${__bn(totalPages)} (${__bn(filtered.length)}টি প্রশ্ন)</span>
+        <button onclick="mqPage(1)" ${mqState.page >= totalPages - 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-xs font-extrabold border cursor-pointer ${mqState.page >= totalPages - 1 ? 'opacity-40 cursor-not-allowed bg-slate-100 text-slate-400 border-slate-200' : 'bg-white hover:bg-amber-50 text-slate-800 border-slate-300 shadow-sm'}">পরের পাতা ➡️</button>
+      `;
+    }
+  };
+})();
