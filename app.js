@@ -31,7 +31,7 @@ const QUESTIONS = JSON.parse("[{\"id\":1,\"u\":1,\"ch\":1,\"q\":\"শিশু�
     });
 var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg.json
     // ==================== v20 LAZY DATA CHUNK LOADER & REGISTRARS ====================
-    const __PR_DATA_VER = 'v23';
+    const __PR_DATA_VER = 'v25';
     const __prChunkLoaded = Object.create(null);
     const __prChunkPromises = Object.create(null);
     const __PR_CHUNK_FILES = {
@@ -205,18 +205,19 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
         const cache = await caches.open('pr-tet-studio-' + __PR_DATA_VER);
         let cachedCnt = 0;
         for (const f of files) {
-          const hit = await cache.match('./' + f + '?v=' + __PR_DATA_VER) || await caches.match('./' + f + '?v=' + __PR_DATA_VER);
+          const fullU = new URL('./' + f + '?v=' + __PR_DATA_VER, location.href).href;
+          const hit = await cache.match(fullU) || await caches.match(fullU);
           if (hit) cachedCnt++;
         }
         if (cachedCnt >= files.length) {
           lbl.textContent = '✅ সব সেট অফলাইনে সেভ আছে';
-          badge.textContent = `${cachedCnt}/${files.length}`;
+          badge.textContent = `${cachedCnt}/${files.length} প্যাক`;
         } else if (cachedCnt > 0) {
           lbl.textContent = '📥 সব সেট অফলাইনে সেভ করুন';
-          badge.textContent = `${cachedCnt}/${files.length}`;
+          badge.textContent = `${cachedCnt}/${files.length} প্যাক`;
         } else {
           lbl.textContent = '📥 সব সেট অফলাইনে সেভ করুন';
-          badge.textContent = `০/${files.length}`;
+          badge.textContent = `০/${files.length} প্যাক`;
         }
       } catch (e) {}
     }
@@ -258,7 +259,7 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
           done++;
           const pct = Math.round((done / files.length) * 100);
           if (progBar) progBar.style.width = pct + '%';
-          if (badge) badge.textContent = `${okCnt}/${files.length}`;
+          if (badge) badge.textContent = `${okCnt}/${files.length} প্যাক`;
         }
         if (okCnt === files.length) {
           if (lbl) lbl.textContent = '✅ সব সেট অফলাইনে সেভ আছে';
@@ -1759,7 +1760,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
         return;
       }
       const n = Number(val);
-      if (n >= 1 && n <= 30 && typeof selectPtet15Set === 'function') {
+      if (n >= 1 && n <= 35 && typeof selectPtet15Set === 'function') {
         selectPtet15Set(n);
       }
     }
@@ -1919,13 +1920,92 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       }
     }
 
+    function fastUpdatePtetChoice() {
+      if (!state.ptet || !state.ptet.active || state.ptet.submitted) { renderPtetView(); return; }
+      const qIds = state.ptet.qIds || [];
+      const total = qIds.length || 150;
+      const idx = state.ptet.idx || 0;
+      const uid = qIds[idx];
+      const optsEl = document.getElementById('ptet-options');
+      const pal = document.getElementById('ptet-palette');
+      if (!uid || !optsEl || optsEl.children.length !== 4 || !pal || pal.children.length !== total) {
+        renderPtetView();
+        return;
+      }
+
+      // 1. Update only the 4 option buttons in place (zero DOM rebuild)
+      const chosen = state.ptet.answers[uid];
+      const baseOpt = 'w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition flex items-start gap-2.5 cursor-pointer ';
+      const selOpt = baseOpt + 'border-emerald-600 bg-emerald-50 text-emerald-950 font-bold shadow-sm';
+      const unselOpt = baseOpt + 'border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/40 text-slate-800';
+      for (let oi = 0; oi < 4; oi++) {
+        const btn = optsEl.children[oi];
+        const isSel = chosen === oi;
+        btn.className = isSel ? selOpt : unselOpt;
+        const badge = btn.firstElementChild;
+        if (badge) {
+          badge.className = `w-6 h-6 rounded-lg ${isSel ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'} text-xs font-extrabold flex items-center justify-center shrink-0`;
+        }
+      }
+
+      // 2. Update only the 1 active palette cell in place
+      const isAnsCur = chosen !== undefined;
+      const isRevCur = !!(state.ptet.review && state.ptet.review[uid]);
+      const isVisCur = !!(state.ptet.visited && state.ptet.visited[uid]);
+      let bCls = 'relative h-7 rounded-lg text-[10px] font-mono font-extrabold cursor-pointer border transition ';
+      let dot = '';
+      if (isRevCur) {
+        bCls += 'bg-violet-600 text-white border-violet-700 ';
+        if (isAnsCur) dot = '<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-white"></span>';
+      } else if (isAnsCur) {
+        bCls += 'bg-emerald-500 text-white border-emerald-600 ';
+      } else if (isVisCur) {
+        bCls += 'bg-rose-500 text-white border-rose-600 ';
+      } else {
+        bCls += 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 ';
+      }
+      bCls += 'ring-2 ring-slate-900 scale-105 ';
+      const pBtn = pal.children[idx];
+      if (pBtn) {
+        pBtn.className = bCls;
+        pBtn.innerHTML = `${idx + 1}${dot}`;
+      }
+
+      // 3. Update progress bar & palette legend counters in pure O(150) JS
+      const ansObj = state.ptet.answers || {};
+      const revObj = state.ptet.review || {};
+      const visObj = state.ptet.visited || {};
+      let cAns = 0, cRev = 0, cSkip = 0, cUnseen = 0, ansCount = 0;
+      for (let i = 0; i < total; i++) {
+        const id = qIds[i];
+        const a = ansObj[id] !== undefined;
+        if (a) ansCount++;
+        if (revObj[id]) cRev++;
+        else if (a) cAns++;
+        else if (visObj[id]) cSkip++;
+        else cUnseen++;
+      }
+      const ansEl = document.getElementById('ptet-answered-count');
+      if (ansEl) ansEl.textContent = `${ansCount}/${total}`;
+      const progBar = document.getElementById('ptet-progress-bar');
+      if (progBar) progBar.style.width = `${Math.round((ansCount / total) * 100)}%`;
+      const pCa = document.getElementById('ptet-cnt-ans'); if (pCa) pCa.textContent = String(cAns);
+      const pCr = document.getElementById('ptet-cnt-rev'); if (pCr) pCr.textContent = String(cRev);
+      const pCs = document.getElementById('ptet-cnt-skip'); if (pCs) pCs.textContent = String(cSkip);
+      const pCu = document.getElementById('ptet-cnt-unseen'); if (pCu) pCu.textContent = String(cUnseen);
+      const revBtn = document.getElementById('ptet-review-btn');
+      if (revBtn) {
+        revBtn.textContent = isRevCur ? '★ রিভিউ সরান' : '☆ রিভিউ মার্ক';
+      }
+    }
+
     function selectPtetOption(optIdx) {
       if (!state.ptet.active || state.ptet.submitted) return;
       const uid = state.ptet.qIds[state.ptet.idx];
       if (!uid) return;
       state.ptet.answers[uid] = optIdx;
       saveState();
-      renderPtetView();
+      fastUpdatePtetChoice();
     }
 
     function clearPtetAnswer() {
@@ -1934,7 +2014,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       if (!uid) return;
       delete state.ptet.answers[uid];
       saveState();
-      renderPtetView();
+      fastUpdatePtetChoice();
     }
 
     function togglePtetReview() {
@@ -1945,7 +2025,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       if (state.ptet.review[uid]) delete state.ptet.review[uid];
       else state.ptet.review[uid] = true;
       saveState();
-      renderPtetView();
+      fastUpdatePtetChoice();
     }
 
     function prevPtetQuestion() {
@@ -2017,15 +2097,13 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       if (setBadge) {
         const sn = state.ptet.practiceSetNum;
         if (!sn) setBadge.textContent = `ডাইনামিক সেট #${state.ptetCount || 1} (প্যাসেজ সহ)`;
-        else if (sn <= 15) setBadge.textContent = `WB PTET সেট #${sn} / ৩০`;
+        else if (sn <= 15) setBadge.textContent = `WB PTET সেট #${sn} / ৩৫`;
         else if (sn <= 22) {
-          const cp = (typeof CTET_7_PAPERS_DATA !== 'undefined' && Array.isArray(CTET_7_PAPERS_DATA.papers)) ? CTET_7_PAPERS_DATA.papers[sn - 16] : null;
+          const cp = (typeof CTET_7_PAPERS_DATA !== 'undefined' && CTET_7_PAPERS_DATA && Array.isArray(CTET_7_PAPERS_DATA.papers)) ? CTET_7_PAPERS_DATA.papers[sn - 16] : null;
           const dt = cp && cp.metadata && cp.metadata.exam_date ? ` (${cp.metadata.exam_date})` : '';
-          setBadge.textContent = `CTET সেট #${sn} / ৩০${dt}`;
-        } else if (sn <= 25) {
-          setBadge.textContent = `⭐ স্পেশাল সাজেশন সেট #${sn} / ৩০`;
+          setBadge.textContent = `CTET সেট #${sn} / ৩৫${dt}`;
         } else {
-          setBadge.textContent = `🔥 মক টেস্ট সেট #${sn} / ৩০`;
+          setBadge.textContent = `🔥 মক টেস্ট সেট #${sn} / ৩৫`;
         }
       }
       if (state.mode === 'home') {

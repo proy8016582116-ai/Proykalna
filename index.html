@@ -19,10 +19,10 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=23" as="script" />
+<link rel="preload" href="./app.js?v=25" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./tailwind.min.css?v=23" />
+  <link rel="stylesheet" href="./tailwind.min.css?v=25" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
@@ -298,6 +298,12 @@ transition: transform 0.25s ease, opacity 0.2s ease;
 .dark .pr-extra-html .ar-box{background:rgba(30,41,59,.8);border-color:#475569}
 .dark .pr-extra-html .match-table th,.dark .pr-extra-html .match-table td{border-color:#475569}
 .dark .pr-extra-html .match-table th{background:rgba(99,102,241,.22)}
+
+/* v25: 60fps Mobile Touch & Scroll Smoothness */
+button,a,select,input[type="button"],input[type="submit"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ptet-palette,#dash-prim-15sets-grid,#dash-upper-10sets-grid{content-visibility:auto;contain-intrinsic-size:auto 260px;contain:layout style}
+#ptet-options,#mock-options{contain:layout style}
+#ptet-passage-box,#mock-passage-box{contain:layout style;-webkit-overflow-scrolling:touch}
 </style>
 <style id="pr-ultra-pro-ui">
 /* Ultra-Pro Clean Minimal Card Polish & Smooth Micro-Animations */
@@ -517,7 +523,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <button id="tab-offline-pack" type="button" onclick="downloadOfflinePack()" class="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white text-xs font-extrabold cursor-pointer flex flex-col gap-1 shadow-sm transition">
 <div class="w-full flex items-center justify-between gap-2">
 <span id="offline-pack-label" class="truncate">📥 সব সেট অফলাইনে সেভ করুন</span>
-<span id="offline-pack-badge" class="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-black leading-none shrink-0">০/৮</span>
+<span id="offline-pack-badge" class="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-black leading-none shrink-0">০/৮ প্যাক</span>
 </div>
 <div id="offline-pack-prog-wrap" class="hidden w-full space-y-1 pt-0.5">
 <div class="w-full h-1.5 rounded-full bg-black/25 overflow-hidden"><div id="offline-pack-prog-bar" class="h-full bg-amber-300 transition-all duration-200" style="width:0%"></div></div>
@@ -2348,7 +2354,7 @@ CTET/মডেল PYQ (২৫টি)
   <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৫,২৫০+ প্রশ্ন)...</span>
 </div>
 <style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
-  <script src="./app.js?v=23" onerror="window.__prAppLoadErr=true;"></script>
+  <script src="./app.js?v=25" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
   var lb = document.getElementById('pr-loading-banner');
@@ -3058,7 +3064,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 (function () {
-  const APP_BUILD = 'v23';
+  const APP_BUILD = 'v25';
   const BUILD_KEY = 'pr_tet_app_build';
 
   // Clean ?_v= cache-bust param from address bar immediately
@@ -3199,8 +3205,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         const sw = reg.active || navigator.serviceWorker.controller;
         if (!sw) return;
         const urls = [
-          './app.js?v=23',
-          './tailwind.min.css?v=23'
+          './app.js?v=25',
+          './tailwind.min.css?v=25'
         ];
         try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls }); } catch (e) {}
       }).catch(() => {});
