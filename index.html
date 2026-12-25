@@ -18,7 +18,7 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=19" as="script" />
+<link rel="preload" href="./app.js?v=20" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
@@ -26,7 +26,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <script>
     // Keep the app scripts error-free when the Tailwind CDN is temporarily unreachable.
     window.tailwind = window.tailwind || { config: {} };
@@ -2339,7 +2339,7 @@ CTET/মডেল PYQ (২৫টি)
   <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৫,২৫০+ প্রশ্ন)...</span>
 </div>
 <style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
-  <script src="./app.js?v=19" onerror="window.__prAppLoadErr=true;"></script>
+  <script src="./app.js?v=20" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
   var lb = document.getElementById('pr-loading-banner');
@@ -3049,7 +3049,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 (function () {
-  const APP_BUILD = 'v19';
+  const APP_BUILD = 'v20';
   const RELOAD_KEY = 'pr_tet_auto_reloaded_' + APP_BUILD;
   const BUILD_KEY = 'pr_tet_app_build';
 
@@ -3105,7 +3105,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       }
     });
 
-    navigator.serviceWorker.register('./sw.js?v=19', { scope: './', updateViaCache: 'none' }).then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=20', { scope: './', updateViaCache: 'none' }).then((reg) => {
       const promptSkipWaiting = (worker) => {
         if (worker) {
           try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
@@ -3140,11 +3140,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         const sw = reg.active || navigator.serviceWorker.controller;
         if (!sw) return;
         const urls = [
-          './app.js?v=19',
+          './app.js?v=20',
           'https://cdn.tailwindcss.com/3.4.17',
           'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap'
         ];
         try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls }); } catch (e) {}
+        setTimeout(() => {
+          const dataUrls = [
+            './data/ptet_1_15.json?v=20',
+            './data/ctet_16_22.json?v=20',
+            './data/ptet_23_25.json?v=20',
+            './data/ptet_26_30.json?v=20',
+            './data/ptet_31_35.json?v=20',
+            './data/upper_1_10_psg.json?v=20',
+            './data/upper_11_20.json?v=20',
+            './data/upper_21_30.json?v=20'
+          ];
+          try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls: dataUrls }); } catch (e) {}
+        }, 2500);
       }).catch(() => {});
     };
     if (document.readyState === 'complete') warmOffline();

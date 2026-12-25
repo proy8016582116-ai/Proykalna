@@ -1,4 +1,4 @@
-const APP_VERSION = 'v19';
+const APP_VERSION = 'v20';
 const CACHE_NAME = 'pr-tet-studio-' + APP_VERSION;
 const RUNTIME_CACHE = 'pr-tet-runtime-' + APP_VERSION;
 const MAX_RUNTIME_ITEMS = 80;
@@ -40,7 +40,7 @@ async function warmOfflineAssets(urls) {
     try {
       const u = new URL(rawUrl, self.location.href);
       if (u.protocol !== 'http:' && u.protocol !== 'https:') continue;
-      const isAppJs = u.origin === self.location.origin && u.pathname.endsWith('app.js');
+      const isAppJs = u.origin === self.location.origin && (u.pathname.endsWith('app.js') || (u.pathname.includes('/data/') && u.pathname.endsWith('.json')));
       const targetCache = isAppJs ? CACHE_NAME : RUNTIME_CACHE;
       const cache = await caches.open(targetCache);
       const existing = await cache.match(u.href);
@@ -146,7 +146,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 3. Versioned app.js: Cache-First for exact URL (?v=14), native fetch with NO artificial abort timeout
-  if (isSameOrigin && url.pathname.endsWith('app.js')) {
+  if (isSameOrigin && (url.pathname.endsWith('app.js') || (url.pathname.includes('/data/') && url.pathname.endsWith('.json')))) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
@@ -194,7 +194,7 @@ self.addEventListener('fetch', (event) => {
     (isSameOrigin && (url.pathname.endsWith('/') || url.pathname.endsWith('.html')))
   ) {
     event.respondWith(
-      fetchWithTimeout(event.request, 4500, { cache: 'no-store' })
+      fetchWithTimeout(event.request, 1800, { cache: 'no-store' })
         .then((res) => {
           if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
           return res;
