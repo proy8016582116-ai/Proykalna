@@ -31,7 +31,7 @@ const QUESTIONS = JSON.parse("[{\"id\":1,\"u\":1,\"ch\":1,\"q\":\"শিশু�
     });
 var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg.json
     // ==================== v20 LAZY DATA CHUNK LOADER & REGISTRARS ====================
-    const __PR_DATA_VER = 'v21';
+    const __PR_DATA_VER = 'v23';
     const __prChunkLoaded = Object.create(null);
     const __prChunkPromises = Object.create(null);
     const __PR_CHUNK_FILES = {
@@ -161,11 +161,11 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
       __prChunkPromises[key] = fetch(primaryUrl)
         .then(r => r.ok ? r.json() : fetch(fallbackUrl).then(r2 => { if (!r2.ok) throw new Error('HTTP ' + r.status); return r2.json(); }))
         .then(data => {
-          if (key === 'ptet_1_15') { PTET_15_SETS_DATA = data; _ptetMap = null; }
-          else if (key === 'ctet_16_22') { CTET_7_PAPERS_DATA = data; _ptetMap = null; }
-          else if (key === 'ptet_23_25') { PTET_SUPER_3_SETS_DATA = data; _ptetMap = null; }
-          else if (key === 'ptet_26_30') { PTET_EXTRA_5_SETS_DATA = data; _ptetMap = null; }
-          else if (key === 'ptet_31_35') { PTET_EXTRA_5_SETS_V19_DATA = data; _ptetMap = null; }
+          if (key === 'ptet_1_15') { PTET_15_SETS_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
+          else if (key === 'ctet_16_22') { CTET_7_PAPERS_DATA = data; if (_ptetMap && typeof __indexCtetIntoMap === 'function') __indexCtetIntoMap(data.papers); }
+          else if (key === 'ptet_23_25') { PTET_SUPER_3_SETS_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
+          else if (key === 'ptet_26_30') { PTET_EXTRA_5_SETS_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
+          else if (key === 'ptet_31_35') { PTET_EXTRA_5_SETS_V19_DATA = data; if (_ptetMap && typeof __indexPtetSetsIntoMap === 'function') __indexPtetSetsIntoMap(data.sets); }
           else if (key === 'upper_1_10_psg') { __registerUpper10Passages(data); }
           else if (key === 'upper_11_20') { __registerUpperExtra10(data); }
           else if (key === 'upper_21_30') { __registerUpperNew10(data); }
@@ -181,6 +181,94 @@ var UPPER10_PASSAGES_DATA = []; // Lazy-loaded in v20 from ./data/upper_1_10_psg
           return false;
         });
       return __prChunkPromises[key];
+    }
+
+
+    // ==================== v23 SECURITY SANITIZER & OFFLINE DOWNLOAD MANAGER ====================
+    function sanitizeRichHtml(rawHtml) {
+      if (!rawHtml) return '';
+      let s = String(rawHtml);
+      // Strip dangerous tags and inline event handlers
+      s = s.replace(/<\s*(script|iframe|object|embed|form|link|meta|base)[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, '');
+      s = s.replace(/<\s*(script|iframe|object|embed|form|link|meta|base)[^>]*\/?>/gi, '');
+      s = s.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+      s = s.replace(/(href|src|xlink:href)\s*=\s*(?:"\s*(?:javascript|vbscript|data:text\/html)[^"]*"|'\s*(?:javascript|vbscript|data:text\/html)[^']*')/gi, '$1="#"');
+      return s;
+    }
+
+    async function refreshOfflinePackStatus() {
+      const badge = document.getElementById('offline-pack-badge');
+      const lbl = document.getElementById('offline-pack-label');
+      if (!badge || !lbl || !window.caches) return;
+      try {
+        const files = Object.values(__PR_CHUNK_FILES);
+        const cache = await caches.open('pr-tet-studio-' + __PR_DATA_VER);
+        let cachedCnt = 0;
+        for (const f of files) {
+          const hit = await cache.match('./' + f + '?v=' + __PR_DATA_VER) || await caches.match('./' + f + '?v=' + __PR_DATA_VER);
+          if (hit) cachedCnt++;
+        }
+        if (cachedCnt >= files.length) {
+          lbl.textContent = '✅ সব সেট অফলাইনে সেভ আছে';
+          badge.textContent = `${cachedCnt}/${files.length}`;
+        } else if (cachedCnt > 0) {
+          lbl.textContent = '📥 সব সেট অফলাইনে সেভ করুন';
+          badge.textContent = `${cachedCnt}/${files.length}`;
+        } else {
+          lbl.textContent = '📥 সব সেট অফলাইনে সেভ করুন';
+          badge.textContent = `০/${files.length}`;
+        }
+      } catch (e) {}
+    }
+
+    let __offlineDownloading = false;
+    async function downloadOfflinePack() {
+      if (__offlineDownloading) return;
+      if (!navigator.onLine) {
+        __showChunkErrorToast('অফলাইনে প্যাক ডাউনলোড করতে ইন্টারনেট চালু করুন');
+        return;
+      }
+      const files = Object.values(__PR_CHUNK_FILES);
+      const progWrap = document.getElementById('offline-pack-prog-wrap');
+      const progBar = document.getElementById('offline-pack-prog-bar');
+      const progTxt = document.getElementById('offline-pack-prog-txt');
+      const badge = document.getElementById('offline-pack-badge');
+      const lbl = document.getElementById('offline-pack-label');
+
+      __offlineDownloading = true;
+      if (progWrap) progWrap.classList.remove('hidden');
+      let done = 0, okCnt = 0;
+      try {
+        const cache = window.caches ? await caches.open('pr-tet-studio-' + __PR_DATA_VER) : null;
+        for (const f of files) {
+          const url = './' + f + '?v=' + __PR_DATA_VER;
+          if (progTxt) progTxt.textContent = `ডাউনলোড হচ্ছে: ${done + 1}/${files.length}...`;
+          try {
+            const existing = cache ? await cache.match(url) : null;
+            if (existing) {
+              okCnt++;
+            } else {
+              const res = await fetch(url, { cache: 'no-cache' });
+              if (res && res.ok) {
+                if (cache) await cache.put(url, res.clone());
+                okCnt++;
+              }
+            }
+          } catch (e) {}
+          done++;
+          const pct = Math.round((done / files.length) * 100);
+          if (progBar) progBar.style.width = pct + '%';
+          if (badge) badge.textContent = `${okCnt}/${files.length}`;
+        }
+        if (okCnt === files.length) {
+          if (lbl) lbl.textContent = '✅ সব সেট অফলাইনে সেভ আছে';
+          if (progTxt) progTxt.textContent = '🎉 সব ৩৫ প্রাইমারি + ৩০ আপার প্রাইমারি সেট অফলাইনে প্রস্তুত!';
+        } else {
+          if (progTxt) progTxt.textContent = `⚠️ ${okCnt}/${files.length}টি প্যাক সেভ হয়েছে — আবার চেষ্টা করুন।`;
+        }
+      } finally {
+        __offlineDownloading = false;
+      }
     }
 
     function getPtetChunkKeyForSet(setNum) {
@@ -1434,6 +1522,78 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       return _ptetEvsPool;
     }
 
+    function __indexPtetSetsIntoMap(setsArr) {
+      if (!_ptetMap || !Array.isArray(setsArr)) return;
+      const secSubjMap = {
+        'Child Development & Pedagogy': { subj: 'CDP', subjKey: 'cdp', grad: 'from-violet-500 to-purple-600' },
+        'Bengali': { subj: 'বাংলা', subjKey: 'ben', grad: 'from-rose-500 to-pink-600' },
+        'English': { subj: 'ইংরেজি', subjKey: 'eng', grad: 'from-sky-500 to-blue-600' },
+        'Mathematics': { subj: 'গণিত', subjKey: 'math', grad: 'from-amber-500 to-orange-500' },
+        'Environment Studies': { subj: 'পরিবেশ', subjKey: 'evs', grad: 'from-emerald-500 to-teal-600' }
+      };
+      setsArr.forEach((setObj) => {
+        const sNum = setObj.set_number;
+        (setObj.sections || []).forEach(sec => {
+          const info = secSubjMap[sec.name] || { subj: sec.name, subjKey: 'cdp', grad: 'from-emerald-500 to-teal-600' };
+          const solMap = new Map();
+          (sec.solutions || []).forEach(sol => solMap.set(Number(sol.q_no), sol.solution || ''));
+          const passages = sec.passages || [];
+          (sec.questions || []).forEach(q => {
+            const qNo = Number(q.q_no);
+            const uid = `ptet15_s${sNum}_q${qNo}`;
+            if (_ptetMap.has(uid)) return;
+            const opts = ['A', 'B', 'C', 'D'].map(k => (q.options && q.options[k]) ? q.options[k] : '');
+            const ansIdx = ['A', 'B', 'C', 'D'].indexOf(String(q.answer || 'A').toUpperCase());
+            const psg = passages.find(p => Array.isArray(p.q_range) && qNo >= p.q_range[0] && qNo <= p.q_range[1]) || null;
+            const solTxt = solMap.get(qNo);
+            const isPed = (info.subjKey === 'ben' && qNo >= 46) || (info.subjKey === 'eng' && qNo >= 76) || (info.subjKey === 'math' && qNo >= 106) || (info.subjKey === 'evs' && qNo >= 136);
+            const _optsHtml = q.options_html ? ['A', 'B', 'C', 'D'].map(k => (q.options_html && q.options_html[k]) ? q.options_html[k] : '') : null;
+            _ptetMap.set(uid, {
+              uid, src: 'ptet15', setNum: sNum, qNo, isPed,
+              subj: info.subj, subjKey: info.subjKey, grad: info.grad,
+              q: q.question, qHtml: q.q_html || '', o: opts, oHtml: _optsHtml,
+              a: ansIdx >= 0 ? ansIdx : 0,
+              e: solTxt || `সঠিক উত্তর: ${q.answer}) ${opts[ansIdx >= 0 ? ansIdx : 0] || ''}`,
+              passage: psg
+            });
+          });
+        });
+      });
+    }
+
+    function __indexCtetIntoMap(papersArr) {
+      if (!_ptetMap || !Array.isArray(papersArr)) return;
+      const getCtetSecInfo = (secName) => {
+        const s = String(secName || '');
+        if (s.startsWith('Child Development')) return { subj: 'CDP', subjKey: 'cdp', grad: 'from-violet-500 to-purple-600' };
+        if (s.startsWith('Language I - Bengali')) return { subj: 'বাংলা', subjKey: 'ben', grad: 'from-rose-500 to-pink-600' };
+        if (s.startsWith('Language II - English')) return { subj: 'ইংরেজি', subjKey: 'eng', grad: 'from-sky-500 to-blue-600' };
+        if (s.startsWith('Mathematics')) return { subj: 'গণিত', subjKey: 'math', grad: 'from-amber-500 to-orange-500' };
+        return { subj: 'পরিবেশ', subjKey: 'evs', grad: 'from-emerald-500 to-teal-600' };
+      };
+      papersArr.forEach((paper, pIdx) => {
+        const sNum = 16 + pIdx;
+        (paper.questions || []).forEach(q => {
+          const qNo = Number(q.question_number);
+          const uid = `ctet7_s${sNum}_q${qNo}`;
+          if (_ptetMap.has(uid)) return;
+          const info = getCtetSecInfo(q.section);
+          const opts = Array.isArray(q.options) ? [0, 1, 2, 3].map(i => q.options[i] || '') : ['1', '2', '3', '4'].map(k => (q.options && q.options[k]) ? q.options[k] : '');
+          const ansIdx = ['1', '2', '3', '4'].indexOf(String(q.answer || '1'));
+          const psgTitle = info.subjKey === 'eng' ? 'English Reading Passage / Poem' : 'অনুচ্ছেদ / গদ্যাংশ-পদ্যাংশ পাঠ';
+          const psg = (q.passage && String(q.passage).trim()) ? { title: psgTitle, text: String(q.passage).trim() } : null;
+          const isPed = (info.subjKey === 'ben' && qNo >= 46) || (info.subjKey === 'eng' && qNo >= 76) || (info.subjKey === 'math' && qNo >= 106) || (info.subjKey === 'evs' && qNo >= 136);
+          _ptetMap.set(uid, {
+            uid, src: 'ctet7', setNum: sNum, qNo, isPed,
+            subj: info.subj, subjKey: info.subjKey, grad: info.grad,
+            q: q.question, o: opts, a: ansIdx >= 0 ? ansIdx : 0,
+            e: q.explanation || `সঠিক উত্তর: ${['A', 'B', 'C', 'D'][ansIdx >= 0 ? ansIdx : 0]}) ${opts[ansIdx >= 0 ? ansIdx : 0] || ''}`,
+            passage: psg
+          });
+        });
+      });
+    }
+
     function getPtetMap() {
       if (!_ptetMap) {
         _ptetMap = new Map();
@@ -1963,7 +2123,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
       subjEl.className = `px-2.5 py-0.5 rounded-lg text-white text-xs font-extrabold bg-gradient-to-r ${item.grad || 'from-emerald-500 to-teal-600'}`;
 
       const _ptetQTextEl = document.getElementById('ptet-q-text');
-      if (item.qHtml) _ptetQTextEl.innerHTML = item.qHtml;
+      if (item.qHtml) _ptetQTextEl.innerHTML = sanitizeRichHtml(item.qHtml);
       else _ptetQTextEl.textContent = item.q;
       const chosen = state.ptet.answers[uid];
       const optsEl = document.getElementById('ptet-options');
@@ -1980,7 +2140,7 @@ const PMATH_QUESTIONS = JSON.parse("[{\"id\":1,\"cat\":\"সংখ্যা প�
         }
         return `<button onclick="selectPtetOption(${oi})" class="${cls}">
           <span class="w-6 h-6 rounded-lg ${chosen === oi ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'} text-xs font-extrabold flex items-center justify-center shrink-0">${LETTERS[oi]}</span>
-          <span class="flex-1">${(item.oHtml && item.oHtml[oi]) ? item.oHtml[oi] : escapeHtml(optText)}</span>
+          <span class="flex-1">${(item.oHtml && item.oHtml[oi]) ? sanitizeRichHtml(item.oHtml[oi]) : escapeHtml(optText)}</span>
         </button>`;
       }).join('');
 
@@ -4492,6 +4652,16 @@ const EVS_QUESTIONS = JSON.parse("[{\"u\":6,\"q\":\"[WB Primary TET] ব্ল�
         if (statusBox) statusBox.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">⚠️ অনুগ্রহ করে প্রথমে একটি বৈধ JSON Feed URL (যেমন GitHub Gist Raw URL) লিখুন।</div>';
         return;
       }
+      try {
+        const parsedSyncUrl = new URL(url);
+        if (parsedSyncUrl.protocol !== 'https:') {
+          if (statusBox) statusBox.innerHTML = '<div class="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-bold">🔒 নিরাপত্তার জন্য শুধুমাত্র <strong>https://</strong> JSON Feed URL অনুমোদিত।</div>';
+          return;
+        }
+      } catch (e) {
+        if (statusBox) statusBox.innerHTML = '<div class="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-bold">⚠️ সঠিক URL ফরম্যাট নয় (https:// দিয়ে শুরু করুন)।</div>';
+        return;
+      }
       state.syncUrl = url;
       saveState();
       if (statusBox) statusBox.innerHTML = '<div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold">⏳ ইন্টারনেট থেকে নতুন প্রশ্ন ফেচ করা হচ্ছে...</div>';
@@ -4518,7 +4688,8 @@ const EVS_QUESTIONS = JSON.parse("[{\"u\":6,\"q\":\"[WB Primary TET] ব্ল�
     }
 
     function addCustomMcq() {
-      const q = document.getElementById('cq-q').value.trim();
+      const _cleanTxt = (v) => String(v || '').replace(/<[^>]*>/g, '').trim().slice(0, 1200);
+      const q = _cleanTxt(document.getElementById('cq-q').value);
       const oA = document.getElementById('cq-a').value.trim();
       const oB = document.getElementById('cq-b').value.trim();
       const oC = document.getElementById('cq-c').value.trim();
@@ -6078,7 +6249,7 @@ const HANDWRITTEN_NOTES = [{"u":1,"title":"পৃষ্ঠা ১: পিঁয়�
         if (lblSyl) lblSyl.textContent = 'সিলেবাস সম্পন্ন';
         if (lblPool) lblPool.textContent = 'প্রাইমারি ব্যাংক';
 
-        const primPoolItems = ALL_MOCK_POOL.filter(x => x.src === 'pcdp' || x.src === 'pmath' || x.src === 'evs' || x.u <= 3);
+        const primPoolItems = ALL_MOCK_POOL.filter(x => x.src === 'pcdp' || x.src === 'pmath' || x.src === 'evs' || (x.u >= 1 && x.u <= 3 && !String(x.src || '').startsWith('upper')));
         const p15Cnt = (PTET_15_SETS_DATA && PTET_15_SETS_DATA.total_questions) ? PTET_15_SETS_DATA.total_questions : 2250;
         const c7Cnt = (CTET_7_PAPERS_DATA && CTET_7_PAPERS_DATA.total_questions) ? CTET_7_PAPERS_DATA.total_questions : 1050;
         const s3Cnt = (PTET_SUPER_3_SETS_DATA && PTET_SUPER_3_SETS_DATA.total_questions) ? PTET_SUPER_3_SETS_DATA.total_questions : 450;

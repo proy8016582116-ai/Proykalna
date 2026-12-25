@@ -2,6 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; object-src 'none'; base-uri 'self';" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -18,12 +19,10 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=21" as="script" />
+<link rel="preload" href="./app.js?v=23" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-<link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
-<link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./tailwind.min.css?v=23" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
@@ -515,6 +514,16 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <span class="truncate">🧠 মাইন্ড-ম্যাপ ও গণিত ল্যাব</span>
 <span class="px-1.5 py-0.5 rounded-full bg-indigo-400 text-slate-950 text-[9px] font-black leading-none shrink-0">PRO</span>
 </button>
+<button id="tab-offline-pack" type="button" onclick="downloadOfflinePack()" class="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white text-xs font-extrabold cursor-pointer flex flex-col gap-1 shadow-sm transition">
+<div class="w-full flex items-center justify-between gap-2">
+<span id="offline-pack-label" class="truncate">📥 সব সেট অফলাইনে সেভ করুন</span>
+<span id="offline-pack-badge" class="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-black leading-none shrink-0">০/৮</span>
+</div>
+<div id="offline-pack-prog-wrap" class="hidden w-full space-y-1 pt-0.5">
+<div class="w-full h-1.5 rounded-full bg-black/25 overflow-hidden"><div id="offline-pack-prog-bar" class="h-full bg-amber-300 transition-all duration-200" style="width:0%"></div></div>
+<div id="offline-pack-prog-txt" class="text-[10px] font-bold text-emerald-100 text-left">প্রস্তুত হচ্ছে...</div>
+</div>
+</button>
 <!-- Focus Music Popover (Docked inside Drawer) -->
 <div id="focus-music-popover" class="hidden w-full rounded-2xl bg-white text-slate-900 border border-indigo-200 shadow-xl p-3 space-y-2">
 <div class="flex items-center justify-between">
@@ -742,7 +751,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div id="dash-card-kpi-4" onclick="setRevisionTab('mistakes'); switchMode('revision')" title="ভুল প্রশ্নের ব্যাংক খুলুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-rose-300 rounded-xl border border-slate-200/90 p-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-1.5">
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-pool" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">প্রশ্ন ব্যাংক</div>
-<div id="dash-kpi-pool" class="text-base sm:text-lg font-extrabold font-mono text-slate-900 leading-tight">1,825+</div>
+<div id="dash-kpi-pool" class="text-base sm:text-lg font-extrabold font-mono text-slate-900 leading-tight">8,240+</div>
 <div class="text-[9px] sm:text-[10px] font-bold text-rose-600 truncate">❌ ভুল: <span id="dash-kpi-mistakes">0</span>টি →</div>
 </div>
 <div class="flex flex-col items-end shrink-0">
@@ -2339,7 +2348,7 @@ CTET/মডেল PYQ (২৫টি)
   <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৫,২৫০+ প্রশ্ন)...</span>
 </div>
 <style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
-  <script src="./app.js?v=21" onerror="window.__prAppLoadErr=true;"></script>
+  <script src="./app.js?v=23" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
   var lb = document.getElementById('pr-loading-banner');
@@ -3049,21 +3058,56 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 (function () {
-  const APP_BUILD = 'v21';
-  const RELOAD_KEY = 'pr_tet_auto_reloaded_' + APP_BUILD;
+  const APP_BUILD = 'v23';
   const BUILD_KEY = 'pr_tet_app_build';
 
-  function doOneTimeReload(reason) {
-    try {
-      if (sessionStorage.getItem(RELOAD_KEY)) return;
-      sessionStorage.setItem(RELOAD_KEY, reason || '1');
-    } catch (e) {
-      return;
+  // Clean ?_v= cache-bust param from address bar immediately
+  try {
+    if (location.search && location.search.includes('_v=')) {
+      const u = new URL(location.href);
+      u.searchParams.delete('_v');
+      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
     }
-    window.location.reload();
+  } catch (e) {}
+
+  function showAutoUpdateToast(newVer) {
+    try {
+      let el = document.getElementById('pr-update-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'pr-update-toast';
+        el.style.cssText = 'position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:99999;background:#0f172a;color:#fff;padding:10px 18px;border-radius:9999px;font-size:12px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px;border:1px solid rgba(56,189,248,.5);';
+        document.body.appendChild(el);
+      }
+      el.textContent = '✨ নতুন আপডেট (' + newVer + ') পাওয়া গেছে — অটো রিফ্রেশ হচ্ছে...';
+    } catch (e) {}
   }
 
-  // Automatically remove stale old caches when a new build loads (preserves all user progress in localStorage)
+  async function applyHardUpdate(targetVer) {
+    const guardKey = 'pr_tet_updated_to_' + targetVer;
+    try {
+      if (sessionStorage.getItem(guardKey)) return;
+      sessionStorage.setItem(guardKey, '1');
+    } catch (e) { return; }
+
+    showAutoUpdateToast(targetVer);
+    try {
+      if (window.caches) {
+        const ks = await caches.keys();
+        await Promise.all(ks.map((k) => caches.delete(k)));
+      }
+    } catch (e) {}
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.update().catch(() => {})));
+      }
+    } catch (e) {}
+    const sep = location.search ? '&' : '?';
+    location.replace(location.pathname + location.search + sep + '_v=' + encodeURIComponent(targetVer));
+  }
+
+  // Delete stale caches immediately when a new build boots (preserves localStorage progress!)
   try {
     const prevBuild = localStorage.getItem(BUILD_KEY);
     if (prevBuild !== APP_BUILD) {
@@ -3071,14 +3115,35 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if (window.caches) {
         caches.keys().then((ks) =>
           Promise.all(
-            ks
-              .filter((k) => k.startsWith('pr-tet-') && !k.endsWith('-' + APP_BUILD))
-              .map((k) => caches.delete(k))
+            ks.filter((k) => !k.endsWith('-' + APP_BUILD)).map((k) => caches.delete(k))
           )
         ).catch(() => {});
       }
     }
   } catch (e) {}
+
+  if (location.protocol.startsWith('http')) {
+    // 1. Live 13-byte version.json check (works even if old SW cached index.html!)
+    let checkingVer = false;
+    function checkLiveVersion() {
+      if (checkingVer || !navigator.onLine) return;
+      checkingVer = true;
+      fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (j && j.v && j.v !== APP_BUILD) {
+            applyHardUpdate(j.v);
+          }
+        })
+        .catch(() => {})
+        .finally(() => { checkingVer = false; });
+    }
+    setTimeout(checkLiveVersion, 600);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkLiveVersion();
+    });
+    window.addEventListener('online', checkLiveVersion);
+  }
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (location.search.includes('sw=reset')) {
@@ -3090,33 +3155,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return;
     }
 
-    let swReloadPending = false;
     navigator.serviceWorker.addEventListener('message', (event) => {
       if (event.data && event.data.type === 'PR_SW_UPDATED' && event.data.version && event.data.version !== APP_BUILD) {
-        doOneTimeReload('msg-' + event.data.version);
+        applyHardUpdate(event.data.version);
       }
     });
 
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !swReloadPending) {
-        swReloadPending = true;
-        doOneTimeReload('controllerchange');
+      if (hadController) {
+        applyHardUpdate('latest');
       }
     });
 
-    navigator.serviceWorker.register('./sw.js?v=21', { scope: './', updateViaCache: 'none' }).then((reg) => {
+    // Register STABLE ./sw.js (never ?v=XX so browser native SW update check always triggers!)
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then((reg) => {
       const promptSkipWaiting = (worker) => {
-        if (worker) {
-          try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
-        }
+        if (worker) { try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {} }
       };
-
       if (reg.waiting) promptSkipWaiting(reg.waiting);
 
-      const triggerUpdate = () => {
-        try { reg.update(); } catch (e) {}
-      };
+      const triggerUpdate = () => { try { reg.update(); } catch (e) {} };
       triggerUpdate();
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') triggerUpdate();
@@ -3134,34 +3193,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       });
     }).catch(() => {});
 
-    // Warm offline cache right after first load (zero double-download: reads from HTTP cache)
+    // Warm ONLY app.js + CSS/font shell (NO 8-file background download storm — sets cache on-demand!)
     const warmOffline = () => {
       navigator.serviceWorker.ready.then((reg) => {
         const sw = reg.active || navigator.serviceWorker.controller;
         if (!sw) return;
         const urls = [
-          './app.js?v=21',
-          'https://cdn.tailwindcss.com/3.4.17',
-          'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap'
+          './app.js?v=23',
+          './tailwind.min.css?v=23'
         ];
         try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls }); } catch (e) {}
-        setTimeout(() => {
-          const dataUrls = [
-            './ptet_1_15.json?v=21',
-            './ctet_16_22.json?v=21',
-            './ptet_23_25.json?v=21',
-            './ptet_26_30.json?v=21',
-            './ptet_31_35.json?v=21',
-            './upper_1_10_psg.json?v=21',
-            './upper_11_20.json?v=21',
-            './upper_21_30.json?v=21'
-          ];
-          try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls: dataUrls }); } catch (e) {}
-        }, 2500);
       }).catch(() => {});
     };
-    if (document.readyState === 'complete') warmOffline();
-    else window.addEventListener('load', warmOffline, { once: true });
+    if (document.readyState === 'complete') setTimeout(warmOffline, 1500);
+    else window.addEventListener('load', () => setTimeout(warmOffline, 1500), { once: true });
   }
 })();
 function toggleAppFullscreen() {

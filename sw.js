@@ -1,4 +1,4 @@
-const APP_VERSION = 'v21';
+const APP_VERSION = 'v23';
 const CACHE_NAME = 'pr-tet-studio-' + APP_VERSION;
 const RUNTIME_CACHE = 'pr-tet-runtime-' + APP_VERSION;
 const MAX_RUNTIME_ITEMS = 80;
@@ -7,6 +7,7 @@ const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './tailwind.min.css?v=23',
   './icon-192.png',
   './icon-512.png'
 ];
@@ -40,7 +41,7 @@ async function warmOfflineAssets(urls) {
     try {
       const u = new URL(rawUrl, self.location.href);
       if (u.protocol !== 'http:' && u.protocol !== 'https:') continue;
-      const isAppJs = u.origin === self.location.origin && (u.pathname.endsWith('app.js') || (u.pathname.endsWith('.json') && !u.pathname.endsWith('manifest.json')));
+      const isAppJs = u.origin === self.location.origin && ((u.pathname.endsWith('app.js') || u.pathname.endsWith('tailwind.min.css')) || (u.pathname.endsWith('.json') && !u.pathname.endsWith('manifest.json')));
       const targetCache = isAppJs ? CACHE_NAME : RUNTIME_CACHE;
       const cache = await caches.open(targetCache);
       const existing = await cache.match(u.href);
@@ -137,16 +138,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Always fetch sw.js fresh from network
-  if (isSameOrigin && url.pathname.endsWith('sw.js')) {
+  // 2. Always fetch sw.js & version.json fresh from network (never cached!)
+  if (isSameOrigin && (url.pathname.endsWith('sw.js') || url.pathname.endsWith('version.json'))) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
+      fetch(event.request, { cache: 'no-store' }).catch(() => new Response('{}', { status: 503, headers: { 'Content-Type': 'application/json' } }))
     );
     return;
   }
 
   // 3. Versioned app.js: Cache-First for exact URL (?v=14), native fetch with NO artificial abort timeout
-  if (isSameOrigin && (url.pathname.endsWith('app.js') || (url.pathname.endsWith('.json') && !url.pathname.endsWith('manifest.json')))) {
+  if (isSameOrigin && ((url.pathname.endsWith('app.js') || url.pathname.endsWith('tailwind.min.css')) || (url.pathname.endsWith('.json') && !url.pathname.endsWith('manifest.json')))) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
