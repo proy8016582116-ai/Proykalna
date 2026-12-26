@@ -19,10 +19,10 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=27" as="script" />
+<link rel="preload" href="./app.js?v=39" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./tailwind.min.css?v=27" />
+  <link rel="stylesheet" href="./tailwind.min.css?v=39" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
@@ -370,40 +370,423 @@ background: rgba(30, 41, 59, 0.92) !important;
 border-color: rgba(71, 85, 105, 0.55) !important;
 }
 </style>
-<style id="pr-premium-glass-ui">
-/* PR TET MASTER — Premium Glass UI skin (visual layer only; navigation and app logic unchanged) */
-:root{--pr-ink:#172554;--pr-muted:#52627f;--pr-glass:rgba(255,255,255,.66);--pr-glass-strong:rgba(255,255,255,.82);--pr-line:rgba(255,255,255,.78);--pr-shadow:0 18px 48px rgba(35,48,95,.12)}
-html{scroll-behavior:smooth}
-body.min-h-screen{position:relative;isolation:isolate;background:radial-gradient(ellipse at 8% 5%,rgba(129,140,248,.25),transparent 34%),radial-gradient(ellipse at 94% 12%,rgba(34,211,238,.22),transparent 32%),radial-gradient(ellipse at 72% 92%,rgba(192,132,252,.2),transparent 36%),linear-gradient(145deg,#eef2ff 0%,#f8fbff 48%,#ecfeff 100%)!important;background-attachment:fixed!important;color:var(--pr-ink)}
-body.min-h-screen:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;background-image:radial-gradient(rgba(99,102,241,.18) .7px,transparent .7px);background-size:19px 19px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
-header.sticky{background:linear-gradient(105deg,rgba(30,41,99,.88),rgba(91,33,182,.82),rgba(14,116,144,.82))!important;border-bottom:1px solid rgba(255,255,255,.28);box-shadow:0 12px 36px rgba(31,41,85,.2)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
-#hamburger-menu-btn{background:rgba(255,255,255,.17)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 5px 18px rgba(15,23,42,.14);backdrop-filter:blur(12px)}
-#nav-drawer{background:linear-gradient(155deg,rgba(20,28,72,.96),rgba(30,27,75,.94) 48%,rgba(8,47,73,.96))!important;border-right:1px solid rgba(255,255,255,.2);box-shadow:24px 0 70px rgba(15,23,42,.32)!important;backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%)}
-#nav-drawer nav button{border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.045);transition:background .2s ease,border-color .2s ease,transform .2s ease}
-#nav-drawer nav button:hover,#nav-drawer nav button:focus-visible{background:rgba(255,255,255,.13);border-color:rgba(165,180,252,.45);transform:translateX(2px)}
-main{position:relative}
-/* Glass surfaces: cards, panels, forms and content tiles */
-main .bg-white,main .bg-white\/90,main .bg-slate-50,main .bg-gray-50,main .bg-indigo-50,main .bg-violet-50,main .bg-purple-50,main .bg-blue-50,main .bg-emerald-50,main .bg-amber-50{background:var(--pr-glass)!important;border-color:rgba(255,255,255,.82)!important;box-shadow:var(--pr-shadow),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%)}
-main .rounded-2xl,main .rounded-3xl{border-radius:1.25rem;}
-main .shadow,main .shadow-sm,main .shadow-md,main .shadow-lg{box-shadow:var(--pr-shadow)!important}
-main input:not([type=checkbox]):not([type=radio]),main select,main textarea{background:rgba(255,255,255,.78)!important;border:1px solid rgba(148,163,184,.32)!important;border-radius:13px!important;box-shadow:inset 0 1px 3px rgba(30,41,59,.045);color:#172554}
-main input:focus,main select:focus,main textarea:focus{outline:0!important;border-color:rgba(99,102,241,.65)!important;box-shadow:0 0 0 4px rgba(99,102,241,.13)!important}
-main button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
-main button:active{transform:scale(.985)}
-main .btn-3d{border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 18px rgba(49,46,129,.16),inset 0 1px 0 rgba(255,255,255,.22)!important}
-main .bg-gradient-to-r,main .bg-gradient-to-br,main .bg-gradient-to-tr{box-shadow:0 12px 28px rgba(49,46,129,.12);}
-main .border{border-color:rgba(148,163,184,.22)!important}
-main .text-slate-500,main .text-gray-500{color:var(--pr-muted)!important}
-/* Frosted timer and floating controls */
-#universal-test-timer-bar{backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 14px 32px rgba(79,70,229,.2)!important}
-#nav-drawer .border-b{border-color:rgba(255,255,255,.15)!important}
-::selection{background:rgba(129,140,248,.25);color:#1e1b4b}
-@media(max-width:640px){body.min-h-screen{background-attachment:scroll!important}main{padding-top:1rem}main .rounded-2xl,main .rounded-3xl{border-radius:1.05rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media print{body.min-h-screen{background:#fff!important}header,#nav-drawer{display:none!important}main .bg-white,main .bg-slate-50{background:#fff!important;box-shadow:none!important;backdrop-filter:none!important}}
-html.dark-mode body.min-h-screen{background:#0f172a!important;color:#e2e8f0!important}
-html.dark-mode main .bg-white,html.dark-mode main .bg-white\/90,html.dark-mode main .bg-slate-50,html.dark-mode main .bg-gray-50,html.dark-mode main .bg-indigo-50,html.dark-mode main .bg-violet-50,html.dark-mode main .bg-purple-50,html.dark-mode main .bg-blue-50,html.dark-mode main .bg-emerald-50,html.dark-mode main .bg-amber-50{background:rgba(30,41,59,.9)!important;border-color:rgba(71,85,105,.55)!important;color:#e2e8f0!important}
-html.dark-mode main input:not([type=checkbox]):not([type=radio]),html.dark-mode main select,html.dark-mode main textarea{background:rgba(15,23,42,.9)!important;color:#f8fafc!important;border-color:#475569!important}
+<style>
+/* PR TET STUDIO v29 — Authentic Editorial EdTech Design System (Zero AI Glassmorphism, Zero Missing Utilities) */
+:root {
+  --pr-canvas: #f4f6f9;
+  --pr-surface: #ffffff;
+  --pr-surface-subtle: #f8fafc;
+  --pr-ink: #0f172a;
+  --pr-ink-secondary: #334155;
+  --pr-muted: #64748b;
+  --pr-border: #e2e8f0;
+  --pr-border-strong: #cbd5e1;
+  --pr-navy: #0f172a;
+  --pr-navy-soft: #1e293b;
+  --pr-accent: #1d4ed8;
+  --pr-accent-hover: #1e40af;
+  --pr-accent-soft: #eff6ff;
+  --pr-teal: #0f766e;
+  --pr-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --pr-shadow-hover: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+/* Clean, glare-free neutral canvas — removes AI neon blobs & dot-matrix */
+body, body.min-h-screen {
+  position: relative;
+  isolation: isolate;
+  background: var(--pr-canvas) !important;
+  background-image: none !important;
+  color: var(--pr-ink) !important;
+  -webkit-font-smoothing: antialiased;
+}
+body.min-h-screen:before { display: none !important; content: none !important; }
+
+/* Authoritative Deep Navy Top Header (no loud purple-cyan glass gradient) */
+header.sticky {
+  background: #0f172a !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#hamburger-menu-btn {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+#hamburger-menu-btn:hover { background: rgba(255, 255, 255, 0.18) !important; }
+
+/* Clean Academic Navy Drawer */
+#nav-drawer {
+  background: #0f172a !important;
+  border-right: 1px solid #1e293b !important;
+  box-shadow: 16px 0 40px rgba(15, 23, 42, 0.32) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#nav-drawer nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+#nav-drawer nav button:hover, #nav-drawer nav button:focus-visible {
+  background: #1e293b;
+  border-color: #334155;
+  transform: none;
+}
+#nav-drawer nav button.btn-3d-amber,
+#nav-drawer nav button.bg-amber-300,
+#nav-drawer nav button.bg-indigo-600 {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35) !important;
+}
+#nav-drawer nav button.btn-3d-amber *,
+#nav-drawer nav button.bg-amber-300 *,
+#nav-drawer nav button.bg-indigo-600 * {
+  color: #ffffff !important;
+}
+#nav-drawer .border-b { border-color: #1e293b !important; }
+
+/* Crisp Elevated White Cards (no blurry glassmorphism or purple glow) */
+main { position: relative; }
+main .bg-white, main .bg-white\/90 {
+  background: var(--pr-surface) !important;
+  border-color: var(--pr-border) !important;
+  box-shadow: var(--pr-shadow-card);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+main .bg-slate-50, main .bg-gray-50 {
+  background: var(--pr-surface-subtle) !important;
+  border-color: var(--pr-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+main .rounded-2xl, main .rounded-3xl { border-radius: 0.875rem; }
+main .shadow, main .shadow-sm { box-shadow: var(--pr-shadow-card) !important; }
+main .shadow-md, main .shadow-lg { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important; }
+
+/* Crisp Inputs */
+main input:not([type=checkbox]):not([type=radio]), main select, main textarea {
+  background: #ffffff !important;
+  border: 1px solid var(--pr-border-strong) !important;
+  border-radius: 0.625rem !important;
+  box-shadow: none !important;
+  color: var(--pr-ink) !important;
+}
+main input:focus, main select:focus, main textarea:focus {
+  outline: 0 !important;
+  border-color: var(--pr-accent) !important;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14) !important;
+}
+
+/* Remove childish glossy 3D plastic look from buttons */
+main button { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease; }
+main button:active { transform: scale(0.985); }
+main .btn-3d {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+  border-width: 1px !important;
+}
+main .btn-3d-indigo {
+  background: #1d4ed8 !important;
+  border-color: #1e40af !important;
+  color: #ffffff !important;
+}
+main .btn-3d-indigo:hover { background: #1e40af !important; }
+main .btn-3d-slate {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+main .btn-3d-slate:hover { background: #f8fafc !important; }
+main .bg-gradient-to-r, main .bg-gradient-to-br, main .bg-gradient-to-tr {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+main .text-slate-500, main .text-gray-500 { color: var(--pr-muted) !important; }
+
+/* Dedicated High-Contrast Editorial Hero Banners (WCAG AAA guaranteed) */
+.pr-hero-notes {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #1e293b !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
+}
+.pr-hero-mahaqb {
+  background: linear-gradient(135deg, #0f2933 0%, #115e59 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #134e4a !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
+}
+.pr-hero-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+}
+.pr-hero-sub { color: #cbd5e1 !important; }
+.pr-hero-btn-accent {
+  background: #f59e0b !important;
+  color: #0f172a !important;
+  border: 1px solid #d97706 !important;
+}
+.pr-hero-btn-accent:hover { background: #fbbf24 !important; }
+.pr-hero-btn-ghost {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+.pr-hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.22) !important; }
+.pr-hero-btn-dark {
+  background: rgba(15, 23, 42, 0.45) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+.pr-hero-btn-dark:hover { background: rgba(15, 23, 42, 0.65) !important; }
+
+.pr-stat-tile {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+.pr-stat-tile .pr-stat-lbl { color: #cbd5e1 !important; }
+
+/* Guaranteed High-Contrast Mode & Filter Pills */
+.pr-pill-active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14) !important;
+}
+.pr-pill-active-blue {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border: 1px solid #1e40af !important;
+}
+.pr-pill-active-teal {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border: 1px solid #115e59 !important;
+}
+.pr-pill-idle {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.pr-pill-idle:hover {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+/* Uniform Editorial Set Grid (Set 01-50) */
+.pr-set-grid-50 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .pr-set-grid-50 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .pr-set-grid-50 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+.pr-set-tile {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 0.625rem !important;
+  font-weight: 700;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.pr-set-tile:hover {
+  border-color: #1d4ed8 !important;
+  background: #eff6ff !important;
+  color: #1e40af !important;
+}
+.pr-set-tile.is-progress {
+  background: #eff6ff !important;
+  color: #1e40af !important;
+  border-color: #93c5fd !important;
+}
+.pr-set-tile.is-done {
+  background: #059669 !important;
+  color: #ffffff !important;
+  border-color: #047857 !important;
+}
+.pr-set-tile.is-active {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border-color: #1e40af !important;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.28) !important;
+}
+
+/* Backfill Missing Tailwind Utilities Permanently */
+.bg-amber-600 { background-color: #d97706 !important; }
+.bg-sky-700 { background-color: #0369a1 !important; }
+.bg-blue-700 { background-color: #1d4ed8 !important; }
+.bg-teal-700 { background-color: #0f766e !important; }
+.bg-slate-900\/35 { background-color: rgba(15, 23, 42, 0.35) !important; }
+.bg-emerald-50\/60 { background-color: rgba(236, 253, 245, 0.75) !important; }
+.p-8 { padding: 2rem !important; }
+.pb-4 { padding-bottom: 1rem !important; }
+@media (min-width: 640px) { .sm\:px-4 { padding-left: 1rem !important; padding-right: 1rem !important; } }
+@media (min-width: 1024px) { .lg\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; } }
+
+/* Clean Solid Mobile Bottom Navigation */
+#pr-mobile-bottom-nav {
+  background: #ffffff !important;
+  border-top: 1px solid #e2e8f0 !important;
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05) !important;
+  backdrop-filter: none !important;
+}
+#pr-mobile-bottom-nav .bg-indigo-600, #pr-mobile-bottom-nav .from-indigo-600 {
+  background: #1d4ed8 !important;
+  box-shadow: none !important;
+}
+
+/* Timer bar */
+#universal-test-timer-bar {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25) !important;
+  backdrop-filter: none !important;
+}
+
+::selection { background: rgba(29, 78, 216, 0.18); color: #0f172a; }
+@media (max-width: 640px) {
+  main { padding-top: 0.75rem; }
+  main .rounded-2xl, main .rounded-3xl { border-radius: 0.75rem; }
+}
+@media print {
+  body.min-h-screen { background: #fff !important; }
+  header, #nav-drawer, #pr-mobile-bottom-nav { display: none !important; }
+  main .bg-white, main .bg-slate-50 { background: #fff !important; box-shadow: none !important; }
+}
+
+
+/* v30 Zero-Missing-Utility Backfill & 60fps Scroll Containment */
+.text-rose-300 { color: #fda4af !important; }
+.mt-3\.5 { margin-top: 0.875rem !important; }
+.bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.60) !important; }
+.bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.85) !important; }
+.bg-sky-50\/80 { background-color: rgba(240, 249, 255, 0.85) !important; }
+.bg-indigo-50\/80 { background-color: rgba(238, 242, 255, 0.85) !important; }
+.bg-purple-50\/80 { background-color: rgba(250, 245, 255, 0.85) !important; }
+.bg-emerald-50\/80 { background-color: rgba(236, 253, 245, 0.85) !important; }
+.hover\:border-sky-400:hover { border-color: #38bdf8 !important; }
+.hover\:bg-slate-50\/70:hover { background-color: rgba(248, 250, 252, 0.85) !important; }
+#mb-notes-container, #mq-list-container, #evs-list, #pcdp-list, #pmath-list, #pyq-list {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+/* Crisp High-Contrast Dark Mode */
+html.dark-mode body, html.dark-mode body.min-h-screen {
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+html.dark-mode main .bg-white, html.dark-mode main .bg-white\/90, html.dark-mode .mb-card {
+  background: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #f1f5f9 !important;
+}
+html.dark-mode main .bg-slate-50, html.dark-mode main .bg-gray-50 {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+html.dark-mode main input:not([type=checkbox]):not([type=radio]), html.dark-mode main select, html.dark-mode main textarea {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+html.dark-mode .pr-pill-idle {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+html.dark-mode .pr-pill-active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+html.dark-mode .pr-set-tile {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+html.dark-mode .pr-set-tile:hover {
+  background: #1e3a5f !important;
+  border-color: #3b82f6 !important;
+}
+html.dark-mode .btn-3d-slate {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+
+html.dark-mode main [class*="-50"],
+html.dark-mode main [class*="-100"]:not([class*="text-"]) {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* v31 Complete Dark Mode Contrast Shield (Zero White-on-White / Zero Yellow-on-White) */
+html.dark-mode main .bg-slate-50\/70,
+html.dark-mode main .bg-slate-100,
+html.dark-mode main .bg-indigo-50,
+html.dark-mode main .bg-indigo-50\/80,
+html.dark-mode main .bg-blue-50,
+html.dark-mode main .bg-sky-50,
+html.dark-mode main .bg-sky-50\/80,
+html.dark-mode main .bg-violet-50,
+html.dark-mode main .bg-purple-50,
+html.dark-mode main .bg-purple-50\/80,
+html.dark-mode main .bg-emerald-50,
+html.dark-mode main .bg-emerald-50\/80,
+html.dark-mode main .bg-emerald-50\/60,
+html.dark-mode main .bg-amber-50,
+html.dark-mode main .bg-amber-50\/80,
+html.dark-mode main .bg-rose-50 {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+html.dark-mode main .text-indigo-700,
+html.dark-mode main .text-indigo-800,
+html.dark-mode main .text-indigo-900,
+html.dark-mode main .text-blue-700,
+html.dark-mode main .text-blue-800,
+html.dark-mode main .text-sky-800 {
+  color: #93c5fd !important;
+}
+html.dark-mode main .text-emerald-700,
+html.dark-mode main .text-emerald-800,
+html.dark-mode main .text-emerald-900 {
+  color: #6ee7b7 !important;
+}
+html.dark-mode main .bg-amber-300,
+html.dark-mode main .bg-amber-400,
+html.dark-mode main .bg-yellow-300,
+html.dark-mode main .bg-amber-300 *,
+html.dark-mode main .bg-amber-400 *,
+html.dark-mode main .bg-yellow-300 *,
+html.dark-mode main .pr-hero-btn-accent {
+  color: #0f172a !important;
+}
+
+html.dark-mode #pr-mobile-bottom-nav {
+  background: #0f172a !important;
+  border-top-color: #1e293b !important;
+}
 </style>
 <style id="pr-functional-settings-fixes">
 /* Critical utility fallback: hidden panels must stay hidden if the Tailwind CDN is offline. */
@@ -519,11 +902,11 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <span>📝</span><span>PTET ১৫০ নম্বরের টেস্ট</span>
 </button>
 <button id="home-15sets-btn" onclick="closeNavDrawer(); switchMode('home'); toggleDash15SetsPanel();" class="hidden w-full h-8 px-3 rounded-xl bg-gradient-to-r from-fuchsia-600 via-violet-600 to-cyan-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition">
-<span>📚 ৪০টি সেট</span>
+<span>📚 ৫০টি সেট</span>
 <span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black leading-none">5,250</span>
 </button>
 <button id="home-upper10-btn" onclick="closeNavDrawer(); switchMode('home'); toggleDashUpper10Panel();" class="hidden w-full h-8 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm transition">
-<span>🏆 ৩০টি বেস্ট সেট</span>
+<span>🏆 ৩৫টি পূর্ণাঙ্গ সেট</span>
 <span class="px-1.5 py-0.5 rounded-full bg-white text-rose-700 text-[10px] font-black leading-none">3,000</span>
 </button>
 <button id="tab-ultrapro" onclick="closeNavDrawer(); switchMode('ultrapro');" class="w-full h-8 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-indigo-400/40 text-white text-xs font-extrabold cursor-pointer inline-flex items-center justify-between gap-2 shadow-sm transition">
@@ -533,7 +916,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <button id="tab-offline-pack" type="button" onclick="downloadOfflinePack()" class="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white text-xs font-extrabold cursor-pointer flex flex-col gap-1 shadow-sm transition">
 <div class="w-full flex items-center justify-between gap-2">
 <span id="offline-pack-label" class="truncate">📥 সব সেট অফলাইনে সেভ করুন</span>
-<span id="offline-pack-badge" class="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-black leading-none shrink-0">০/১১ প্যাক</span>
+<span id="offline-pack-badge" class="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[9px] font-black leading-none shrink-0">০/১৪ প্যাক</span>
 </div>
 <div id="offline-pack-prog-wrap" class="hidden w-full space-y-1 pt-0.5">
 <div class="w-full h-1.5 rounded-full bg-black/25 overflow-hidden"><div id="offline-pack-prog-bar" class="h-full bg-amber-300 transition-all duration-200" style="width:0%"></div></div>
@@ -699,14 +1082,14 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div id="dash-resume-card" class="hidden"></div>
 <!-- PRIMARY 22 PRACTICE SETS (Front Dashboard, Primary-only) -->
 <div id="dash-prim-15sets-box" class="hidden rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
-<div class="bg-gradient-to-r from-indigo-700 to-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+<div class="pr-hero-notes px-4 py-3 flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-2">
-<span class="text-sm sm:text-base font-extrabold tracking-tight">📚 প্রাইমারি ৪০টি পূর্ণাঙ্গ সেট</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৫,২৫০ প্রশ্ন</span>
+<span class="text-sm sm:text-base font-extrabold tracking-tight">📚 প্রাইমারি ৫০টি পূর্ণাঙ্গ সেট</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৭,৫০০ প্রশ্ন</span>
 <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-indigo-100 font-bold">১৫০ প্রশ্ন / সেট • ১৫০ মিনিট</span>
 </div>
 <div class="flex items-center gap-2">
-<span id="dash-prim-22sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 font-extrabold">শুরু হয়েছে: ০ / ৪০</span>
+<span id="dash-prim-22sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 font-extrabold">শুরু হয়েছে: ০ / ৫০</span>
 <button type="button" onclick="toggleDash15SetsPanel()" class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold cursor-pointer flex items-center justify-center" title="বন্ধ করুন">✕</button>
 </div>
 </div>
@@ -716,12 +1099,12 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div id="dash-upper-10sets-box" class="hidden rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
 <div class="bg-gradient-to-r from-slate-800 to-indigo-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-2">
-<span class="text-sm sm:text-base font-extrabold tracking-tight">🏆 আপার প্রাইমারি ৩০টি বেস্ট প্রাকটিস সেট</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৩,০০০ প্রশ্ন</span>
+<span class="text-sm sm:text-base font-extrabold tracking-tight">🏆 আপার প্রাইমারি ৩৫টি পূর্ণাঙ্গ প্রাকটিস সেট</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black">৫,২৫০ প্রশ্ন</span>
 <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-slate-100 font-bold">১৫০ প্রশ্ন / সেট • ১৫০ মিনিট</span>
 </div>
 <div class="flex items-center gap-2">
-<span id="dash-upper-10sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/20 border border-white/40 text-white font-extrabold">শুরু হয়েছে: ০ / ৩০</span>
+<span id="dash-upper-10sets-prog" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/20 border border-white/40 text-white font-extrabold">শুরু হয়েছে: ০ / ৩৫</span>
 <button type="button" onclick="toggleDashUpper10Panel()" class="w-6 h-6 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold cursor-pointer flex items-center justify-center" title="বন্ধ করুন">✕</button>
 </div>
 </div>
@@ -734,7 +1117,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-readiness" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">সামগ্রিক প্রস্তুতি</div>
 <div id="dash-kpi-readiness" class="text-base sm:text-lg font-extrabold font-mono text-indigo-700 leading-tight">0%</div>
-<div id="dash-sub-readiness" class="text-[9px] sm:text-[10px] font-semibold text-slate-400 truncate">Upper Primary</div>
+<div id="dash-sub-readiness" class="text-[9px] sm:text-[10px] font-semibold text-slate-500 truncate">Upper Primary</div>
 </div>
 <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 -rotate-90" viewBox="0 0 44 44">
 <circle cx="22" cy="22" r="18" fill="none" stroke="#e2e8f0" stroke-width="5" />
@@ -746,7 +1129,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-acc" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">সঠিকতার হার</div>
 <div id="dash-kpi-acc" class="text-base sm:text-lg font-extrabold font-mono text-emerald-600 leading-tight">0%</div>
-<div id="dash-sub-acc" class="text-[9px] sm:text-[10px] font-semibold text-slate-400 truncate">Accuracy →</div>
+<div id="dash-sub-acc" class="text-[9px] sm:text-[10px] font-semibold text-slate-500 truncate">Accuracy →</div>
 </div>
 <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 -rotate-90" viewBox="0 0 44 44">
 <circle cx="22" cy="22" r="18" fill="none" stroke="#e2e8f0" stroke-width="5" />
@@ -769,14 +1152,14 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div id="dash-card-kpi-4" onclick="setRevisionTab('mistakes'); switchMode('revision')" title="ভুল প্রশ্নের ব্যাংক খুলুন" class="card-pop cursor-pointer min-w-0 bg-white hover:border-rose-300 rounded-xl border border-slate-200/90 p-3 shadow-sm hover:shadow-md transition-all flex items-center justify-between gap-1.5">
 <div class="min-w-0 space-y-0.5">
 <div id="dash-lbl-pool" class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">প্রশ্ন ব্যাংক</div>
-<div id="dash-kpi-pool" class="text-base sm:text-lg font-extrabold font-mono text-slate-900 leading-tight">8,240+</div>
+<div id="dash-kpi-pool" class="text-base sm:text-lg font-extrabold font-mono text-slate-900 leading-tight">10,850+</div>
 <div class="text-[9px] sm:text-[10px] font-bold text-rose-600 truncate">❌ ভুল: <span id="dash-kpi-mistakes">0</span>টি →</div>
 </div>
 <div class="flex flex-col items-end shrink-0">
 <svg class="w-11 h-7 sm:w-12 sm:h-8" viewBox="0 0 60 36">
 <polyline id="dash-kpi-spark" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="2,30 14,30 26,30 38,30 50,30 58,30" />
 </svg>
-<span id="dash-spark-lbl" class="text-[8px] font-bold text-slate-400">স্কোর ট্রেন্ড</span>
+<span id="dash-spark-lbl" class="text-[8px] font-bold text-slate-500">স্কোর ট্রেন্ড</span>
 </div>
 </div>
 </div>
@@ -859,7 +1242,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <button onclick="switchMode('slst3')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm shrink-0">🔥</span>
-<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">500 স্পেশাল</span>
+<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">600 স্পেশাল</span>
 </div>
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">স্পেশাল TET ব্যাংক</div>
 <p class="text-[11px] text-slate-500 truncate">বাছাইকৃত ৬০০ হাই-ইল্ড প্রশ্ন (১০০×৬)</p>
@@ -875,7 +1258,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <button id="dash-card-ptet" onclick="switchMode('ptet')" class="hidden group min-w-0 text-left bg-emerald-50/80 hover:bg-white hover:border-emerald-500 rounded-xl border border-emerald-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shrink-0">📝</span>
-<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">120 MCQ • 120m</span>
+<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">150 MCQ • 150m</span>
 </div>
 <div class="text-xs font-extrabold text-emerald-950 group-hover:text-emerald-700 truncate">PTET টেস্ট (১৫০ নম্বর)</div>
 <p class="text-[11px] text-emerald-700 truncate">CDP + বাংলা + Eng + EVS</p>
@@ -883,26 +1266,26 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <button id="dash-card-pmath" onclick="switchMode('pmath')" class="hidden group min-w-0 text-left bg-gradient-to-br from-amber-50 to-orange-50/70 hover:from-white hover:to-amber-50 hover:border-amber-400 rounded-xl border border-amber-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm shrink-0">📐</span>
-<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">300 MCQ</span>
+<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">340 MCQ</span>
 </div>
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-amber-700 truncate">গণিত ও পেডাগজি</div>
-<p class="text-[11px] text-slate-500 truncate">৩০০টি গণিত প্রশ্ন (৫ অধ্যায়)</p>
+<p class="text-[11px] text-slate-500 truncate">৩৪০টি গণিত প্রশ্ন (৫ অধ্যায়)</p>
 </button>
 <button id="dash-card-evs" onclick="switchMode('evs')" class="hidden group min-w-0 text-left bg-teal-50/70 hover:bg-white hover:border-teal-400 rounded-xl border border-teal-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-sm shrink-0">🌿</span>
-<span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[9px] font-bold">1,020+ MCQ</span>
+<span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[9px] font-bold">1,060 MCQ</span>
 </div>
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-teal-700 truncate">প্রাইমারি EVS হাব</div>
-<p class="text-[11px] text-slate-500 truncate">নোটস ও ১,০২০+ পরিবেশ প্রশ্ন</p>
+<p class="text-[11px] text-slate-500 truncate">নোটস ও ১,০৬০টি পরিবেশ প্রশ্ন</p>
 </button>
 <button id="dash-card-pcdp" onclick="switchMode('pcdp')" class="hidden group min-w-0 text-left bg-purple-50/70 hover:bg-white hover:border-purple-400 rounded-xl border border-purple-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm shrink-0">🧠</span>
-<span class="text-[10px] font-extrabold text-purple-600 bg-purple-100 px-1.5 py-0.5 rounded-md">500 Q + নোটস</span>
+<span class="text-[10px] font-extrabold text-purple-600 bg-purple-100 px-1.5 py-0.5 rounded-md">540 Q + নোটস</span>
 </div>
 <p class="text-xs font-extrabold text-slate-900 truncate">প্রাইমারি CDP মাস্টার</p>
-<p class="text-[11px] text-purple-700 truncate">৫০০ MCQ + ২২টি কোচিং নোটস</p>
+<p class="text-[11px] text-purple-700 truncate">৫৪০ MCQ + ২২টি কোচিং নোটস</p>
 </button>
 <button id="dash-card-masterbook" onclick="switchMode('masterbook')" class="hidden group min-w-0 text-left bg-sky-50/80 hover:bg-white hover:border-sky-400 rounded-xl border border-sky-200 p-2.5 sm:p-3 shadow-sm transition space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
@@ -923,7 +1306,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <button id="dash-card-hssem" onclick="switchMode('hssem')" class="card-pop group min-w-0 text-left bg-gradient-to-br from-white to-slate-50/90 hover:to-indigo-50/60 hover:border-indigo-400 rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm space-y-1 cursor-pointer">
 <div class="flex items-center justify-between gap-1">
 <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-sm shrink-0">📘</span>
-<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">450+ প্রশ্ন</span>
+<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold">310 প্রশ্ন</span>
 </div>
 <div class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-700 truncate">ক্লাস VI–VIII মডিউল</div>
 <p class="text-[11px] text-slate-500 truncate">৬টি অধ্যায়ভিত্তিক মডিউল</p>
@@ -1032,7 +1415,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 </div>
 <div id="mindmap-unit-pills" class="flex flex-wrap gap-1.5"></div>
 <div id="mindmap-canvas" class="rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/40 border border-slate-200 p-4"></div>
-<div id="mindmap-detail" class="rounded-2xl bg-amber-50/150 border border-amber-200 p-3.5 text-xs"></div>
+<div id="mindmap-detail" class="rounded-2xl bg-amber-50/80 border border-amber-200 p-3.5 text-xs"></div>
 </div>
 </section>
 <!-- ==================== PRACTICE & MOCK WORKSPACE (NO PALETTE) ==================== -->
@@ -1042,7 +1425,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div class="flex flex-wrap items-center gap-2 justify-between">
 <div class="flex-1 min-w-[190px]">
 <label for="unit-select" class="sr-only">ইউনিট নির্বাচন</label>
-<select id="unit-select" onchange="onUnitChange(this.value)" class="w-full rounded-xl border border-indigo-200 bg-indigo-50/150 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+<select id="unit-select" onchange="onUnitChange(this.value)" class="w-full rounded-xl border border-indigo-200 bg-indigo-50/80 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-500">
 <option value="all">সকল বিষয় (২,১০০টি প্রশ্ন)</option>
 </select>
 </div>
@@ -1077,9 +1460,9 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <option value="slst3" class="text-slate-900">🔥 স্পেশাল TET ব্যাংক (৬০০)</option>
 <option value="pyq" class="text-slate-900">📜 WB TET ও মডেল PYQ (৫৫)</option>
 <option value="hssem" class="text-slate-900">📘 ক্লাস VI–VIII মডিউল MCQ</option>
-<option value="pmath" class="text-slate-900">📐 গণিত ও পেডাগজি (৩০০)</option>
+<option value="pmath" class="text-slate-900">📐 গণিত ও পেডাগজি (৩৪০)</option>
 <option value="evs" class="text-slate-900">🌱 পরিবেশ বিদ্যা (EVS)</option>
-<option value="pcdp" class="text-slate-900">🧠 Primary CDP (৫০০)</option>
+<option value="pcdp" class="text-slate-900">🧠 Primary CDP (৫৪০)</option>
 <option value="custom" class="text-slate-900">✨ সিঙ্ক ও কাস্টম প্রশ্ন</option>
 </select>
 </div>
@@ -1221,7 +1604,7 @@ header,#pr-mobile-bottom-nav{transform:translateZ(0);will-change:transform;conta
 <div class="bg-white/95 rounded-2xl border-2 border-purple-100 p-3.5 shadow-md flex flex-wrap items-center justify-between gap-2.5">
 <div class="flex-1 min-w-[210px]">
 <label for="notes-unit-select" class="sr-only">নোটস ইউনিট নির্বাচন</label>
-<select id="notes-unit-select" onchange="selectNotesUnit(Number(this.value))" class="w-full rounded-xl border border-purple-200 bg-purple-50/150 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+<select id="notes-unit-select" onchange="selectNotesUnit(Number(this.value))" class="w-full rounded-xl border border-purple-200 bg-purple-50/80 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
 </div>
 <div class="flex items-center gap-2 no-print">
 <button type="button" onclick="togglePdfUploadPanel()" class="btn-3d btn-3d-rose px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">
@@ -1303,7 +1686,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 <div class="flex items-center gap-2 flex-1 min-w-[180px] justify-end">
-<input id="pyq-search" type="text" oninput="renderPyq()" placeholder="প্রশ্ন খুঁজুন..." class="w-full max-w-[220px] rounded-xl border border-amber-200 bg-amber-50/40 px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+<input id="pyq-search" type="text" oninput="onPyqSearch()" placeholder="প্রশ্ন খুঁজুন..." class="w-full max-w-[220px] rounded-xl border border-amber-200 bg-amber-50/40 px-3 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400" />
 <button id="pyq-ans-toggle" onclick="togglePyqAllAns()" class="btn-3d btn-3d-slate px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-[11px] font-extrabold text-slate-700 shrink-0 cursor-pointer">
 সব উত্তর দেখান
 </button>
@@ -1323,7 +1706,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <div class="bg-white/95 rounded-2xl border-2 border-purple-100 p-3.5 shadow-md flex flex-wrap items-center justify-between gap-2">
 <div class="flex-1 min-w-[190px]">
-<select id="slst3-unit-select" onchange="onSlst3UnitChange(this.value)" class="w-full rounded-xl border border-purple-200 bg-purple-50/150 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-purple-500">
+<select id="slst3-unit-select" onchange="onSlst3UnitChange(this.value)" class="w-full rounded-xl border border-purple-200 bg-purple-50/80 px-3 py-2 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-purple-500">
 <option value="all">সকল বিষয় (৬০০টি প্রশ্ন)</option>
 </select>
 </div>
@@ -1400,7 +1783,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <label for="hs-topic-select" class="text-xs font-extrabold text-slate-700">অধ্যায় বাছাই:</label>
-<select id="hs-topic-select" onchange="selectHsTopic(Number(this.value))" class="flex-1 min-w-[200px] rounded-xl border border-sky-200 bg-sky-50/150 px-3 py-1.5 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+<select id="hs-topic-select" onchange="selectHsTopic(Number(this.value))" class="flex-1 min-w-[200px] rounded-xl border border-sky-200 bg-sky-50/80 px-3 py-1.5 text-xs sm:text-sm font-bold text-indigo-950 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
 </div>
 </div>
 <div class="bg-white rounded-3xl border-2 border-sky-100 p-4 sm:p-6 shadow-xl space-y-5">
@@ -1476,7 +1859,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <select id="pmath-cat-select" onchange="setPmathFilter(this.value)" class="rounded-xl bg-white/20 border border-white/30 px-2.5 py-1.5 text-xs font-extrabold text-white focus:outline-none cursor-pointer">
-<option value="all" class="text-slate-900">সব অধ্যায় (৩০০)</option>
+<option value="all" class="text-slate-900">সব অধ্যায় (৩৪০)</option>
 <option value="সংখ্যা পদ্ধতি" class="text-slate-900">সংখ্যা পদ্ধতি (৬০)</option>
 <option value="ভগ্নাংশ ও ল.সা.গু" class="text-slate-900">ভগ্নাংশ ও ল.সা.গু (৬০)</option>
 <option value="পাটিগণিত" class="text-slate-900">পাটিগণিত (৭০)</option>
@@ -1488,7 +1871,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 <div id="pmath-cat-pills" class="flex flex-wrap gap-1.5 pt-1">
-<button type="button" data-cat="all" onclick="setPmathFilter('all')" class="px-2.5 py-1 rounded-lg bg-white text-amber-900 text-[11px] font-extrabold cursor-pointer">সব (৩০০)</button>
+<button type="button" data-cat="all" onclick="setPmathFilter('all')" class="px-2.5 py-1 rounded-lg bg-white text-amber-900 text-[11px] font-extrabold cursor-pointer">সব (৩৪০)</button>
 <button type="button" data-cat="সংখ্যা পদ্ধতি" onclick="setPmathFilter('সংখ্যা পদ্ধতি')" class="px-2.5 py-1 rounded-lg bg-white/20 text-white text-[11px] font-bold cursor-pointer">সংখ্যা পদ্ধতি (৬০)</button>
 <button type="button" data-cat="ভগ্নাংশ ও ল.সা.গু" onclick="setPmathFilter('ভগ্নাংশ ও ল.সা.গু')" class="px-2.5 py-1 rounded-lg bg-white/20 text-white text-[11px] font-bold cursor-pointer">ভগ্নাংশ ও ল.সা.গু (৬০)</button>
 <button type="button" data-cat="পাটিগণিত" onclick="setPmathFilter('পাটিগণিত')" class="px-2.5 py-1 rounded-lg bg-white/20 text-white text-[11px] font-bold cursor-pointer">পাটিগণিত (৭০)</button>
@@ -1524,7 +1907,7 @@ CTET/মডেল PYQ (২৫টি)
 <div>
 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold mb-1">🌿 Primary TET (WBBPE &amp; CTET Paper-I) EVS Hub</div>
 <h2 class="text-base sm:text-xl font-extrabold">প্রাইমারি TET পরিবেশ বিদ্যা (EVS) — নোটস ও ১,০৬০+ MCQ (অন্যান্য রাজ্য TET সহ)</h2>
-<p class="text-[11px] sm:text-xs text-emerald-100 mt-0.5">৬টি ইউনিটের সম্পূর্ণ নোটস • WB TET ও CTET PYQ • ১,০২০টি ইউনিক ব্যাখ্যাসহ প্রশ্ন</p>
+<p class="text-[11px] sm:text-xs text-emerald-100 mt-0.5">৬টি ইউনিটের সম্পূর্ণ নোটস • WB TET ও CTET PYQ • ১,০৬০টি ইউনিক ব্যাখ্যাসহ প্রশ্ন</p>
 </div>
 <div id="evs-score-pill" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-xs font-extrabold">স্কোর: ০/০</div>
 </div>
@@ -1554,13 +1937,13 @@ CTET/মডেল PYQ (২৫টি)
 <p class="text-xs text-purple-100 mt-0.5">ইউনিট ১–৩, বিগত WB TET (২০১২–২০২৩), নোটস সেট ও শর্ট-ট্রিকস</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
-<span id="pcdp-score-badge" class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">সমাধান: ০/৫০০</span>
+<span id="pcdp-score-badge" class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">সমাধান: ০/৫৪০</span>
 <button onclick="resetPcdpQuiz()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-rose-500/80 border border-white/25 text-xs font-bold cursor-pointer">↺ রিসেট</button>
 </div>
 </div>
 <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
 <div class="flex flex-wrap items-center gap-2">
-<button id="pcdp-sub-mcq" onclick="setPcdpSubTab('mcq')" class="btn-3d px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">📝 ৫০০টি MCQ ও মক টেস্ট</button>
+<button id="pcdp-sub-mcq" onclick="setPcdpSubTab('mcq')" class="btn-3d px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">📝 ৫৪০টি MCQ ও মক টেস্ট</button>
 <button id="pcdp-sub-notes" onclick="setPcdpSubTab('notes')" class="btn-3d px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">🏫 ২২টি কোচিং নোটস ও ট্রিকস</button>
 </div>
 <button id="pcdp-mock30-btn" onclick="startPcdp30Mock()" class="px-3.5 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-900 text-xs font-extrabold cursor-pointer shadow-sm">🎯 ৩০ নম্বরের মক সেট</button>
@@ -1595,54 +1978,58 @@ CTET/মডেল PYQ (২৫টি)
 <optgroup label="🎲 সিলেবাস-ভিত্তিক ডাইনামিক সেট">
 <option value="random">নতুন ডাইনামিক সেট (প্যাসেজ সহ)</option>
 </optgroup>
-<optgroup label="📘 WB Primary TET ফুল সেট (১–১৫ • প্যাসেজ সহ)">
-<option value="1">সেট #১ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="2">সেট #২ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="3">সেট #৩ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="4">সেট #৪ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="5">সেট #৫ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="6">সেট #৬ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="7">সেট #৭ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="8">সেট #৮ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="9">সেট #৯ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="10">সেট #১০ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="11">সেট #১১ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="12">সেট #১২ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="13">সেট #১৩ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="14">সেট #১৪ (প্যাসেজ + ১৫০ MCQ)</option>
-<option value="15">সেট #১৫ (প্যাসেজ + ১৫০ MCQ)</option>
-</optgroup>
-<optgroup label="🏛️ CTET Paper-I PYQ (১৬–২২ • বাংলা ও Eng প্যাসেজ সহ)">
-<option value="16">সেট #১৬ — CTET PYQ ১</option>
-<option value="17">সেট #১৭ — CTET PYQ ২</option>
-<option value="18">সেট #১৮ — CTET PYQ ৩</option>
-<option value="19">সেট #১৯ — CTET PYQ ৪</option>
-<option value="20">সেট #২০ — CTET PYQ ৫</option>
-<option value="21">সেট #২১ — CTET PYQ ৬</option>
-<option value="22">সেট #২২ — CTET PYQ ৭</option>
-</optgroup>
-<optgroup label="📚 মক টেস্ট সেট (২৩–৩৫ • প্যাসেজ সহ)">
-<option value="23">Set 23 (সেট #২৩)</option>
-<option value="24">Set 24 (সেট #২৪)</option>
-<option value="25">Set 25 (সেট #২৫)</option>
-<option value="26">Set 26 (সেট #২৬)</option>
-<option value="27">Set 27 (সেট #২৭)</option>
-<option value="28">Set 28 (সেট #২৮)</option>
-<option value="29">Set 29 (সেট #২৯)</option>
-<option value="30">Set 30 (সেট #৩০)</option>
-<option value="31">Set 31 (সেট #৩১)</option>
-<option value="32">Set 32 (সেট #৩২)</option>
-<option value="33">Set 33 (সেট #৩৩)</option>
-<option value="34">Set 34 (সেট #৩৪)</option>
-<option value="35">Set 35 (সেট #৩৫)</option>
-</optgroup>
-<optgroup label="📘 মাস্টার বই মডেল সেট (৩৬–৪০ • প্যাসেজ সহ)">
-<option value="36">Set 36 (মাস্টার বই মডেল #১)</option>
-<option value="37">Set 37 (মাস্টার বই মডেল #২)</option>
-<option value="38">Set 38 (মাস্টার বই মডেল #৩)</option>
-<option value="39">Set 39 (মাস্টার বই মডেল #৪)</option>
-<option value="40">Set 40 (মাস্টার বই মডেল #৫)</option>
-</optgroup>
+            <optgroup label="📚 পূর্ণাঙ্গ প্র্যাকটিস সেট (সেট ০১–৫০ • প্যাসেজ সহ)">
+              <option value="1">Set 01 (সেট #০১)</option>
+              <option value="2">Set 02 (সেট #০২)</option>
+              <option value="3">Set 03 (সেট #০৩)</option>
+              <option value="4">Set 04 (সেট #০৪)</option>
+              <option value="5">Set 05 (সেট #০৫)</option>
+              <option value="6">Set 06 (সেট #০৬)</option>
+              <option value="7">Set 07 (সেট #০৭)</option>
+              <option value="8">Set 08 (সেট #০৮)</option>
+              <option value="9">Set 09 (সেট #০৯)</option>
+              <option value="10">Set 10 (সেট #১০)</option>
+              <option value="11">Set 11 (সেট #১১)</option>
+              <option value="12">Set 12 (সেট #১২)</option>
+              <option value="13">Set 13 (সেট #১৩)</option>
+              <option value="14">Set 14 (সেট #১৪)</option>
+              <option value="15">Set 15 (সেট #১৫)</option>
+              <option value="16">Set 16 (সেট #১৬)</option>
+              <option value="17">Set 17 (সেট #১৭)</option>
+              <option value="18">Set 18 (সেট #১৮)</option>
+              <option value="19">Set 19 (সেট #১৯)</option>
+              <option value="20">Set 20 (সেট #২০)</option>
+              <option value="21">Set 21 (সেট #২১)</option>
+              <option value="22">Set 22 (সেট #২২)</option>
+              <option value="23">Set 23 (সেট #২৩)</option>
+              <option value="24">Set 24 (সেট #২৪)</option>
+              <option value="25">Set 25 (সেট #২৫)</option>
+              <option value="26">Set 26 (সেট #২৬)</option>
+              <option value="27">Set 27 (সেট #২৭)</option>
+              <option value="28">Set 28 (সেট #২৮)</option>
+              <option value="29">Set 29 (সেট #২৯)</option>
+              <option value="30">Set 30 (সেট #৩০)</option>
+              <option value="31">Set 31 (সেট #৩১)</option>
+              <option value="32">Set 32 (সেট #৩২)</option>
+              <option value="33">Set 33 (সেট #৩৩)</option>
+              <option value="34">Set 34 (সেট #৩৪)</option>
+              <option value="35">Set 35 (সেট #৩৫)</option>
+              <option value="36">Set 36 (সেট #৩৬)</option>
+              <option value="37">Set 37 (সেট #৩৭)</option>
+              <option value="38">Set 38 (সেট #৩৮)</option>
+              <option value="39">Set 39 (সেট #৩৯)</option>
+              <option value="40">Set 40 (সেট #৪০)</option>
+              <option value="41">Set 41 (সেট #৪১)</option>
+              <option value="42">Set 42 (সেট #৪২)</option>
+              <option value="43">Set 43 (সেট #৪৩)</option>
+              <option value="44">Set 44 (সেট #৪৪)</option>
+              <option value="45">Set 45 (সেট #৪৫)</option>
+              <option value="46">Set 46 (সেট #৪৬)</option>
+              <option value="47">Set 47 (সেট #৪৭)</option>
+              <option value="48">Set 48 (সেট #৪৮)</option>
+              <option value="49">Set 49 (সেট #৪৯)</option>
+              <option value="50">Set 50 (সেট #৫০)</option>
+            </optgroup>
 </select>
 <div id="ptet-timer-box" class="px-2.5 py-1 rounded-xl bg-amber-300 text-slate-900 font-mono font-extrabold text-xs sm:text-sm flex items-center gap-1 shadow-sm">
 <span>⏱️</span>
@@ -2326,16 +2713,16 @@ CTET/মডেল PYQ (২৫টি)
 
 <!-- ==================== v26 MASTER BOOK NOTES VIEW ==================== -->
 <section id="masterbook-view" class="hidden max-w-5xl mx-auto space-y-4">
-  <div class="bg-gradient-to-r from-sky-700 via-indigo-700 to-violet-700 text-white rounded-2xl p-4 sm:p-5 shadow-lg">
+  <div class="pr-hero-notes rounded-2xl p-4 sm:p-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold mb-1">📘 WB Primary TET সম্পূর্ণ পাঠ্যগ্রন্থ (৮২১ পৃ.)</div>
-        <h2 class="text-lg sm:text-xl font-black">মাস্টার বই নোটস — ৩৭টি অধ্যায়</h2>
-        <p class="text-xs text-sky-100 mt-0.5">প্রসেনজিৎ রায় (২০২৬ পরিমার্জিত সংস্করণ) • সার্চ, বুকমার্ক ও ডার্ক-মোড সাপোর্ট</p>
+        <div class="pr-hero-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1.5">WB Primary TET সম্পূর্ণ পাঠ্যগ্রন্থ • ৮২১ পৃষ্ঠা</div>
+        <h2 class="text-lg sm:text-xl font-black text-white">মাস্টার বই নোটস — ৩৭টি অধ্যায়</h2>
+        <p class="pr-hero-sub text-xs mt-0.5">প্রসেনজিৎ রায় (২০২৬ পরিমার্জিত সংস্করণ) • সার্চ, বুকমার্ক ও ডার্ক-মোড সাপোর্ট</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="switchMode('mahaqb')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold cursor-pointer shadow">🏆 ৬৬০+ মহা-প্রশ্নভাণ্ডার →</button>
-        <button onclick="mbToggleAllExpand()" id="mb-expand-all-btn" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer">📂 সব খুলুন</button>
+        <button onclick="switchMode('mahaqb')" class="pr-hero-btn-accent px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer">৬৬০+ মহা-প্রশ্নভাণ্ডার →</button>
+        <button onclick="mbToggleAllExpand()" id="mb-expand-all-btn" class="pr-hero-btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">সব খুলুন</button>
       </div>
     </div>
   </div>
@@ -2353,26 +2740,26 @@ CTET/মডেল PYQ (২৫টি)
 
 <!-- ==================== v26 MAHA-PRASHNABHANDAR (660+ MCQs) VIEW ==================== -->
 <section id="mahaqb-view" class="hidden max-w-5xl mx-auto space-y-4">
-  <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 text-white rounded-2xl p-4 sm:p-5 shadow-lg">
+  <div class="pr-hero-mahaqb rounded-2xl p-4 sm:p-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold mb-1">🏆 ৫ বিষয়ের বাছাই করা মহা-প্রশ্নভাণ্ডার</div>
-        <h2 class="text-lg sm:text-xl font-black">মহা-প্রশ্নভাণ্ডার — ৬৬০টি ব্যাখ্যাসহ প্রশ্ন</h2>
-        <p class="text-xs text-amber-100 mt-0.5">CDP (১০০) • EVS (১১০) • বাংলা (১০০) • ইংরেজি (১০০) • গণিত (২৫০) — অফলাইন রেডি</p>
+        <div class="pr-hero-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1.5">৫ বিষয়ের বাছাই করা মহা-প্রশ্নভাণ্ডার</div>
+        <h2 class="text-lg sm:text-xl font-black text-white">মহা-প্রশ্নভাণ্ডার — ৬৬০টি ব্যাখ্যাসহ প্রশ্ন</h2>
+        <p class="pr-hero-sub text-xs mt-0.5">CDP (১০০) • EVS (১১০) • বাংলা (১০০) • ইংরেজি (১০০) • গণিত (২৫০) — অফলাইন রেডি</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="switchMode('masterbook')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold cursor-pointer">📘 মাস্টার নোটস →</button>
-        <button onclick="mqResetProgress()" class="px-3 py-1.5 rounded-xl bg-slate-900/35 hover:bg-slate-900/55 text-white text-xs font-bold cursor-pointer">🔄 স্কোর রিসেট</button>
+        <button onclick="switchMode('masterbook')" class="pr-hero-btn-ghost px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer">মাস্টার নোটস →</button>
+        <button onclick="mqResetProgress()" class="pr-hero-btn-dark px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">স্কোর রিসেট</button>
       </div>
     </div>
-    <div id="mq-stats-bar" class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+    <div id="mq-stats-bar" class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
   </div>
 
   <div class="mb-card bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-1.5">
-        <button id="mq-mode-quiz" onclick="setMqMode('quiz')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-amber-600 text-white shadow-sm">🎯 কুইজ / প্র্যাকটিস মোড</button>
-        <button id="mq-mode-study" onclick="setMqMode('study')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-slate-100 text-slate-700 border border-slate-200">📖 স্টাডি / রিভিশন মোড</button>
+        <button id="mq-mode-quiz" onclick="setMqMode('quiz')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer pr-pill-active-teal">🎯 কুইজ / প্র্যাকটিস মোড</button>
+        <button id="mq-mode-study" onclick="setMqMode('study')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer pr-pill-idle">📖 স্টাডি / রিভিশন মোড</button>
       </div>
       <input id="mq-search-input" type="search" oninput="onMqSearch(this.value)" placeholder="🔍 প্রশ্ন বা অধ্যায় খুঁজুন..." class="flex-1 min-w-[180px] max-w-md px-3.5 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
     </div>
@@ -2434,7 +2821,7 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 </div>
 <!-- In-Page Confirmation Modal -->
-<div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/150 backdrop-blur-sm flex items-center justify-center p-4">
+<div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
 <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-indigo-100 space-y-3.5">
 <h3 id="modal-title" class="text-base font-extrabold text-slate-900"></h3>
 <p id="modal-body" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
@@ -2446,10 +2833,10 @@ CTET/মডেল PYQ (২৫টি)
 </div>
 <div id="pr-loading-banner" class="no-print" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:9980;background:rgba(15,23,42,.92);color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(15,23,42,.28);max-width:92vw;pointer-events:none;">
   <span style="display:inline-block;width:12px;height:12px;border:2px solid #818cf8;border-top-color:#fff;border-radius:50%;animation:prSpin .7s linear infinite;"></span>
-  <span>প্রশ্ন ব্যাংক লোড হচ্ছে (৫,২৫০+ প্রশ্ন)...</span>
+  <span>প্রশ্ন ব্যাংক লোড হচ্ছে (১৭,৫০০+ প্রশ্ন)...</span>
 </div>
 <style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
-  <script src="./app.js?v=27" onerror="window.__prAppLoadErr=true;"></script>
+  <script src="./app.js?v=39" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
   var lb = document.getElementById('pr-loading-banner');
@@ -3114,7 +3501,7 @@ function renderUltraProStudio() {
 
 <nav id="pr-mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-700 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-2 py-1.5 grid grid-cols-5 gap-1 no-print">
 <button type="button" data-mbnav="home" onclick="switchMode('home')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">🏠</span><span class="mt-0.5">হোম</span></button>
-<button type="button" data-mbnav="sets" onclick="uxOpenSetsQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📚</span><span id="mbnav-sets-lbl" class="mt-0.5">৩০ সেট</span></button>
+<button type="button" data-mbnav="sets" onclick="uxOpenSetsQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📚</span><span id="mbnav-sets-lbl" class="mt-0.5">৫০ সেট</span></button>
 <button type="button" data-mbnav="center" onclick="uxOpenCenterQuick()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span id="mbnav-center-ico" class="text-base leading-none">🧠</span><span id="mbnav-center-lbl" class="mt-0.5">ল্যাব</span></button>
 <button type="button" data-mbnav="notes" onclick="switchMode('notes')" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">📖</span><span class="mt-0.5">নোটস</span></button>
 <button type="button" data-mbnav="menu" onclick="toggleNavDrawer()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 cursor-pointer transition"><span class="text-base leading-none">☰</span><span class="mt-0.5">মেনু</span></button>
@@ -3140,13 +3527,13 @@ function syncUxPolish(){
   const sLbl=document.getElementById('mbnav-sets-lbl');
   const cIco=document.getElementById('mbnav-center-ico');
   const cLbl=document.getElementById('mbnav-center-lbl');
-  if(sLbl)sLbl.textContent=prim?'৪০ সেট':'৩০ সেট';
+  if(sLbl)sLbl.textContent=prim?'৫০ সেট':'৩৫ সেট';
   if(cIco)cIco.textContent=prim?'🧠':'🎯';
   if(cLbl)cLbl.textContent=prim?'ল্যাব':'মক';
   const mode=state&&state.mode?state.mode:'home';
   document.querySelectorAll('#pr-mobile-bottom-nav [data-mbnav]').forEach(b=>{
     const k=b.dataset.mbnav;
-    const active=(k==='home'&&mode==='home')||(k==='center'&&((prim&&mode==='ultrapro')||(!prim&&mode==='mock')))||(k==='notes'&&mode==='notes');
+    const active=(k==='home'&&mode==='home')||(k==='sets'&&((prim&&mode==='ptet')||(!prim&&mode==='mock')))||(k==='center'&&((prim&&mode==='ultrapro')||(!prim&&mode==='mock')))||(k==='notes'&&(mode==='notes'||mode==='master_notes'));
     b.className='flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold cursor-pointer transition '+(active?'bg-indigo-600 text-white shadow-sm':'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
   });
 }
@@ -3159,7 +3546,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 (function () {
-  const APP_BUILD = 'v25';
+  const APP_BUILD = 'v39';
   const BUILD_KEY = 'pr_tet_app_build';
 
   // Clean ?_v= cache-bust param from address bar immediately
@@ -3300,8 +3687,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         const sw = reg.active || navigator.serviceWorker.controller;
         if (!sw) return;
         const urls = [
-          './app.js?v=27',
-          './tailwind.min.css?v=27'
+          './app.js?v=39',
+          './tailwind.min.css?v=39'
         ];
         try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls }); } catch (e) {}
       }).catch(() => {});
@@ -3358,6 +3745,7 @@ function reopenFromExitScreen() {
 function confirmAppExit() {
   closeAppExitModal();
   try { if (typeof saveCurrentPtet15Progress === 'function') saveCurrentPtet15Progress(); } catch (e) {}
+  try { if (typeof saveCurrentUpper10Progress === 'function') saveCurrentUpper10Progress(); } catch (e) {}
   try { if (typeof saveState === 'function') saveState(); } catch (e) {}
   try {
     if (typeof ptetTimerInterval !== 'undefined' && ptetTimerInterval) clearInterval(ptetTimerInterval);
