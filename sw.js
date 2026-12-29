@@ -1,4 +1,4 @@
-const APP_VERSION = 'v41';
+const APP_VERSION = 'v42';
 const CACHE_NAME = 'pr-tet-studio-' + APP_VERSION;
 const RUNTIME_CACHE = 'pr-tet-runtime-' + APP_VERSION;
 const MAX_RUNTIME_ITEMS = 80;
@@ -7,11 +7,7 @@ const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './tailwind.min.css?v=41',
-  './enterprise/bento_neomorph.css?v=41',
-  './enterprise/content_shield.css?v=41',
-  './enterprise/content_shield.js?v=41',
-  './enterprise/security.js?v=41',
+  './tailwind.min.css?v=42',
   './icon-192.png',
   './icon-512.png'
 ];

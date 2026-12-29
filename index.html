@@ -20,12 +20,320 @@
 <meta name="description" content="WB Primary & Upper Primary TET Master Prep App — PR TET Studio" />
 <meta name="theme-color" content="#4f46e5" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="preload" href="./app.js?v=41" as="script" />
+<link rel="preload" href="./app.js?v=42" as="script" />
 <link rel="icon" type="image/png" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="./tailwind.min.css?v=41" />
-  <link rel="stylesheet" href="./enterprise/bento_neomorph.css?v=41" />
-  <link rel="stylesheet" href="./enterprise/content_shield.css?v=41" />
+  <link rel="stylesheet" href="./tailwind.min.css?v=42" />
+  <style id="pr-bento-neo-css">
+/* ============================================================================
+   PR TET Studio v40 — Bento Grid + Neomorphism Design System
+   4 Themes: porcelain (default), obsidian (dark), royal-glass, emerald-mist
+   + Low-Power Battery Saver (.ent-low-power) | Zero-Overflow Mobile Safe
+   ============================================================================ */
+
+:root {
+  --neo-bg: #e8edf5;
+  --neo-surface: #eef2f9;
+  --neo-surface-elev: #f4f7fc;
+  --neo-border: rgba(255, 255, 255, 0.82);
+  --neo-border-subtle: rgba(148, 163, 184, 0.24);
+  --neo-shadow-out: 7px 7px 16px rgba(163, 177, 198, 0.52), -7px -7px 16px rgba(255, 255, 255, 0.88);
+  --neo-shadow-sm: 4px 4px 10px rgba(163, 177, 198, 0.44), -4px -4px 10px rgba(255, 255, 255, 0.85);
+  --neo-shadow-in: inset 3px 3px 7px rgba(163, 177, 198, 0.45), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+  --neo-radius: 1.25rem;
+  --neo-accent: #4f46e5;
+  --neo-accent-soft: rgba(79, 70, 229, 0.12);
+}
+
+/* Theme 2: Royal Indigo Glass Fusion */
+html[data-neo-theme="royal-glass"] {
+  --neo-bg: #e4e9fb;
+  --neo-surface: rgba(255, 255, 255, 0.78);
+  --neo-surface-elev: rgba(255, 255, 255, 0.88);
+  --neo-border: rgba(255, 255, 255, 0.9);
+  --neo-border-subtle: rgba(99, 102, 241, 0.22);
+  --neo-shadow-out: 0 12px 28px -8px rgba(79, 70, 229, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --neo-shadow-sm: 0 6px 16px -4px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --neo-shadow-in: inset 2px 2px 6px rgba(79, 70, 229, 0.14), inset -2px -2px 6px rgba(255, 255, 255, 0.8);
+  --neo-accent: #4338ca;
+}
+
+/* Theme 3: Emerald Mist Neomorph */
+html[data-neo-theme="emerald-mist"] {
+  --neo-bg: #e4f1ec;
+  --neo-surface: #ecf6f2;
+  --neo-surface-elev: #f3faf7;
+  --neo-border: rgba(255, 255, 255, 0.85);
+  --neo-border-subtle: rgba(16, 185, 129, 0.22);
+  --neo-shadow-out: 7px 7px 16px rgba(134, 174, 158, 0.42), -7px -7px 16px rgba(255, 255, 255, 0.88);
+  --neo-shadow-sm: 4px 4px 10px rgba(134, 174, 158, 0.36), -4px -4px 10px rgba(255, 255, 255, 0.84);
+  --neo-shadow-in: inset 3px 3px 7px rgba(134, 174, 158, 0.38), inset -3px -3px 7px rgba(255, 255, 255, 0.82);
+  --neo-accent: #047857;
+}
+
+/* Theme 4 / Dark Mode: Obsidian Neomorph */
+html.dark,
+html.dark-mode,
+body.dark-mode,
+html[data-neo-theme="obsidian"] {
+  --neo-bg: #0f172a;
+  --neo-surface: #162033;
+  --neo-surface-elev: #1c2942;
+  --neo-border: rgba(148, 163, 184, 0.16);
+  --neo-border-subtle: rgba(148, 163, 184, 0.12);
+  --neo-shadow-out: 7px 7px 16px rgba(4, 8, 18, 0.72), -5px -5px 14px rgba(42, 60, 92, 0.34);
+  --neo-shadow-sm: 4px 4px 10px rgba(4, 8, 18, 0.62), -3px -3px 9px rgba(42, 60, 92, 0.28);
+  --neo-shadow-in: inset 3px 3px 7px rgba(4, 8, 18, 0.68), inset -3px -3px 7px rgba(42, 60, 92, 0.26);
+  --neo-accent: #818cf8;
+}
+
+/* Base Canvas */
+body {
+  background: var(--neo-bg) !important;
+  transition: background-color 0.25s ease;
+}
+
+html[data-neo-theme="royal-glass"] body {
+  background: radial-gradient(circle at 12% 10%, rgba(129, 140, 248, 0.16), transparent 45%),
+              radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.14), transparent 42%),
+              var(--neo-bg) !important;
+}
+
+/* Soft Neomorphic Surface Upgrade for Dashboard & Module Cards */
+#home-view .card-pop,
+#home-view #dash-subject-mastery-box,
+#home-view #dash-prim-15sets-box,
+#home-view #dash-upper-10sets-box,
+#modules-view .card-pop,
+#modules-view button[id^="dash-card-"],
+#settings-view .neo-bento-card {
+  background: var(--neo-surface) !important;
+  border: 1px solid var(--neo-border) !important;
+  box-shadow: var(--neo-shadow-out) !important;
+  border-radius: var(--neo-radius) !important;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+html[data-neo-theme="royal-glass"] #home-view .card-pop,
+html[data-neo-theme="royal-glass"] #modules-view button[id^="dash-card-"] {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#home-view .card-pop:hover,
+#modules-view button[id^="dash-card-"]:hover {
+  transform: translateY(-2px);
+}
+
+#home-view .card-pop:active,
+#modules-view button[id^="dash-card-"]:active {
+  box-shadow: var(--neo-shadow-in) !important;
+  transform: translateY(0);
+}
+
+/* Bento Grid Asymmetric Rhythm on Desktop / Tablet (>= 1024px) */
+@media (min-width: 1024px) {
+  #dash-panel-exam,
+  #dash-panel-lab,
+  #dash-panel-tools {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 0.9rem !important;
+  }
+  #dash-panel-exam > button,
+  #dash-panel-lab > button,
+  #dash-panel-tools > button {
+    grid-column: span 3 / span 3;
+    min-height: 92px;
+    padding: 0.95rem !important;
+  }
+  /* Hero Bento Spans for primary high-value cards */
+  #dash-panel-exam > button:nth-child(1),
+  #dash-panel-exam > button:nth-child(2),
+  #dash-panel-exam > #dash-card-ptet,
+  #dash-panel-exam > #dash-card-mahaqb {
+    grid-column: span 6 / span 6;
+  }
+  #dash-panel-lab > button:nth-child(1),
+  #dash-panel-lab > button:nth-child(2) {
+    grid-column: span 6 / span 6;
+  }
+  #dash-panel-tools > button:nth-child(1),
+  #dash-panel-tools > button:nth-child(2) {
+    grid-column: span 6 / span 6;
+  }
+}
+
+/* Bento KPI Strip Neomorph Polish */
+#dash-card-kpi-1,
+#dash-card-kpi-2,
+#dash-card-kpi-3,
+#dash-card-kpi-4 {
+  padding: 0.85rem !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Inset Neomorphic Search & Input Controls */
+#home-view input[type="text"],
+#home-view input[type="search"],
+#settings-view input[type="text"],
+#settings-view input[type="password"] {
+  background: var(--neo-surface-elev);
+  box-shadow: var(--neo-shadow-in);
+  border: 1px solid var(--neo-border-subtle);
+}
+
+/* Header & Bottom Nav Glass-Neomorph Polish */
+header {
+  box-shadow: var(--neo-shadow-sm);
+}
+
+#pr-mobile-bottom-nav {
+  background: var(--neo-surface) !important;
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12) !important;
+  border-top: 1px solid var(--neo-border) !important;
+}
+
+/* Dark Mode Text Contrast Guard on Neomorphic Cards */
+html.dark #home-view .card-pop,
+html.dark-mode #home-view .card-pop,
+html.dark #modules-view button[id^="dash-card-"],
+html.dark-mode #modules-view button[id^="dash-card-"],
+html.dark #settings-view .neo-bento-card,
+html.dark-mode #settings-view .neo-bento-card {
+  color: #f1f5f9 !important;
+}
+
+html.dark #modules-view button[id^="dash-card-"] .text-slate-900,
+html.dark-mode #modules-view button[id^="dash-card-"] .text-slate-900,
+html.dark #home-view .card-pop .text-slate-900,
+html.dark-mode #home-view .card-pop .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+html.dark #modules-view button[id^="dash-card-"] .text-slate-500,
+html.dark-mode #modules-view button[id^="dash-card-"] .text-slate-500,
+html.dark #home-view .card-pop .text-slate-500,
+html.dark-mode #home-view .card-pop .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+/* Low-Power / Battery Saver Mode */
+html.ent-low-power *,
+html.ent-low-power *::before,
+html.ent-low-power *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition-duration: 0.05s !important;
+}
+html.ent-low-power #home-view .card-pop,
+html.ent-low-power #modules-view button[id^="dash-card-"],
+html.ent-low-power #settings-view .neo-bento-card {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Enterprise Security & Theme Bento Panel inside Settings */
+.neo-bento-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (min-width: 640px) {
+  .neo-bento-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.neo-pill-btn {
+  background: var(--neo-surface-elev);
+  border: 1px solid var(--neo-border-subtle);
+  box-shadow: var(--neo-shadow-sm);
+  border-radius: 0.85rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.neo-pill-btn.active {
+  background: var(--neo-accent);
+  color: #ffffff !important;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+  </style>
+  <style id="pr-content-shield-css">
+/* ============================================================================
+   PR TET Studio v40 — Content Shield CSS
+   Input-safe copy protection, non-intrusive dynamic watermark & print shield
+   ============================================================================ */
+
+body.pr-shield-active {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Always allow selection & editing inside form controls */
+body.pr-shield-active input,
+body.pr-shield-active textarea,
+body.pr-shield-active select,
+body.pr-shield-active [contenteditable="true"],
+body.pr-shield-active .pr-allow-select {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Subtle Non-Intrusive Diagonal Watermark Layer */
+#pr-shield-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.045;
+  background-repeat: repeat;
+  background-size: 280px 180px;
+}
+
+html.dark #pr-shield-watermark,
+html.dark-mode #pr-shield-watermark {
+  opacity: 0.06;
+}
+
+/* PIN Lock Fullscreen Modal */
+#pr-pin-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+#pr-pin-lock-overlay.hidden {
+  display: none !important;
+}
+
+/* Print Protection Watermark */
+@media print {
+  #pr-shield-watermark {
+    opacity: 0.12 !important;
+  }
+  #pr-pin-lock-overlay {
+    display: none !important;
+  }
+}
+
+  </style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
@@ -2839,9 +3147,545 @@ CTET/মডেল PYQ (২৫টি)
   <span>প্রশ্ন ব্যাংক লোড হচ্ছে (১৭,৫০০+ প্রশ্ন)...</span>
 </div>
 <style>@keyframes prSpin{to{transform:rotate(360deg)}}</style>
-  <script src="./enterprise/content_shield.js?v=41"></script>
-<script src="./enterprise/security.js?v=41"></script>
-<script src="./app.js?v=41" onerror="window.__prAppLoadErr=true;"></script>
+  <script id="pr-content-shield-js">
+/* ============================================================================
+   PR TET Studio v41 — Full Content Shield & PR_TET_ENC_V1 Runtime Decryptor
+   - Synchronous decryptSync() for inline app.js banks + Async decryptPayload()
+   - Zero eval() | Hardened Copy/Select/Print/Shortcut/Clipboard Protection
+   - Input-Safe | Dynamic Watermark | Anti-Iframe | Configurable Domain Lock
+   ============================================================================ */
+(function () {
+  'use strict';
+
+  // Optional Domain Lock: Add your exact GitHub Pages host (e.g. 'yourname.github.io')
+  const ALLOWED_HOSTS = [];
+
+  const SHIELD_SEED = [80, 82, 95, 84, 69, 84, 95, 83, 84, 85, 68, 73, 79, 95, 86, 52, 48, 95, 83, 72, 73, 69, 76, 68];
+
+  function deriveKeystreamByte(idx, saltByte) {
+    const s = SHIELD_SEED[idx % SHIELD_SEED.length];
+    return (s ^ ((idx * 31 + 17) & 0xff) ^ saltByte) & 0xff;
+  }
+
+  function decodeBase64ToBytes(b64) {
+    const bin = atob(b64);
+    const len = bin.length;
+    const out = new Uint8Array(len);
+    for (let i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function sha256Hex(bytes) {
+    if (!window.crypto || !window.crypto.subtle) return null;
+    const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  /**
+   * Synchronous decryptor for encrypted inline question banks inside app.js.
+   */
+  function decryptSync(b64, saltByte) {
+    const encBytes = decodeBase64ToBytes(b64);
+    const s = Number(saltByte || 0) & 0xff;
+    const plainBytes = new Uint8Array(encBytes.length);
+    for (let i = 0; i < encBytes.length; i++) {
+      plainBytes[i] = encBytes[i] ^ deriveKeystreamByte(i, s);
+    }
+    const text = new TextDecoder('utf-8').decode(plainBytes);
+    return JSON.parse(text);
+  }
+
+  /**
+   * Async decryptor with SHA-256 integrity check for the 14 lazy-loaded JSON packs.
+   */
+  async function decryptPayload(data) {
+    if (!data || typeof data !== 'object' || data.v !== 'PR_TET_ENC_V1' || typeof data.payload !== 'string') {
+      return data;
+    }
+    const encBytes = decodeBase64ToBytes(data.payload);
+    const saltByte = Number(data.salt || 0) & 0xff;
+    const plainBytes = new Uint8Array(encBytes.length);
+    for (let i = 0; i < encBytes.length; i++) {
+      plainBytes[i] = encBytes[i] ^ deriveKeystreamByte(i, saltByte);
+    }
+    if (data.sha256 && window.crypto && window.crypto.subtle) {
+      const actual = await sha256Hex(plainBytes);
+      if (actual && actual !== data.sha256) {
+        throw new Error('PR_TET_ENC_V1 integrity check failed');
+      }
+    }
+    const text = new TextDecoder('utf-8').decode(plainBytes);
+    return JSON.parse(text);
+  }
+
+  function isEditableTarget(el) {
+    if (!el) return false;
+    const tag = (el.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!el.isContentEditable;
+  }
+
+  function showShieldToast(msg) {
+    const toast = document.getElementById('copy-toast');
+    if (!toast) return;
+    toast.textContent = msg || '🔒 কপি করা সুরক্ষিত! প্রশ্ন ও উত্তর কপি করা যাবে না।';
+    toast.classList.remove('hidden');
+    clearTimeout(window.__prShieldToastTimer);
+    window.__prShieldToastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+  }
+
+  function mountWatermark() {
+    if (document.getElementById('pr-shield-watermark')) return;
+    const wm = document.createElement('div');
+    wm.id = 'pr-shield-watermark';
+    wm.setAttribute('aria-hidden', 'true');
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='280' height='180'><text x='20' y='95' transform='rotate(-24 140 90)' fill='#4f46e5' font-family='sans-serif' font-size='15' font-weight='800' letter-spacing='1.5'>PR TET STUDIO • PROTECTED</text></svg>`;
+    wm.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+    document.body.appendChild(wm);
+  }
+
+  function enforceAntiIframe() {
+    try {
+      if (window.top !== window.self) {
+        window.top.location = window.self.location;
+      }
+    } catch (_) {
+      /* Cross-origin frame detected: keep app functional in WebView/PWA previews */
+    }
+  }
+
+  function enforceDomainLock() {
+    if (!ALLOWED_HOSTS.length) return true;
+    const host = (window.location.hostname || '').toLowerCase();
+    if (!host || host === 'localhost' || host === '127.0.0.1') return true;
+    return ALLOWED_HOSTS.some(h => host === h.toLowerCase() || host.endsWith('.' + h.toLowerCase()));
+  }
+
+  function initShield() {
+    enforceAntiIframe();
+    if (!enforceDomainLock()) {
+      document.body.innerHTML = '<div style="font-family:sans-serif;padding:2rem;text-align:center;"><h2>🔒 Unauthorized Domain</h2><p>PR TET Studio is locked to its official host.</p></div>';
+      return;
+    }
+
+    document.body.classList.add('pr-shield-active');
+    mountWatermark();
+
+    // 1. Hardened Copy Protection + Clipboard Guard (Input-Safe)
+    document.addEventListener('copy', (e) => {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+      if (e.clipboardData) {
+        try { e.clipboardData.setData('text/plain', '🔒 PR TET Studio — Protected Content'); } catch (_) {}
+      }
+      showShieldToast('🔒 কন্টেন্ট শিল্ড সক্রিয়: প্রশ্ন ও নোটস কপি করা সুরক্ষিত।');
+    });
+
+    document.addEventListener('cut', (e) => {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+      showShieldToast('🔒 রাইট-ক্লিক সুরক্ষিত।');
+    });
+
+    document.addEventListener('dragstart', (e) => {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+    });
+
+    // 2. Auto-clear accidental non-input text selections
+    document.addEventListener('selectionchange', () => {
+      const active = document.activeElement;
+      if (isEditableTarget(active)) return;
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (sel && sel.toString().trim().length > 0) {
+        const anchorEl = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+        if (!isEditableTarget(anchorEl)) {
+          try { sel.removeAllRanges(); } catch (_) {}
+        }
+      }
+    });
+
+    // 3. Hardened Keyboard Shortcut & PrintScreen Guard
+    document.addEventListener('keydown', (e) => {
+      if (isEditableTarget(e.target)) return;
+      const key = (e.key || '').toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+      if (
+        e.key === 'F12' ||
+        e.key === 'PrintScreen' ||
+        (ctrl && ['a', 'c', 'p', 's', 'u', 'x'].includes(key)) ||
+        (ctrl && e.shiftKey && ['i', 'j', 'c', 's'].includes(key))
+      ) {
+        e.preventDefault();
+        showShieldToast('🔒 নিরাপত্তার কারণে কপি, প্রিন্ট ও সোর্স শর্টকাট নিষ্ক্রিয় রাখা হয়েছে।');
+      }
+    });
+  }
+
+  window.PRShield = {
+    version: 'v42',
+    decryptSync,
+    decryptPayload,
+    isEditableTarget,
+    showShieldToast,
+    initShield
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShield);
+  } else {
+    initShield();
+  }
+})();
+
+</script>
+<script id="pr-enterprise-security-js">
+/* ============================================================================
+   PR TET Studio v40 — Enterprise Security & Bento Theme Controller
+   - PBKDF2-SHA256 (100,000 iterations) App PIN Lock (Zero plaintext PIN)
+   - AES-256-GCM Encrypted Backup & Restore + SHA-256 Checksum
+   - 4-Theme Bento Neomorphism Switcher + Low-Power Mode
+   ============================================================================ */
+(function () {
+  'use strict';
+
+  const PIN_STORE_KEY = 'pr_tet_v40_pin_hash_v1';
+  const THEME_STORE_KEY = 'pr_tet_v40_neo_theme';
+  const LOW_POWER_KEY = 'pr_tet_v40_low_power';
+  const PBKDF2_ITERS = 100000;
+
+  function bufToB64(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function b64ToBuf(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function deriveKeyFromSecret(secret, saltBytes, usages) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey', 'deriveBits']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: saltBytes, iterations: PBKDF2_ITERS, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      usages
+    );
+  }
+
+  async function hashPinPBKDF2(pin, saltBytes) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(String(pin)), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt: saltBytes, iterations: PBKDF2_ITERS, hash: 'SHA-256' },
+      baseKey,
+      256
+    );
+    return bufToB64(bits);
+  }
+
+  async function sha256HexText(text) {
+    const bytes = new TextEncoder().encode(text);
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  // ---- 1. PBKDF2 PIN Lock ----
+  async function setAppPin(pin) {
+    const clean = String(pin || '').trim();
+    if (!/^\d{4,8}$/.test(clean)) throw new Error('পিন অবশ্যই ৪ থেকে ৮ সংখ্যার হতে হবে।');
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const hash = await hashPinPBKDF2(clean, salt);
+    localStorage.setItem(PIN_STORE_KEY, JSON.stringify({ v: 1, iter: PBKDF2_ITERS, salt: bufToB64(salt), hash }));
+    sessionStorage.setItem('pr_tet_pin_unlocked', '1');
+    return true;
+  }
+
+  async function verifyAppPin(pin) {
+    const raw = localStorage.getItem(PIN_STORE_KEY);
+    if (!raw) return true;
+    const rec = JSON.parse(raw);
+    const salt = b64ToBuf(rec.salt);
+    const hash = await hashPinPBKDF2(String(pin || '').trim(), salt);
+    return hash === rec.hash;
+  }
+
+  function hasAppPin() {
+    return !!localStorage.getItem(PIN_STORE_KEY);
+  }
+
+  function removeAppPin() {
+    localStorage.removeItem(PIN_STORE_KEY);
+    sessionStorage.removeItem('pr_tet_pin_unlocked');
+  }
+
+  function mountPinLockOverlay() {
+    if (!hasAppPin() || sessionStorage.getItem('pr_tet_pin_unlocked') === '1') return;
+    let ov = document.getElementById('pr-pin-lock-overlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'pr-pin-lock-overlay';
+      ov.innerHTML = `
+        <div class="w-full max-w-xs rounded-2xl bg-slate-900 border border-indigo-400/30 p-5 text-white shadow-2xl space-y-3 text-center">
+          <div class="text-2xl">🔐</div>
+          <h3 class="text-base font-extrabold">PR TET Studio লক করা আছে</h3>
+          <p class="text-xs text-slate-300">অ্যাপ খুলতে আপনার ৪–৮ ডিজিট পিন দিন</p>
+          <input id="pr-pin-unlock-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full text-center tracking-[0.4em] text-lg font-mono font-extrabold rounded-xl px-3 py-2.5 bg-slate-800 border border-slate-600 text-white" />
+          <div id="pr-pin-unlock-err" class="hidden text-xs font-bold text-rose-400"></div>
+          <button id="pr-pin-unlock-btn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold cursor-pointer">🔓 আনলক করুন</button>
+        </div>
+      `;
+      document.body.appendChild(ov);
+      const inp = ov.querySelector('#pr-pin-unlock-input');
+      const err = ov.querySelector('#pr-pin-unlock-err');
+      const tryUnlock = async () => {
+        const ok = await verifyAppPin(inp.value);
+        if (ok) {
+          sessionStorage.setItem('pr_tet_pin_unlocked', '1');
+          ov.classList.add('hidden');
+        } else {
+          err.textContent = '❌ ভুল পিন! আবার চেষ্টা করুন।';
+          err.classList.remove('hidden');
+          inp.value = '';
+          inp.focus();
+        }
+      };
+      ov.querySelector('#pr-pin-unlock-btn').addEventListener('click', tryUnlock);
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+    }
+    ov.classList.remove('hidden');
+  }
+
+  // ---- 2. AES-256-GCM Encrypted Backup & Restore ----
+  async function exportEncryptedBackup(passphrase) {
+    const pass = String(passphrase || '').trim();
+    if (pass.length < 6) throw new Error('ব্যাকআপ পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+    const dump = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k !== PIN_STORE_KEY) dump[k] = localStorage.getItem(k);
+    }
+    const plainJson = JSON.stringify({ app: 'PR_TET_STUDIO', version: 'v42', exportedAt: new Date().toISOString(), data: dump });
+    const sha256 = await sha256HexText(plainJson);
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKeyFromSecret(pass, salt, ['encrypt']);
+    const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plainJson));
+    return JSON.stringify({
+      format: 'PR_TET_BACKUP_AES256GCM_V1',
+      iter: PBKDF2_ITERS,
+      sha256,
+      salt: bufToB64(salt),
+      iv: bufToB64(iv),
+      ciphertext: bufToB64(cipherBuf)
+    }, null, 2);
+  }
+
+  async function importEncryptedBackup(jsonText, passphrase) {
+    const env = JSON.parse(jsonText);
+    if (!env || env.format !== 'PR_TET_BACKUP_AES256GCM_V1') {
+      throw new Error('অবৈধ এনক্রিপ্টেড ব্যাকআপ ফাইল।');
+    }
+    const salt = b64ToBuf(env.salt);
+    const iv = b64ToBuf(env.iv);
+    const cipher = b64ToBuf(env.ciphertext);
+    const key = await deriveKeyFromSecret(String(passphrase || '').trim(), salt, ['decrypt']);
+    let plainBuf;
+    try {
+      plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+    } catch (_) {
+      throw new Error('পাসওয়ার্ড ভুল অথবা ব্যাকআপ ফাইলটি ক্ষতিগ্রস্ত।');
+    }
+    const plainJson = new TextDecoder().decode(plainBuf);
+    const actualSha = await sha256HexText(plainJson);
+    if (env.sha256 && actualSha !== env.sha256) {
+      throw new Error('SHA-256 ইন্টিগ্রিটি চেক ব্যর্থ হয়েছে।');
+    }
+    const parsed = JSON.parse(plainJson);
+    if (!parsed || typeof parsed.data !== 'object') throw new Error('ব্যাকআপ ডেটা সঠিক নয়।');
+    Object.entries(parsed.data).forEach(([k, v]) => {
+      if (k !== PIN_STORE_KEY && typeof v === 'string') localStorage.setItem(k, v);
+    });
+    return Object.keys(parsed.data).length;
+  }
+
+  // ---- 3. Bento Neomorphism Theme & Low-Power Controller ----
+  function applyNeoTheme(themeName) {
+    const valid = ['porcelain', 'obsidian', 'royal-glass', 'emerald-mist'];
+    const t = valid.includes(themeName) ? themeName : 'porcelain';
+    document.documentElement.setAttribute('data-neo-theme', t);
+    localStorage.setItem(THEME_STORE_KEY, t);
+
+    // Sync dark-mode class with obsidian theme
+    const wantDark = t === 'obsidian';
+    document.documentElement.classList.toggle('dark', wantDark);
+    document.documentElement.classList.toggle('dark-mode', wantDark);
+    document.body.classList.toggle('dark-mode', wantDark);
+    if (typeof window.state === 'object' && window.state) {
+      window.state.darkMode = wantDark;
+    }
+    document.querySelectorAll('[data-neo-pick]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-neo-pick') === t);
+    });
+  }
+
+  function applyLowPower(enabled) {
+    const on = !!enabled;
+    document.documentElement.classList.toggle('ent-low-power', on);
+    localStorage.setItem(LOW_POWER_KEY, on ? '1' : '0');
+    const cb = document.getElementById('pr-low-power-toggle');
+    if (cb) cb.checked = on;
+  }
+
+  function mountEnterpriseSettingsPanel() {
+    const container = document.getElementById('settings-view');
+    if (!container || document.getElementById('pr-enterprise-security-panel')) return;
+
+    const panel = document.createElement('div');
+    panel.id = 'pr-enterprise-security-panel';
+    panel.className = 'neo-bento-card p-4 space-y-4';
+    const curTheme = localStorage.getItem(THEME_STORE_KEY) || 'porcelain';
+    const curLow = localStorage.getItem(LOW_POWER_KEY) === '1';
+
+    panel.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">🛡️ Bento Neomorphism ও এন্টারপ্রাইজ সিকিউরিটি (v42)</h3>
+          <p class="text-[11px] text-slate-500">৪টি Neomorph থিম • PBKDF2 PIN লক • AES-256-GCM এনক্রিপ্টেড ব্যাকআপ</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">🔒 GitHub Shield Active</span>
+      </div>
+
+      <div class="neo-bento-grid-2">
+        <div class="p-3 rounded-xl border border-slate-200/70 space-y-2">
+          <div class="text-xs font-extrabold text-slate-800">🎨 Neomorphism থিম নির্বাচন</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-neo-pick="porcelain" class="neo-pill-btn ${curTheme === 'porcelain' ? 'active' : ''}">🤍 Porcelain</button>
+            <button type="button" data-neo-pick="obsidian" class="neo-pill-btn ${curTheme === 'obsidian' ? 'active' : ''}">🌑 Obsidian</button>
+            <button type="button" data-neo-pick="royal-glass" class="neo-pill-btn ${curTheme === 'royal-glass' ? 'active' : ''}">💎 Royal Glass</button>
+            <button type="button" data-neo-pick="emerald-mist" class="neo-pill-btn ${curTheme === 'emerald-mist' ? 'active' : ''}">🌿 Emerald Mist</button>
+          </div>
+          <label class="flex items-center gap-2 pt-1 text-xs font-bold text-slate-700 cursor-pointer">
+            <input id="pr-low-power-toggle" type="checkbox" ${curLow ? 'checked' : ''} class="rounded" />
+            <span>⚡ লো-পাওয়ার / ব্যাটারি সেভার মোড</span>
+          </label>
+        </div>
+
+        <div class="p-3 rounded-xl border border-slate-200/70 space-y-2">
+          <div class="text-xs font-extrabold text-slate-800">🔐 অ্যাপ পিন লক (PBKDF2-SHA256)</div>
+          <div class="flex gap-2">
+            <input id="pr-set-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="৪–৮ ডিজিট পিন" class="flex-1 min-w-0 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold" />
+            <button id="pr-set-pin-btn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold cursor-pointer">সেট</button>
+            <button id="pr-del-pin-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-extrabold cursor-pointer">মুছুন</button>
+          </div>
+          <div id="pr-pin-status" class="text-[11px] font-bold text-slate-500">${hasAppPin() ? '✅ অ্যাপ পিন লক চালু আছে' : '⚪ কোনো পিন সেট করা নেই'}</div>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl border border-slate-200/70 space-y-2">
+        <div class="text-xs font-extrabold text-slate-800">💾 AES-256-GCM এনক্রিপ্টেড ব্যাকআপ ও রিস্টোর</div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <input id="pr-enc-pass" type="password" placeholder="ব্যাকআপ পাসওয়ার্ড (৬+ অক্ষর)" class="flex-1 min-w-[160px] rounded-xl px-2.5 py-1.5 text-xs font-bold" />
+          <button id="pr-enc-export-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">⬇️ এনক্রিপ্টেড ব্যাকআপ</button>
+          <label class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
+            ⬆️ রিস্টোর
+            <input id="pr-enc-import-file" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <div id="pr-enc-status" class="text-[11px] font-bold text-slate-500"></div>
+      </div>
+    `;
+    container.appendChild(panel);
+
+    panel.querySelectorAll('[data-neo-pick]').forEach(btn => {
+      btn.addEventListener('click', () => applyNeoTheme(btn.getAttribute('data-neo-pick')));
+    });
+    panel.querySelector('#pr-low-power-toggle').addEventListener('change', (e) => applyLowPower(e.target.checked));
+
+    const pinStatus = panel.querySelector('#pr-pin-status');
+    panel.querySelector('#pr-set-pin-btn').addEventListener('click', async () => {
+      try {
+        await setAppPin(panel.querySelector('#pr-set-pin-input').value);
+        panel.querySelector('#pr-set-pin-input').value = '';
+        pinStatus.textContent = '✅ পিন লক সুরক্ষিতভাবে সেট হয়েছে (PBKDF2-SHA256)।';
+      } catch (e) {
+        pinStatus.textContent = '❌ ' + e.message;
+      }
+    });
+    panel.querySelector('#pr-del-pin-btn').addEventListener('click', () => {
+      removeAppPin();
+      pinStatus.textContent = '⚪ অ্যাপ পিন লক বন্ধ করা হয়েছে।';
+    });
+
+    const encStatus = panel.querySelector('#pr-enc-status');
+    panel.querySelector('#pr-enc-export-btn').addEventListener('click', async () => {
+      try {
+        const out = await exportEncryptedBackup(panel.querySelector('#pr-enc-pass').value);
+        const blob = new Blob([out], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `PR_TET_Studio_SecureBackup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        encStatus.textContent = '✅ AES-256-GCM এনক্রিপ্টেড ব্যাকআপ ডাউনলোড হয়েছে।';
+      } catch (e) {
+        encStatus.textContent = '❌ ' + e.message;
+      }
+    });
+    panel.querySelector('#pr-enc-import-file').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const txt = await f.text();
+        const cnt = await importEncryptedBackup(txt, panel.querySelector('#pr-enc-pass').value);
+        encStatus.textContent = `✅ ${cnt}টি এনক্রিপ্টেড রেকর্ড রিস্টোর হয়েছে! পেজ রিলোড হচ্ছে...`;
+        setTimeout(() => location.reload(), 1200);
+      } catch (err) {
+        encStatus.textContent = '❌ ' + err.message;
+      }
+    });
+  }
+
+  function initEnterprise() {
+    const savedTheme = localStorage.getItem(THEME_STORE_KEY);
+    if (savedTheme) applyNeoTheme(savedTheme);
+    if (localStorage.getItem(LOW_POWER_KEY) === '1') applyLowPower(true);
+    mountPinLockOverlay();
+    mountEnterpriseSettingsPanel();
+  }
+
+  window.PRSecurity = {
+    version: 'v42',
+    setAppPin,
+    verifyAppPin,
+    hasAppPin,
+    removeAppPin,
+    exportEncryptedBackup,
+    importEncryptedBackup,
+    applyNeoTheme,
+    applyLowPower
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEnterprise);
+  } else {
+    initEnterprise();
+  }
+})();
+
+</script>
+<script src="./app.js?v=42" onerror="window.__prAppLoadErr=true;"></script>
 <script>
 (function(){
   var lb = document.getElementById('pr-loading-banner');
@@ -3551,7 +4395,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>
 (function () {
-  const APP_BUILD = 'v41';
+  const APP_BUILD = 'v42';
   const BUILD_KEY = 'pr_tet_app_build';
 
   // Clean ?_v= cache-bust param from address bar immediately
@@ -3692,8 +4536,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         const sw = reg.active || navigator.serviceWorker.controller;
         if (!sw) return;
         const urls = [
-          './app.js?v=41',
-          './tailwind.min.css?v=41'
+          './app.js?v=42',
+          './tailwind.min.css?v=42'
         ];
         try { sw.postMessage({ type: 'CACHE_APP_ASSETS', urls }); } catch (e) {}
       }).catch(() => {});

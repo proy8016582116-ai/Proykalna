@@ -25,8 +25,6 @@ jobs:
         run: |
           node --check app.js
           node --check sw.js
-          node --check enterprise/content_shield.js
-          node --check enterprise/security.js
 
       - name: Scan for leaked secrets & unsafe patterns
         run: |
