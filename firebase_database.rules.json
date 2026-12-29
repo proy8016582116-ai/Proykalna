@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "wbslst_sync": {
+      "$syncPin": {
+        ".read": "$syncPin.matches(/^[A-Za-z0-9_-]{8,64}$/)",
+        ".write": "$syncPin.matches(/^[A-Za-z0-9_-]{8,64}$/)",
+        ".validate": "newData.hasChildren(['updatedAt', 'payload']) && newData.child('payload').isString() && newData.child('payload').val().length <= 5242880"
+      }
+    }
+  }
+}

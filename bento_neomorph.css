@@ -1,0 +1,205 @@
+/* ============================================================================
+ * WBSLST Education Pro — Bento Grid + Neomorphism (Soft UI + Glass Fusion)
+ * Additive, theme-aware design layer preserving 100% of:
+ *   - Home Screen, Hamburger Menu, Navigation Drawer, Glass UI
+ *   - 4-Theme Studio (Indigo, Emerald, Sepia, OLED Dark)
+ *   - Low-end Android 60fps performance (.ent-low-power)
+ * ============================================================================ */
+
+:root {
+  --neo-bg: #eef2f9;
+  --neo-surface: #f3f6fc;
+  --neo-glass-surface: rgba(244, 247, 253, 0.86);
+  --neo-shadow-out: 8px 8px 18px rgba(163, 177, 198, 0.45), -8px -8px 18px rgba(255, 255, 255, 0.92);
+  --neo-shadow-sm: 5px 5px 12px rgba(163, 177, 198, 0.40), -5px -5px 12px rgba(255, 255, 255, 0.88);
+  --neo-shadow-hover: 11px 11px 24px rgba(148, 163, 184, 0.50), -9px -9px 20px rgba(255, 255, 255, 0.96);
+  --neo-shadow-in: inset 4px 4px 9px rgba(163, 177, 198, 0.42), inset -4px -4px 9px rgba(255, 255, 255, 0.90);
+  --neo-rim: 1px solid rgba(255, 255, 255, 0.72);
+  --bento-radius: 1.375rem;
+}
+
+/* Emerald Soft UI Palette */
+html[data-v20-theme="emerald"] {
+  --neo-bg: #edf7f2;
+  --neo-surface: #f2faf6;
+  --neo-glass-surface: rgba(242, 250, 246, 0.88);
+  --neo-shadow-out: 8px 8px 18px rgba(134, 180, 159, 0.34), -8px -8px 18px rgba(255, 255, 255, 0.92);
+  --neo-shadow-sm: 5px 5px 12px rgba(134, 180, 159, 0.30), -5px -5px 12px rgba(255, 255, 255, 0.88);
+  --neo-shadow-in: inset 4px 4px 9px rgba(134, 180, 159, 0.34), inset -4px -4px 9px rgba(255, 255, 255, 0.90);
+}
+
+/* Sepia Soft UI Palette */
+html[data-v20-theme="sepia"] {
+  --neo-bg: #f5efe3;
+  --neo-surface: #faf5eb;
+  --neo-glass-surface: rgba(250, 245, 235, 0.90);
+  --neo-shadow-out: 8px 8px 18px rgba(180, 160, 128, 0.34), -8px -8px 18px rgba(255, 252, 245, 0.92);
+  --neo-shadow-sm: 5px 5px 12px rgba(180, 160, 128, 0.30), -5px -5px 12px rgba(255, 252, 245, 0.88);
+  --neo-shadow-in: inset 4px 4px 9px rgba(180, 160, 128, 0.35), inset -4px -4px 9px rgba(255, 252, 245, 0.90);
+}
+
+/* OLED / Dark Mode Soft UI Palette */
+html.dark-mode,
+html[data-v20-theme="oled"] {
+  --neo-bg: #0b1120;
+  --neo-surface: #11192c;
+  --neo-glass-surface: rgba(17, 25, 44, 0.86);
+  --neo-shadow-out: 8px 8px 18px rgba(2, 6, 23, 0.78), -6px -6px 14px rgba(51, 65, 85, 0.24);
+  --neo-shadow-sm: 5px 5px 12px rgba(2, 6, 23, 0.72), -4px -4px 10px rgba(51, 65, 85, 0.20);
+  --neo-shadow-hover: 10px 10px 24px rgba(2, 6, 23, 0.86), -6px -6px 16px rgba(99, 102, 241, 0.22);
+  --neo-shadow-in: inset 4px 4px 10px rgba(2, 6, 23, 0.80), inset -3px -3px 8px rgba(51, 65, 85, 0.22);
+  --neo-rim: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+body {
+  background-color: var(--neo-bg) !important;
+  transition: background-color 0.25s ease;
+}
+
+/* ==================== 1. RESPONSIVE 12-COLUMN BENTO GRID (#home-view) ==================== */
+#home-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* Neutralize Tailwind space-y vertical margin inside CSS Grid */
+#home-view > * {
+  margin-top: 0 !important;
+  border-radius: var(--bento-radius);
+}
+
+@media (min-width: 900px) {
+  #home-view {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.125rem;
+    align-items: stretch;
+  }
+
+  /* Tile 1: Hero Feature Card (Left 7 cols) */
+  #home-view > div:first-child {
+    grid-column: span 7 / span 7;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Tile 2: Bento Vault + SVG Mastery Ring + Theme Studio (Right 5 cols) */
+  #home-view > #v18-exam-hit-bar {
+    grid-column: span 5 / span 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Tile 3+: KPI Stat Row & any subsequent full-width Bento rows */
+  #home-view > :not(:first-child):not(#v18-exam-hit-bar) {
+    grid-column: span 12 / span 12;
+  }
+}
+
+/* ==================== 2. NEOMORPHIC + GLASS SURFACES ==================== */
+
+/* Hero & Bento Vault elevated dark-glass tiles with soft outer depth */
+#home-view > div:first-child,
+#home-view > #v18-exam-hit-bar {
+  border-radius: var(--bento-radius) !important;
+  box-shadow: var(--neo-shadow-out) !important;
+  border: 1px solid rgba(165, 180, 252, 0.26) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+#home-view > div:first-child:hover,
+#home-view > #v18-exam-hit-bar:hover {
+  transform: translateY(-2px);
+}
+
+/* KPI Stat Bento Tiles inside #home-view */
+#home-view .grid > div,
+#home-view .grid > button {
+  background: var(--neo-glass-surface) !important;
+  border: var(--neo-rim) !important;
+  border-radius: var(--bento-radius) !important;
+  box-shadow: var(--neo-shadow-out) !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+#home-view .grid > div:hover,
+#home-view .grid > button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--neo-shadow-hover) !important;
+}
+
+#home-view .grid > button:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow: var(--neo-shadow-in) !important;
+}
+
+/* Neomorphic Cards across Workspace, Notes, Stats, Settings & Reader */
+#workspace-view > div,
+#notes-view > div,
+#stats-view > div,
+#settings-view > div,
+#settings-content > div,
+#v22-security-panel,
+#ent-ebook-bar {
+  background: var(--neo-glass-surface);
+  border: var(--neo-rim);
+  border-radius: var(--bento-radius);
+  box-shadow: var(--neo-shadow-sm);
+}
+
+/* Navigation Drawer & Header Neomorphic Polish */
+#nav-drawer {
+  background: var(--neo-surface) !important;
+  box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18) !important;
+}
+
+#nav-drawer .drawer-item {
+  border-radius: 0.9rem;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+#nav-drawer .drawer-item:hover {
+  box-shadow: var(--neo-shadow-sm);
+}
+
+#nav-drawer .drawer-item:active {
+  box-shadow: var(--neo-shadow-in);
+  transform: scale(0.98);
+}
+
+/* Tactile Carved-In (Inset Neomorphic) Inputs & Search Bars */
+#drawer-filter-input,
+#pyq-search,
+#ent-pdf-search,
+#v22-new-pin,
+#v13-reader-toolbar input[type="search"] {
+  background: var(--neo-bg) !important;
+  border: var(--neo-rim) !important;
+  box-shadow: var(--neo-shadow-in) !important;
+  border-radius: 0.85rem !important;
+}
+
+/* Tactile Neomorphic Buttons (Extruded idle -> Inset pressed) */
+.btn-3d,
+.v13-pill-btn {
+  box-shadow: var(--neo-shadow-sm);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+}
+
+.btn-3d:active,
+.v13-pill-btn:active {
+  box-shadow: var(--neo-shadow-in) !important;
+  transform: scale(0.97);
+}
+
+/* ==================== 3. LOW-END ANDROID 60FPS GUARD ==================== */
+html.ent-low-power #home-view > div:first-child,
+html.ent-low-power #home-view > #v18-exam-hit-bar,
+html.ent-low-power #home-view .grid > div,
+html.ent-low-power #home-view .grid > button,
+html.ent-low-power #workspace-view > div,
+html.ent-low-power #notes-view > div {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10) !important;
+}

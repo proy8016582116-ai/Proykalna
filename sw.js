@@ -1,228 +1,135 @@
-const APP_VERSION = 'v39';
-const CACHE_NAME = 'pr-tet-studio-' + APP_VERSION;
-const RUNTIME_CACHE = 'pr-tet-runtime-' + APP_VERSION;
-const MAX_RUNTIME_ITEMS = 80;
-
-const SHELL_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './tailwind.min.css?v=39',
-  './icon-192.png',
-  './icon-512.png'
-];
-
-async function trimCache(cacheName, maxItems) {
+/* WBSLST Education Pro v25 Enterprise Shielded — Offline-First PWA Service Worker */
+const CACHE_NAME = 'wbslst-edu-pro-v25';
+const CDN_CACHE = 'wbslst-edu-pro-cdn-v25';
+const BASE_PATH = (function () {
   try {
-    const cache = await caches.open(cacheName);
-    const keys = await cache.keys();
-    let excess = keys.length - maxItems;
-    let i = 0;
-    while (excess > 0 && i < keys.length) {
-      await cache.delete(keys[i]);
-      i++;
-      excess--;
+    if (self.registration && self.registration.scope) {
+      const p = new URL(self.registration.scope).pathname;
+      return p.endsWith('/') ? p : (p + '/');
     }
   } catch (e) {}
-}
+  return '/PR-SLST-EDUCATION/';
+})();
 
-function safeCachePut(cacheName, req, res) {
-  try {
-    if (!res || (!res.ok && res.type !== 'opaque')) return;
-    const clone = res.clone();
-    caches.open(cacheName).then((cache) => cache.put(req, clone)).catch(() => {});
-  } catch (e) {}
-}
+const ALLOWED_CDN_HOSTS = new Set([
+  'cdn.tailwindcss.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'cdnjs.cloudflare.com'
+]);
 
-// Cache app.js and CDN/font assets right after first page load using browser HTTP cache (zero double download)
-async function warmOfflineAssets(urls) {
-  if (!Array.isArray(urls) || !urls.length) return;
-  for (const rawUrl of urls) {
-    try {
-      const u = new URL(rawUrl, self.location.href);
-      if (u.protocol !== 'http:' && u.protocol !== 'https:') continue;
-      const isAppJs = u.origin === self.location.origin && ((u.pathname.endsWith('app.js') || u.pathname.endsWith('tailwind.min.css')) || (u.pathname.endsWith('.json') && !u.pathname.endsWith('manifest.json')));
-      const targetCache = isAppJs ? CACHE_NAME : RUNTIME_CACHE;
-      const cache = await caches.open(targetCache);
-      const existing = await cache.match(u.href);
-      if (existing) continue;
-      const isSameOrigin = u.origin === self.location.origin;
-      const res = await fetch(u.href, isSameOrigin ? { cache: 'force-cache' } : { mode: 'no-cors', cache: 'force-cache' });
-      if (res && (res.ok || res.type === 'opaque')) {
-        await cache.put(u.href, res.clone());
-      }
-    } catch (e) {}
-  }
-}
+const APP_SHELL = [
+  BASE_PATH,
+  `${BASE_PATH}index.html`,
+  `${BASE_PATH}v13_upgrade.css?v=25`,
+  `${BASE_PATH}v20_ultra_design.css?v=25`,
+  `${BASE_PATH}enterprise/ui_perf.css?v=25`,
+  `${BASE_PATH}enterprise/bento_neomorph.css?v=25`,
+  `${BASE_PATH}enterprise/content_shield.css?v=25`,
+  `${BASE_PATH}enterprise/content_shield.js?v=25`,
+  `${BASE_PATH}app.js?v=25`,
+  `${BASE_PATH}v15_content_pack.js?v=25`,
+  `${BASE_PATH}v18_exam_hit_pack.js?v=25`,
+  `${BASE_PATH}v19_rank_decider_pack.js?v=25`,
+  `${BASE_PATH}v24_question_setter_pack.js?v=25`,
+  `${BASE_PATH}v13_upgrade.js?v=25`,
+  `${BASE_PATH}v14_genius_trainer.js?v=25`,
+  `${BASE_PATH}v20_ultra_design.js?v=25`,
+  `${BASE_PATH}enterprise/core.js?v=25`,
+  `${BASE_PATH}v22_security_pack.js?v=25`,
+  `${BASE_PATH}enterprise/security.js?v=25`,
+  `${BASE_PATH}enterprise/ebook_reader.js?v=25`,
+  `${BASE_PATH}manifest.json?v=25`,
+  `${BASE_PATH}icon-192.png`,
+  `${BASE_PATH}icon-512.png`
+];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) =>
-        Promise.allSettled(
-          SHELL_ASSETS.map((url) =>
-            fetch(url, { cache: 'reload' }).then((res) => {
-              if (res && res.ok) return cache.put(url, res);
-            })
-          )
-        )
-      )
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => k !== CACHE_NAME && k !== RUNTIME_CACHE)
-            .map((k) => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())
-      .then(() =>
-        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-          clients.forEach((client) => {
-            try {
-              client.postMessage({ type: 'PR_SW_UPDATED', version: APP_VERSION });
-            } catch (e) {}
-          });
-        })
-      )
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Lazy-load 7.5 MB si_schools_textbook.html on demand so initial install is fast on low-end Android
+    await Promise.allSettled(APP_SHELL.map(async (url) => {
+      const response = await fetch(url);
+      if (response.ok && response.type !== 'opaque') await cache.put(url, response);
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('message', (event) => {
-  if (!event.data) return;
-  if (event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  } else if (event.data.type === 'CACHE_APP_ASSETS' && Array.isArray(event.data.urls)) {
-    event.waitUntil(warmOfflineAssets(event.data.urls));
-  }
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
-function fetchWithTimeout(req, ms, init) {
-  return new Promise((resolve, reject) => {
-    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = setTimeout(() => {
-      if (ctrl) try { ctrl.abort(); } catch (e) {}
-      reject(new Error('timeout'));
-    }, ms);
-    const opts = Object.assign({}, init || {}, ctrl ? { signal: ctrl.signal } : {});
-    fetch(req, opts).then(
-      (res) => { clearTimeout(timer); resolve(res); },
-      (err) => { clearTimeout(timer); reject(err); }
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter((key) => key.startsWith('wbslst-edu-pro-') && key !== CACHE_NAME && key !== CDN_CACHE)
+        .map((key) => caches.delete(key))
     );
-  });
-}
+    await self.clients.claim();
+  })());
+});
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const request = event.request;
+  if (request.method !== 'GET') return;
 
-  let url;
-  try { url = new URL(event.request.url); } catch (e) { return; }
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  const url = new URL(request.url);
 
-  const isSameOrigin = url.origin === self.location.origin;
-
-  // 1. Bypass dynamic APIs
-  if (
-    url.pathname.includes('/api/') ||
-    url.hostname.includes('firebase') ||
-    url.hostname.includes('supabase') ||
-    url.hostname.includes('duckduckgo.com') ||
-    (url.hostname.includes('googleapis.com') && !url.hostname.includes('fonts'))
-  ) {
-    return;
-  }
-
-  // 2. Always fetch sw.js & version.json fresh from network (never cached!)
-  if (isSameOrigin && (url.pathname.endsWith('sw.js') || url.pathname.endsWith('version.json'))) {
-    event.respondWith(
-      fetch(event.request, { cache: 'no-store' }).catch(() => new Response('{}', { status: 503, headers: { 'Content-Type': 'application/json' } }))
-    );
-    return;
-  }
-
-  // 3. Versioned app.js: Cache-First for exact URL (?v=14), native fetch with NO artificial abort timeout
-  if (isSameOrigin && ((url.pathname.endsWith('app.js') || url.pathname.endsWith('tailwind.min.css')) || (url.pathname.endsWith('.json') && !url.pathname.endsWith('manifest.json')))) {
-    event.respondWith(
-      caches.match(event.request).then((cached) => {
-        if (cached) return cached;
-        return fetch(event.request, { cache: 'no-cache' })
-          .then((res) => {
-            if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
-            return res;
-          })
-          .catch(() =>
-            caches.match(event.request, { ignoreSearch: true }).then((older) => {
-              return older || new Response('/* App script offline */', {
-                status: 503,
-                headers: { 'Content-Type': 'application/javascript; charset=utf-8' }
-              });
-            })
-          );
-      })
-    );
-    return;
-  }
-
-  // 4. manifest.json: Network-First (no-store) with JSON fallback
-  if (isSameOrigin && url.pathname.endsWith('manifest.json')) {
-    event.respondWith(
-      fetchWithTimeout(event.request, 4000, { cache: 'no-store' })
-        .then((res) => {
-          if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
-          return res;
-        })
-        .catch(() =>
-          caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-            return cached || new Response('{}', {
-              status: 503,
-              headers: { 'Content-Type': 'application/manifest+json; charset=utf-8' }
-            });
-          })
-        )
-    );
-    return;
-  }
-
-  // 5. HTML & Page Navigation: Network-First (no-store) so GitHub uploads refresh immediately
-  if (
-    event.request.mode === 'navigate' ||
-    (isSameOrigin && (url.pathname.endsWith('/') || url.pathname.endsWith('.html')))
-  ) {
-    event.respondWith(
-      fetchWithTimeout(event.request, 1800, { cache: 'no-store' })
-        .then((res) => {
-          if (res && res.status === 200) safeCachePut(CACHE_NAME, event.request, res);
-          return res;
-        })
-        .catch(() =>
-          caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-            return cached || caches.match('./index.html');
-          })
-        )
-    );
-    return;
-  }
-
-  // 6. Icons, Fonts, Tailwind CDN: Stale-While-Revalidate
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const bgFetch = fetchWithTimeout(event.request, 8000)
-        .then((res) => {
-          if (res && (res.status === 200 || res.type === 'opaque')) {
-            safeCachePut(RUNTIME_CACHE, event.request, res);
-            trimCache(RUNTIME_CACHE, MAX_RUNTIME_ITEMS);
+  // Stale-while-revalidate caching for essential UI CDN assets (Tailwind & Google Fonts)
+  if (url.origin !== self.location.origin) {
+    if (ALLOWED_CDN_HOSTS.has(url.hostname)) {
+      event.respondWith((async () => {
+        const cache = await caches.open(CDN_CACHE);
+        const cached = await cache.match(request);
+        const net = fetch(request).then(async (resp) => {
+          if (resp && (resp.ok || resp.type === 'opaque')) {
+            await cache.put(request, resp.clone());
           }
-          return res;
-        })
-        .catch(() => cached || new Response('', { status: 408 }));
+          return resp;
+        });
+        if (cached) {
+          event.waitUntil(net.catch(() => {}));
+          return cached;
+        }
+        try { return await net; }
+        catch (_) { return Response.error(); }
+      })());
+    }
+    return;
+  }
 
-      return cached || bgFetch;
-    })
-  );
+  if (!url.pathname.startsWith(BASE_PATH)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const fresh = await fetch(request);
+        if (fresh.ok) await cache.put(request, fresh.clone());
+        return fresh;
+      } catch (_) {
+        return (await cache.match(request)) || (await cache.match(`${BASE_PATH}index.html`)) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Runtime cache-first with background refresh (also lazily caches si_schools_textbook.html on first open)
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    const refresh = fetch(request).then(async (response) => {
+      if (response.ok && response.type !== 'opaque') await cache.put(request, response.clone());
+      return response;
+    });
+    if (cached) {
+      event.waitUntil(refresh.catch(() => {}));
+      return cached;
+    }
+    try { return await refresh; }
+    catch (_) { return Response.error(); }
+  })());
 });

@@ -1,0 +1,115 @@
+/* ============================================================================
+ * WBSLST Education Pro — Enterprise UI, Accessibility & Performance Layer (v23)
+ * Preserves 100% of original Glass UI, 4-Theme Studio, Home Screen, Hamburger
+ * Menu, and Navigation Drawer while adding:
+ *   - WCAG-compliant keyboard :focus-visible rings
+ *   - Accessible floating feedback toast (light/dark/sepia/OLED aware)
+ *   - Low-end Android GPU/memory optimization (.ent-low-power & reduced-motion)
+ *   - Smooth content-visibility virtualization on heavy lists
+ * ============================================================================ */
+
+:root {
+  --ent-focus-ring: #6366f1;
+  --ent-toast-bg: rgba(15, 23, 42, 0.94);
+  --ent-toast-fg: #f8fafc;
+}
+
+html.dark-mode {
+  --ent-focus-ring: #818cf8;
+  --ent-toast-bg: rgba(30, 41, 59, 0.96);
+}
+
+/* Keyboard Accessibility — visible focus outline without cluttering touch taps */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2.5px solid var(--ent-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Operation Feedback Toast */
+.ent-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  transform: translate(-50%, 24px);
+  z-index: 99990;
+  max-width: min(92vw, 440px);
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--ent-toast-bg);
+  color: var(--ent-toast-fg);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.ent-toast.ent-toast-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ent-toast.ent-toast-ok {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.ent-toast.ent-toast-warn {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.ent-toast.ent-toast-error {
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+/* Performance: render long study lists lazily offscreen without altering layout */
+#custom-notes-list > div,
+#pn-list > div,
+#questions-container > div {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
+/* Low-End Android & Reduced-Motion Optimization (avoids expensive blur jank) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.ent-low-power .backdrop-blur-md,
+html.ent-low-power .backdrop-blur-lg,
+html.ent-low-power .backdrop-blur-xl,
+html.ent-low-power .backdrop-blur-sm {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* eBook Reader active search highlight & fullscreen polish */
+mark.v13-hl.ent-hl-active {
+  background: #f59e0b !important;
+  color: #0f172a !important;
+  border-radius: 3px;
+  padding: 0 2px;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+}
+
+#notes-view:fullscreen {
+  background: #f8fafc;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+html.dark-mode #notes-view:fullscreen {
+  background: #0b1120;
+}

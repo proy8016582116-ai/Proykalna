@@ -1,87 +1,65 @@
 {
-  "id": "./",
-  "name": "PR TET Studio — WB TET প্রো প্রস্তুতি",
-  "short_name": "PR TET Studio",
-  "description": "WB Primary & Upper Primary TET Master Prep App — PR TET Studio",
-  "start_url": "./index.html",
-  "scope": "./",
+  "id": "/PR-SLST-EDUCATION/",
+  "name": "WBSLST Education Pro — Code-10",
+  "short_name": "WBSLST Edu",
+  "description": "WBSLST Education Pro v25 (Code-10) by Prasenjit Roy featuring 3,395+ MCQs, 10-Unit Complete E-Book, One-Liners, 60-Mark Mock Tests, Bento+Neomorphism UI, Content Shield and Offline PWA Tools.",
+  "start_url": "/PR-SLST-EDUCATION/index.html",
+  "scope": "/PR-SLST-EDUCATION/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
-  "theme_color": "#4f46e5",
-  "background_color": "#0f172a",
-  "lang": "bn",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
   "dir": "ltr",
+  "lang": "bn",
   "categories": [
     "education",
     "books"
   ],
-  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/PR-SLST-EDUCATION/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-192.png",
+      "src": "/PR-SLST-EDUCATION/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/PR-SLST-EDUCATION/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/PR-SLST-EDUCATION/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "প্রাইমারি ১৫০ মার্কস টেস্ট",
-      "short_name": "PTET টেস্ট",
-      "url": "./index.html",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "মাস্টার নোটস ও রিভিশন",
-      "short_name": "নোটস",
-      "url": "./index.html",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
     }
   ],
   "screenshots": [
     {
-      "src": "./screenshot-wide.png",
+      "src": "/PR-SLST-EDUCATION/screenshot-wide.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "PR TET Studio Desktop Dashboard"
+      "label": "WBSLST Education Pro Dashboard"
     },
     {
-      "src": "./screenshot-narrow.png",
+      "src": "/PR-SLST-EDUCATION/screenshot-mobile.png",
       "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "PR TET Studio Mobile View"
+      "label": "WBSLST Education Pro Mobile"
     }
-  ]
+  ],
+  "version": "25.0.0"
 }

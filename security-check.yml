@@ -1,0 +1,56 @@
+name: Security & Integrity Audit
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax check all JavaScript files
+        run: |
+          for f in *.js enterprise/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Scan for hardcoded secrets or private keys
+        run: |
+          if grep -rnE "(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,}|-----BEGIN [A-Z ]+PRIVATE KEY-----)" \
+            --exclude-dir=.git --exclude-dir=node_modules .; then
+            echo "::error::Potential hardcoded secret detected!"
+            exit 1
+          fi
+          echo "No hardcoded secrets found."
+
+      - name: Verify strict CSP and external link hardening
+        run: |
+          grep -q 'Content-Security-Policy' index.html
+          grep -q "object-src 'none'" index.html
+          grep -q 'upgrade-insecure-requests' index.html
+          if grep -n 'target="_blank"' index.html | grep -v 'rel="noopener noreferrer"'; then
+            echo "::error::Found target=_blank link without rel=noopener noreferrer"
+            exit 1
+          fi
+          echo "CSP and link hardening verified."
+
+      - name: Run Enterprise Security, eBook & E2E Tests
+        run: |
+          node tests/enterprise_test_suite.mjs
+          node tests/ebook_reader_test_suite.mjs
+          node tests/content_shield_test.mjs
+          node tests/e2e_workflows.mjs

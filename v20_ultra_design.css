@@ -1,0 +1,299 @@
+/* ==================== WBSLST Education Pro v20.1 — ULTRA-DESIGN SYSTEM (BUG-FIXED 60FPS) ==================== */
+:root {
+  --v20-accent: #4f46e5;
+  --v20-accent-2: #7c3aed;
+  --v20-surface: #ffffff;
+  --v20-surface-soft: #f8fafc;
+  --v20-border: rgba(99, 102, 241, 0.16);
+  --v20-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  --v20-shadow-hover: 0 14px 32px -12px rgba(79, 70, 229, 0.22);
+}
+
+/* 1. Bengali Reading Typography & Card Refinement */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+#notes-content p,
+#notes-content li,
+#kl-content p,
+#kl-content li,
+#sp-content p,
+#sp-content pre,
+#q-explanation,
+.leading-relaxed {
+  line-height: 1.68 !important;
+  letter-spacing: 0.005em;
+}
+
+/* Sticky headers for comparison & reference tables */
+#kl-content table thead th,
+#sp-content table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Soft elevated Bento command card */
+.v20-bento-card {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f172a 100%);
+  border: 1px solid rgba(165, 180, 252, 0.28);
+  box-shadow: 0 16px 36px -14px rgba(30, 27, 75, 0.45);
+  border-radius: 1.25rem;
+  color: #f8fafc;
+  padding: 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* App-Store Style Horizontal Scrollable Pill Rail */
+.v20-pill-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.1rem 0.45rem;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.v20-pill-rail::-webkit-scrollbar {
+  display: none;
+}
+.v20-pill-btn {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+}
+.v20-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.v20-pill-btn:active {
+  transform: scale(0.95);
+}
+.v20-pill-btn.v20-pill-gold {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #0f172a;
+  border-color: transparent;
+}
+.v20-pill-btn.v20-pill-emerald {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border-color: transparent;
+}
+.v20-pill-btn.v20-pill-cyan {
+  background: linear-gradient(135deg, #22d3ee, #06b6d4);
+  color: #0f172a;
+  border-color: transparent;
+}
+.v20-pill-btn.v20-pill-rose {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Theme Studio Swatch Strip */
+.v20-theme-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.25rem 0.4rem;
+  border-radius: 9999px;
+}
+.v20-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.v20-swatch:active {
+  transform: scale(0.94);
+}
+.v20-swatch.active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+}
+.v20-swatch-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* 2. Zero-Lag GPU Micro-Animations (scoped safely — no transform on section containers) */
+@keyframes v20FadeIn {
+  from { opacity: 0.01; }
+  to { opacity: 1; }
+}
+main > section:not(.hidden) {
+  animation: v20FadeIn 0.16s ease-out;
+}
+@media (hover: hover) {
+  .dash-kpi-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .dash-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--v20-shadow-hover);
+  }
+}
+
+/* ==================== 4 THEME PRESETS ==================== */
+
+/* Theme 2: Emerald Scholar */
+html[data-v20-theme="emerald"]:not(.dark-mode) body {
+  background-color: #ecfdf5 !important;
+  background-image: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 45%), radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.12), transparent 45%) !important;
+}
+html[data-v20-theme="emerald"] .v20-bento-card {
+  background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0f172a 100%);
+  border-color: rgba(110, 231, 183, 0.3);
+}
+html[data-v20-theme="emerald"]:not(.dark-mode) header {
+  border-bottom-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+/* Theme 3: Warm Sepia (Eye-Comfort Reading Mode) */
+html[data-v20-theme="sepia"]:not(.dark-mode) body {
+  background-color: #f6efe2 !important;
+  background-image: none !important;
+  color: #2c2117 !important;
+}
+html[data-v20-theme="sepia"]:not(.dark-mode) header,
+html[data-v20-theme="sepia"]:not(.dark-mode) #nav-drawer {
+  background: #fbf6ec !important;
+  border-color: #e2d4bc !important;
+  color: #2c2117 !important;
+}
+html[data-v20-theme="sepia"]:not(.dark-mode) .bg-white,
+html[data-v20-theme="sepia"]:not(.dark-mode) .bg-white\/95,
+html[data-v20-theme="sepia"]:not(.dark-mode) .bg-slate-50 {
+  background-color: #fdfaf3 !important;
+  border-color: #e4d7bf !important;
+}
+html[data-v20-theme="sepia"]:not(.dark-mode) .text-slate-900,
+html[data-v20-theme="sepia"]:not(.dark-mode) .text-slate-800,
+html[data-v20-theme="sepia"]:not(.dark-mode) .text-slate-700 {
+  color: #2c2117 !important;
+}
+html[data-v20-theme="sepia"]:not(.dark-mode) .text-slate-600,
+html[data-v20-theme="sepia"]:not(.dark-mode) .text-slate-500 {
+  color: #5c4936 !important;
+}
+html[data-v20-theme="sepia"] .v20-bento-card {
+  background: linear-gradient(135deg, #451a03 0%, #78350f 55%, #292524 100%);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+/* Theme 4: Midnight OLED Dark (Complete Surface + Pastel Card Contrast Fix) */
+html[data-v20-theme="oled"] body {
+  background-color: #050811 !important;
+  background-image: radial-gradient(circle at 15% 8%, rgba(79, 70, 229, 0.16), transparent 42%), radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.10), transparent 45%) !important;
+  color: #e2e8f0 !important;
+}
+html[data-v20-theme="oled"] header,
+html[data-v20-theme="oled"] #nav-drawer {
+  background: #0b1120 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #f1f5f9 !important;
+}
+html[data-v20-theme="oled"] .bg-white,
+html[data-v20-theme="oled"] .bg-white\/95,
+html[data-v20-theme="oled"] .bg-white\/90 {
+  background-color: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #e2e8f0 !important;
+}
+html[data-v20-theme="oled"] .bg-slate-50,
+html[data-v20-theme="oled"] .bg-slate-100,
+html[data-v20-theme="oled"] .bg-indigo-50,
+html[data-v20-theme="oled"] .bg-indigo-100,
+html[data-v20-theme="oled"] .bg-emerald-50,
+html[data-v20-theme="oled"] .bg-emerald-100,
+html[data-v20-theme="oled"] .bg-teal-50,
+html[data-v20-theme="oled"] .bg-teal-100,
+html[data-v20-theme="oled"] .bg-amber-50,
+html[data-v20-theme="oled"] .bg-amber-100,
+html[data-v20-theme="oled"] .bg-rose-50,
+html[data-v20-theme="oled"] .bg-rose-100,
+html[data-v20-theme="oled"] .bg-purple-50,
+html[data-v20-theme="oled"] .bg-purple-100,
+html[data-v20-theme="oled"] .bg-violet-50,
+html[data-v20-theme="oled"] .bg-cyan-50,
+html[data-v20-theme="oled"] .bg-sky-50,
+html[data-v20-theme="oled"] .bg-blue-50 {
+  background-color: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #e2e8f0 !important;
+}
+html[data-v20-theme="oled"] .text-slate-900,
+html[data-v20-theme="oled"] .text-slate-800,
+html[data-v20-theme="oled"] .text-slate-700,
+html[data-v20-theme="oled"] .text-indigo-950,
+html[data-v20-theme="oled"] .text-indigo-900,
+html[data-v20-theme="oled"] .text-indigo-800,
+html[data-v20-theme="oled"] .text-emerald-950,
+html[data-v20-theme="oled"] .text-emerald-900,
+html[data-v20-theme="oled"] .text-emerald-800,
+html[data-v20-theme="oled"] .text-teal-950,
+html[data-v20-theme="oled"] .text-teal-900,
+html[data-v20-theme="oled"] .text-teal-800,
+html[data-v20-theme="oled"] .text-amber-950,
+html[data-v20-theme="oled"] .text-amber-900,
+html[data-v20-theme="oled"] .text-amber-800,
+html[data-v20-theme="oled"] .text-purple-950,
+html[data-v20-theme="oled"] .text-purple-900,
+html[data-v20-theme="oled"] .text-cyan-950,
+html[data-v20-theme="oled"] .text-cyan-900,
+html[data-v20-theme="oled"] .text-rose-950,
+html[data-v20-theme="oled"] .text-rose-900 {
+  color: #f1f5f9 !important;
+}
+html[data-v20-theme="oled"] .text-slate-600,
+html[data-v20-theme="oled"] .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+html[data-v20-theme="oled"] table thead tr {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+html[data-v20-theme="oled"] table td,
+html[data-v20-theme="oled"] table th {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html[data-v20-theme="oled"] input,
+html[data-v20-theme="oled"] select,
+html[data-v20-theme="oled"] textarea {
+  background-color: #162033 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+html[data-v20-theme="oled"] .v20-bento-card {
+  background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 55%, #020617 100%);
+  border-color: rgba(129, 140, 248, 0.35);
+}

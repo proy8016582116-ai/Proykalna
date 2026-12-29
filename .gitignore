@@ -1,3 +1,24 @@
+# Secrets & environment files (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*serviceAccount*.json
+*firebase-adminsdk*.json
+secrets.json
+
+# Personal user backups & exports
+*backup*.json
+wbslst_backup_*.json
+wbslst_sync_*.json
+
+# Local dev / OS / editor junk
+node_modules/
 .DS_Store
 Thumbs.db
-*.bak
+*.log
+*.tmp
+.vscode/
+.idea/
