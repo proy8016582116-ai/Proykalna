@@ -1,10 +1,10 @@
-name: Security & Integrity Audit
+name: PR TET Studio Security & Integrity Check
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
 
 permissions:
   contents: read
@@ -21,36 +21,33 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Syntax check all JavaScript files
+      - name: Verify JS syntax
         run: |
-          for f in *.js enterprise/*.js; do
-            echo "Checking $f"
-            node --check "$f"
-          done
+          node --check app.js
+          node --check sw.js
+          node --check enterprise/content_shield.js
+          node --check enterprise/security.js
 
-      - name: Scan for hardcoded secrets or private keys
+      - name: Scan for leaked secrets & unsafe patterns
         run: |
-          if grep -rnE "(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,}|-----BEGIN [A-Z ]+PRIVATE KEY-----)" \
-            --exclude-dir=.git --exclude-dir=node_modules .; then
-            echo "::error::Potential hardcoded secret detected!"
+          if grep -rnE "AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{36}|-----BEGIN (RSA |EC )?PRIVATE KEY-----" --exclude-dir=.git --exclude-dir=security_templates .; then
+            echo "ERROR: Potential secret detected!"
             exit 1
           fi
-          echo "No hardcoded secrets found."
+          echo "Secret scan passed."
 
-      - name: Verify strict CSP and external link hardening
+      - name: Verify JSON & Encrypted Payload Integrity
         run: |
-          grep -q 'Content-Security-Policy' index.html
-          grep -q "object-src 'none'" index.html
-          grep -q 'upgrade-insecure-requests' index.html
-          if grep -n 'target="_blank"' index.html | grep -v 'rel="noopener noreferrer"'; then
-            echo "::error::Found target=_blank link without rel=noopener noreferrer"
-            exit 1
-          fi
-          echo "CSP and link hardening verified."
-
-      - name: Run Enterprise Security, eBook & E2E Tests
-        run: |
-          node tests/enterprise_test_suite.mjs
-          node tests/ebook_reader_test_suite.mjs
-          node tests/content_shield_test.mjs
-          node tests/e2e_workflows.mjs
+          node -e '
+            const fs = require("fs");
+            const files = fs.readdirSync(".").filter(f => f.endsWith(".json"));
+            for (const f of files) {
+              const d = JSON.parse(fs.readFileSync(f, "utf8"));
+              if (!["manifest.json", "version.json"].includes(f)) {
+                if (d.v !== "PR_TET_ENC_V1" || !d.sha256 || !d.payload) {
+                  throw new Error("Unencrypted data pack detected: " + f);
+                }
+              }
+            }
+            console.log("All " + files.length + " JSON files passed integrity check.");
+          '

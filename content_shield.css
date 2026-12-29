@@ -1,12 +1,9 @@
 /* ============================================================================
- * WBSLST Education Pro — Content Shield & Anti-Copy Layer (v24)
- * - Disables casual text selection, drag & callout on study content
- * - Preserves full selection/copy/paste inside form inputs, textareas & notes editors
- * - Adds subtle ownership watermark (low-power friendly)
- * - Blocks printing / Save-as-PDF dumping of the question bank & eBooks
- * ============================================================================ */
+   PR TET Studio v40 — Content Shield CSS
+   Input-safe copy protection, non-intrusive dynamic watermark & print shield
+   ============================================================================ */
 
-body.ent-shield-active {
+body.pr-shield-active {
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -14,68 +11,58 @@ body.ent-shield-active {
   -webkit-touch-callout: none;
 }
 
-/* Explicitly preserve selection & clipboard in user input controls */
-body.ent-shield-active input,
-body.ent-shield-active textarea,
-body.ent-shield-active select,
-body.ent-shield-active [contenteditable="true"],
-body.ent-shield-active .ent-allow-copy {
+/* Always allow selection & editing inside form controls */
+body.pr-shield-active input,
+body.pr-shield-active textarea,
+body.pr-shield-active select,
+body.pr-shield-active [contenteditable="true"],
+body.pr-shield-active .pr-allow-select {
   -webkit-user-select: text !important;
   -moz-user-select: text !important;
   -ms-user-select: text !important;
   user-select: text !important;
-  -webkit-touch-callout: default !important;
 }
 
-/* Prevent image dragging */
-body.ent-shield-active img {
-  -webkit-user-drag: none;
-  user-drag: none;
-}
-
-/* Subtle diagonal ownership watermark overlay */
-#ent-ownership-watermark {
+/* Subtle Non-Intrusive Diagonal Watermark Layer */
+#pr-shield-watermark {
   position: fixed;
   inset: 0;
-  z-index: 9990;
+  z-index: 35;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.032;
-  background-repeat: repeat;
-  background-size: 320px 220px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' viewBox='0 0 320 220'%3E%3Cg transform='rotate(-26 160 110)' fill='%234f46e5' font-family='system-ui,sans-serif' font-size='13' font-weight='700'%3E%3Ctext x='18' y='95'%3EWBSLST Education Pro%3C/text%3E%3Ctext x='36' y='118' font-size='11'%3E%C2%A9 Prasenjit Roy • Protected%3C/text%3E%3C/g%3E%3C/svg%3E");
-}
-
-body.dark-mode #ent-ownership-watermark,
-html.dark #ent-ownership-watermark {
   opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' viewBox='0 0 320 220'%3E%3Cg transform='rotate(-26 160 110)' fill='%23a5b4fc' font-family='system-ui,sans-serif' font-size='13' font-weight='700'%3E%3Ctext x='18' y='95'%3EWBSLST Education Pro%3C/text%3E%3Ctext x='36' y='118' font-size='11'%3E%C2%A9 Prasenjit Roy • Protected%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 280px 180px;
 }
 
-body.ent-low-power #ent-ownership-watermark {
-  opacity: 0.025;
+html.dark #pr-shield-watermark,
+html.dark-mode #pr-shield-watermark {
+  opacity: 0.06;
 }
 
-/* Print / Save-as-PDF Protection */
-#ent-print-block-notice {
-  display: none;
+/* PIN Lock Fullscreen Modal */
+#pr-pin-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+#pr-pin-lock-overlay.hidden {
+  display: none !important;
 }
 
+/* Print Protection Watermark */
 @media print {
-  body.ent-shield-active > *:not(#ent-print-block-notice) {
-    display: none !important;
-    visibility: hidden !important;
+  #pr-shield-watermark {
+    opacity: 0.12 !important;
   }
-
-  #ent-print-block-notice {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 85vh;
-    text-align: center;
-    padding: 2rem;
-    font-family: system-ui, sans-serif;
-    color: #0f172a;
+  #pr-pin-lock-overlay {
+    display: none !important;
   }
 }

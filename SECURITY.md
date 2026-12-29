@@ -1,25 +1,17 @@
-# Security Policy — WBSLST Education Pro (v25 Enterprise Shielded Edition)
+# Security Policy — PR TET Studio
 
-## Supported Version
-| Version | Status |
+## Supported Versions
+| Version | Supported |
 | :--- | :--- |
-| v25 (Enterprise Shielded PWA) | Actively Supported |
-| v22 and earlier | Legacy — Upgrade recommended |
+| `v40` (Bento Neo Shielded Edition) | Yes |
+| `< v40` | No |
 
-## Built-in Client-Side Protections
-- **Strict Content Security Policy (CSP)**: Restricts scripts, workers, frames, and form actions (`object-src 'none'`, `base-uri 'self'`, `upgrade-insecure-requests`).
-- **XSS & Prototype Pollution Prevention**: Strict HTML escaping across notes, audit logs, and eBook search (`DocumentFragment`); `safeJsonParse` with 5 MB cap blocking `__proto__`, `constructor`, and `prototype`.
-- **Ephemeral API Key Handling**: Gemini API keys are stored only in `sessionStorage`, transmitted via `x-goog-api-key` header, and automatically scrubbed from backups and cloud sync payloads.
-- **PBKDF2 PIN Lock**: 100,000-iteration PBKDF2-HMAC-SHA256 hashing with constant-time verification and PIN-verified disable.
-- **Integrity-Verified Backups**: SHA-256 checksum verification across all 12 local stores with automatic pre-restore emergency snapshots.
-- **HTTPS & Domain Enforcement**: Cloud sync restricted to `*.firebaseio.com` / `*.firebasedatabase.app` over HTTPS; JSON feed sync restricted to `https://`.
-
-## Static PWA Security Boundaries
-Because this application is hosted as a static PWA on GitHub Pages without a backend server:
-1. Never hardcode personal API keys or credentials in this public repository.
-2. Client-side PIN lock provides local device privacy, not server-side authentication.
-3. If Firebase Cloud Sync is enabled, deploy the rules in `security_templates/firebase_database.rules.json`.
-4. For public multi-user AI access without exposing a Gemini key, deploy `security_templates/cloudflare_gemini_proxy.mjs`.
+## Built-in Security Controls
+- **Encrypted Public Data Packs (`PR_TET_ENC_V1`)**: All 14 lazy-loaded question bank and note JSON packs are stored as encrypted payloads with SHA-256 integrity verification and decrypted strictly in memory without `eval()`.
+- **Hardened CSP**: `upgrade-insecure-requests`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, and strict `Referrer-Policy`.
+- **Content Shield**: Input-safe copy/cut/drag/right-click/shortcut protection, dynamic SVG watermark, anti-iframe clickjacking guard, and configurable domain lock (`enterprise/content_shield.js`).
+- **Client Cryptography**: PBKDF2-SHA256 (100,000 iterations) App PIN Lock and AES-256-GCM passphrase-encrypted backup/restore (`enterprise/security.js`).
+- **Zero Hardcoded Secrets**: No API keys, tokens, or private credentials are stored in this repository.
 
 ## Reporting a Vulnerability
-If you discover a security issue, please **do not** open a public issue with exploit details. Report it privately via GitHub's **Security → Advisories → Report a vulnerability** tab (Private Vulnerability Reporting).
+Please open a private GitHub Security Advisory via the repository's **Security → Advisories** tab rather than posting sensitive details in a public issue.
